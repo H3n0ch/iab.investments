@@ -23,7 +23,7 @@ export default async function Home() {
   const years = iabYears()
   const latest = (await getAllOffers())
     .map((o) => ({ offer: o, category: getCategory(o.category_slug) }))
-    // Categories still under review (e.g. mining hardware) are not promoted on the home page
+    // Categories still under review are not promoted on the home page
     .filter((x): x is { offer: typeof x.offer; category: NonNullable<typeof x.category> } => Boolean(x.category && !x.category.comingSoon))
     .slice(0, 3)
 

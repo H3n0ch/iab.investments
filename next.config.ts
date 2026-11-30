@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
       // Category removed (Wohnmobile) – old links go to the overview
       { source: "/wohnmobil-iab/:path*", destination: "/angebote", permanent: true },
       { source: "/iab-rechner/wohnmobil:rest(.*)", destination: "/iab-rechner", permanent: true },
+      // Category removed (Bitcoin-Miner / Krypto-Hardware, November 2026)
+      { source: "/krypto-mining-hardware-iab/:path*", destination: "/angebote", permanent: true },
+      { source: "/iab-rechner/krypto:rest(.*)", destination: "/iab-rechner", permanent: true },
     ];
   },
 };

@@ -45,8 +45,25 @@ export function lapseCost(o: { iab: number; zvE: number; year: TaxYear; joint: b
   const withIab = totalTax(Math.max(0, o.zvE - o.iab), t)
   const backTax = Math.round((without.total - withIab.total) * 100) / 100
   const incomeTaxPart = without.est - withIab.est
-  const start = interestStart(o.year)
-  const end = o.end ?? assumedAssessment(o.year)
+  return withInterest(backTax, incomeTaxPart, o.year, o.end)
+}
+
+/** Tax rates offered by the quick mode of the calculators (marginal rate in the formation year) */
+export const QUICK_RATES = [0.3, 0.42, 0.45] as const
+export type QuickRate = (typeof QUICK_RATES)[number]
+
+/**
+ * Quick mode: back tax = IAB × marginal rate, without soli and church tax (conservative – the real figure is
+ * usually a little higher). Interest as in lapseCost.
+ */
+export function lapseCostFlat(o: { iab: number; rate: number; year: number; end?: Date }): LapseResult {
+  const backTax = Math.round(o.iab * o.rate)
+  return withInterest(backTax, backTax, o.year, o.end)
+}
+
+function withInterest(backTax: number, incomeTaxPart: number, year: number, endOverride?: Date): LapseResult {
+  const start = interestStart(year)
+  const end = endOverride ?? assumedAssessment(year)
   const months = fullMonths(start, end)
   // Interest base rounded down to full 50 €, interest rounded down to full euros (§ 238 Abs. 2 AO, § 239 AO)
   const base = Math.floor(incomeTaxPart / 50) * 50

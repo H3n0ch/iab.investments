@@ -32,10 +32,6 @@ const DEMO: Record<string, Demo[]> = {
     { title: 'LED-Screen Innenstadtlage', location: 'Köln', min: 40000, yield: 'Werbeerlöse lt. Vermarkter', availability: 'Q4', description: 'Digitaler Screen an einem frequenzstarken Standort, Vermarktung durch Betreiber.' },
     { title: 'Screen-Paket Tankstellen', location: 'bundesweit', min: 30000, yield: 'Werbeerlöse lt. Vermarkter', availability: 'Q1', description: 'Mehrere Indoor-Screens an Tankstellen mit Programmatic-Vermarktung.' },
   ],
-  'krypto-mining-hardware-iab': [
-    { title: 'ASIC-Miner-Paket mit Hosting in Deutschland', location: 'Deutschland', min: 10000, yield: 'Erträge in BTC, schwankend', availability: 'Lieferung in 4–6 Wochen', description: 'ASIC-Miner der aktuellen Generation, betrieben und gewartet in einem deutschen Rechenzentrum.' },
-    { title: 'Miner-Vermietung an Rechenzentrumsbetreiber', location: 'Norwegen', country: 'NO', min: 25000, yield: 'Mietertrag lt. Anbieter', availability: 'Q1', description: 'Sie kaufen die Miner und vermieten sie an den Betreiber. Sie erhalten eine Miete statt schwankender Mining-Erträge.' },
-  ],
 }
 
 const SLUGS = Object.keys(DEMO)

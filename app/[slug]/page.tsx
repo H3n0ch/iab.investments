@@ -121,6 +121,13 @@ export default async function CategoryPage({ params }: PageProps<'/[slug]'>) {
             <li key={h}>{h}</li>
           ))}
         </ul>
+        <p className="mt-4 text-slate-700">
+          Wie viel Steuer Sie damit sparen und bis wann Sie investieren müssen, zeigt der{' '}
+          <Link href={`/iab-rechner/${c.slug.replace(/-iab$/, '')}`} className="font-medium text-emerald-700 underline underline-offset-2">
+            IAB-Rechner für {c.name}
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="mx-auto max-w-3xl px-4 pb-14">

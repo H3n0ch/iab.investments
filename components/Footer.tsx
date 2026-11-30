@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { CATEGORIES } from '@/lib/categories'
 import { DISCLAIMER } from '@/lib/consent'
+import { FRIST_PAGE_YEARS, fristPath } from '@/lib/iab'
 import { iabGuides, wissenswertes } from '@/lib/wissen'
 import { Logo } from './Header'
 
@@ -58,6 +59,10 @@ export function Footer() {
             <li><Link href="/angebote" className="text-slate-600 hover:text-slate-900">Aktuelle Projekte</Link></li>
             <li><Link href="/iab-rechner" className="text-slate-600 hover:text-slate-900">IAB-Rechner</Link></li>
             <li><Link href="/iab-aufloesen" className="text-slate-600 hover:text-slate-900">IAB auflösen: Kosten und Auswege</Link></li>
+            {FRIST_PAGE_YEARS.map((y) => (
+              <li key={y}><Link href={fristPath(y)} className="text-slate-600 hover:text-slate-900">IAB {y}: Frist und Auswege</Link></li>
+            ))}
+            <li><Link href="/solarpark-flaeche-verpachten" className="text-slate-600 hover:text-slate-900">Solarpark-Fläche verpachten</Link></li>
             <li><Link href="/so-funktionierts" className="text-slate-600 hover:text-slate-900">So funktioniert&apos;s</Link></li>
             <li><Link href="/anbieter" className="text-slate-600 hover:text-slate-900">Für Anbieter: Produkt vorstellen</Link></li>
             <li><Link href="/steuerberater" className="text-slate-600 hover:text-slate-900">Für Steuerberater: Partnerprogramm</Link></li>

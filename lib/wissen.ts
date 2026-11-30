@@ -352,7 +352,7 @@ export const ARTICLES: Article[] = [
       {
         h: 'Für welche Wirtschaftsgüter das besonders relevant ist',
         p: [
-          'Je länger die Nutzungsdauer, desto stärker wirkt die degressive Abschreibung. Für [PV-Module](/photovoltaik-iab) oder [Ladeinfrastruktur](/ladeinfrastruktur-iab) mit langen Nutzungsdauern ist der Vorzieheffekt deutlich. Bei Wirtschaftsgütern mit kurzer Nutzungsdauer wie [Mining-Hardware](/krypto-mining-hardware-iab) ist der lineare Satz bereits hoch, sodass die degressive Variante kaum einen Unterschied macht oder gar nicht greift, weil die 30-%-Grenze erreicht ist.',
+          'Je länger die Nutzungsdauer, desto stärker wirkt die degressive Abschreibung. Für [PV-Module](/photovoltaik-iab) oder [Ladeinfrastruktur](/ladeinfrastruktur-iab) mit langen Nutzungsdauern ist der Vorzieheffekt deutlich. Bei Wirtschaftsgütern mit kurzer Nutzungsdauer ist der lineare Satz bereits hoch, sodass die degressive Variante kaum einen Unterschied macht oder gar nicht greift, weil die 30-%-Grenze erreicht ist.',
           'Die passende Kategorie für Ihr Budget finden Sie im [IAB-Rechner](/iab-rechner).',
         ],
       },
@@ -385,7 +385,6 @@ export const ARTICLES: Article[] = [
       'ladeinfrastruktur-iab',
       'mietcontainer-iab',
       'werbeflaechen-iab',
-      'krypto-mining-hardware-iab',
     ],
     related: ['iab-voraussetzungen', 'iab-direktinvestment-betreibermodell', 'investitionsabzugsbetrag', 'iab-faq'],
     intro:
@@ -420,10 +419,10 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
-        h: 'Ladesäulen, Werbeflächen und Mining-Hardware',
+        h: 'Ladesäulen und Werbeflächen',
         p: [
           '**Ladesäulen und Wallboxen** sind technische Anlagen, die nicht dem Gebäude, sondern dem Laden von Fahrzeugen dienen. Sie gelten in der Regel als bewegliche Wirtschaftsgüter. Mehr dazu unter [Ladeinfrastruktur mit IAB](/ladeinfrastruktur-iab).',
-          '**Digitale Werbeflächen** wie LED-Screens oder Stelen sind ebenfalls meist beweglich. Bei großen Anlagen mit eigenem Fundament oder Mast kann die Abgrenzung im Einzelfall schwieriger sein, siehe [digitale Werbeflächen](/werbeflaechen-iab). **Mining-Hardware** wie ASIC-Miner ist klar beweglich. Hier stellen sich eher Fragen zur Nutzungsdauer und zum Standort, siehe [Bitcoin-Miner und Krypto-Hardware](/krypto-mining-hardware-iab).',
+          '**Digitale Werbeflächen** wie LED-Screens oder Stelen sind ebenfalls meist beweglich. Bei großen Anlagen mit eigenem Fundament oder Mast kann die Abgrenzung im Einzelfall schwieriger sein, siehe [digitale Werbeflächen](/werbeflaechen-iab).',
         ],
       },
       {
@@ -620,7 +619,7 @@ export const ARTICLES: Article[] = [
       'Die IAB-Frist endet am 31.12.? Mit dieser Checkliste planen Sie Investition, Lieferung, Rechnung und Nachweise rechtzeitig und vermeiden Rückgängigmachung und Zinsen.',
     teaser: 'Schritt für Schritt zur rechtzeitigen Investition: Lieferzeiten, Anschaffungszeitpunkt, Rechnung und Nachweise.',
     icon: '📋',
-    categories: ['ladeinfrastruktur-iab', 'mietcontainer-iab', 'krypto-mining-hardware-iab'],
+    categories: ['ladeinfrastruktur-iab', 'mietcontainer-iab', 'batteriespeicher-iab'],
     related: ['iab-frist', 'iab-direktinvestment-betreibermodell', 'degressive-afa-investitionsbooster', 'iab-voraussetzungen'],
     intro:
       'Jedes Jahr im Herbst stellen viele Unternehmer fest, dass ein IAB zum Jahresende ausläuft. Dann wird es oft hektisch. Mit dieser Checkliste gehen Sie Schritt für Schritt vor und vermeiden die typischen Fehler, die zur Rückgängigmachung des IAB führen.',
@@ -636,7 +635,7 @@ export const ARTICLES: Article[] = [
         h: '2. Passende Kategorie wählen',
         p: [
           'Überlegen Sie, ob eine Investition für den eigenen Betrieb ansteht. Das ist steuerlich meist die einfachste Lösung. Wenn nicht, kommen Wirtschaftsgüter infrage, die vermietet oder über einen Betreiber genutzt werden. Kurz vor Fristende zählen vor allem Lieferfähigkeit und ein klarer Anschaffungszeitpunkt.',
-          'Kurze Lieferzeiten gibt es oft bei [Ladeinfrastruktur](/ladeinfrastruktur-iab), [Containern](/mietcontainer-iab) und [Mining-Hardware](/krypto-mining-hardware-iab). Einen Überblick nach Budget und Ziel gibt der [IAB-Rechner](/iab-rechner).',
+          'Kurze Lieferzeiten gibt es oft bei [Ladeinfrastruktur](/ladeinfrastruktur-iab) und [Containern](/mietcontainer-iab). Einen Überblick nach Budget und Ziel gibt der [IAB-Rechner](/iab-rechner).',
         ],
       },
       {
@@ -1215,19 +1214,40 @@ export const STATIC_GUIDES: { slug: string; title: string; teaser: string; icon:
   },
 ]
 
-export type GuideLink = { slug: string; title: string; teaser: string; icon: string; href: string }
+export type GuideLink = { slug: string; title: string; teaser: string; icon: string; href: string; image?: string }
+
+/** Card cover per guide (photos already in /public, spread so neighbours differ) */
+const GUIDE_IMAGES: Record<string, string> = {
+  investitionsabzugsbetrag: '/images/anfrage.jpg',
+  'iab-voraussetzungen': '/images/tinyhouses/tinyhouse4.jpg',
+  'sonderabschreibung-7g': '/images/categories/ladeinfrastruktur-iab-2.jpg',
+  'degressive-afa-investitionsbooster': '/images/photovoltaik/photovoltaik3.jpg',
+  'bewegliche-wirtschaftsgueter': '/images/categories/mietcontainer-iab-2.webp',
+  'iab-direktinvestment-betreibermodell': '/images/categories/batteriespeicher-iab.webp',
+  'iab-rechtsform-gmbh-freiberufler': '/images/categories/werbeflaechen-iab.jpg',
+  'iab-checkliste-jahresende': '/images/categories/tiny-house-iab.webp',
+  'iab-frist': '/images/categories/wohnmobil-iab-2.jpg',
+  'iab-faq': '/images/photovoltaik/photovoltaik1.jpg',
+  'photovoltaik-investment': '/images/categories/photovoltaik-iab.jpg',
+  'batteriespeicher-investment': '/images/categories/batteriespeicher-iab.webp',
+  'iab-photovoltaik': '/images/photovoltaik/photovoltaik1.jpg',
+  'abfindung-anlegen': '/images/tinyhouses/tinyhouse3.jpg',
+  'steuern-sparen-gutverdiener': '/images/anfrage.jpg',
+  'spitzensteuersatz-senken': '/images/categories/ladeinfrastruktur-iab-2.jpg',
+  'solarpark-anteile-kaufen': '/images/photovoltaik/photovoltaik3.jpg',
+}
 
 export function articlePath(a: Article): string {
   return a.path ?? `/ratgeber/${a.slug}`
 }
 
 function toLink(a: Article): GuideLink {
-  return { slug: a.slug, title: a.title, teaser: a.teaser, icon: a.icon, href: articlePath(a) }
+  return { slug: a.slug, title: a.title, teaser: a.teaser, icon: a.icon, href: articlePath(a), image: GUIDE_IMAGES[a.slug] }
 }
 
 /** IAB guides (core knowledge) – without the "Wissenswertes" topics */
 export function iabGuides(): GuideLink[] {
-  return [...ARTICLES.filter((a) => !a.group).map(toLink), ...STATIC_GUIDES.map((g) => ({ ...g, href: `/ratgeber/${g.slug}` }))]
+  return [...ARTICLES.filter((a) => !a.group).map(toLink), ...STATIC_GUIDES.map((g) => ({ ...g, href: `/ratgeber/${g.slug}`, image: GUIDE_IMAGES[g.slug] }))]
 }
 
 /** Broader topics: PV and storage as investments, severance, high earners, top tax rate */
@@ -1238,7 +1258,7 @@ export function wissenswertes(): GuideLink[] {
 export function allGuides(): GuideLink[] {
   return [
     ...ARTICLES.map(toLink),
-    ...STATIC_GUIDES.map((g) => ({ ...g, href: `/ratgeber/${g.slug}` })),
+    ...STATIC_GUIDES.map((g) => ({ ...g, href: `/ratgeber/${g.slug}`, image: GUIDE_IMAGES[g.slug] })),
   ]
 }
 

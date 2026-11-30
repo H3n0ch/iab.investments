@@ -111,6 +111,8 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
   }
 
   const iabEur = noIab ? 0 : euroIn(iabText)
+  // Until the user picks one, the bucket that backs the full IAB counts as chosen (shown with „passt“)
+  const budgetValue = budget || recommendedBudget(iabEur) || ''
   const deadlineKnown = !noIab && yearChoice != null
   const askCategory = !offer && preselected.length === 0
 
@@ -156,7 +158,7 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
     if (selected.length === 0) e.categories = 'Bitte wählen Sie mindestens ein Investitionsgut.'
     if (!noIab && iabEur > 0 && !yearChoice) e.iab = 'Bitte wählen Sie das Jahr, für das der IAB gebildet wurde.'
     if (!noIab && iabEur === 0 && yearChoice) e.iab = 'Bitte geben Sie den IAB-Betrag ein – oder „Noch kein IAB gebildet“.'
-    if (!budget) e.budget = 'Bitte wählen Sie Ihr Budget.'
+    if (!budgetValue) e.budget = 'Bitte wählen Sie Ihr Budget.'
     setErrors(e)
     setError('')
     if (Object.keys(e).length) return
@@ -175,7 +177,7 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
     if (offer) fd.set('offer_id', offer.id)
     fd.set('iab_amount_eur', noIab ? '0' : String(iabEur))
     if (deadlineKnown && iabEur > 0) fd.set('iab_year', String(yearChoice))
-    fd.set('budget', budget)
+    fd.set('budget', budgetValue)
     const t = deadlineKnown && iabEur > 0 ? timingFor(yearChoice!) : timing
     if (t) fd.set('invest_timing', t)
     if (callback) fd.set('callback_time', callback)
@@ -359,17 +361,17 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
                 <button
                   key={b.value}
                   type="button"
-                  aria-pressed={budget === b.value}
+                  aria-pressed={budgetValue === b.value}
                   onClick={() => {
                     clearErrors()
                     setBudget(b.value)
                   }}
-                  className={choice(budget === b.value)}
+                  className={choice(budgetValue === b.value)}
                 >
                   <span>{b.label}</span>
                   <span className="flex items-center gap-1.5">
                     {recommended === b.value && <span className="shrink-0 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">passt</span>}
-                    {budget === b.value && <Check />}
+                    {budgetValue === b.value && <Check />}
                   </span>
                 </button>
               ))}

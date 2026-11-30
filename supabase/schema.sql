@@ -177,10 +177,8 @@ create table if not exists offer_views (
 );
 alter table offer_views enable row level security;
 
--- Neue Kategorie (Oktober 2026)
-insert into categories (slug, name, icon, sort, is_active) values
-  ('krypto-mining-hardware-iab', 'Bitcoin-Miner & Krypto-Hardware', '⛏️', 8, true)
-on conflict (slug) do nothing;
+-- Kategorie Bitcoin-Miner & Krypto-Hardware entfernt (November 2026): abschalten, wo sie schon angelegt ist
+update categories set is_active = false where slug = 'krypto-mining-hardware-iab';
 
 -- ════════════════════════════════════════════════════════════
 -- Anbieter-Einreichungen (Oktober 2026)

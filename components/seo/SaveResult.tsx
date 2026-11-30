@@ -14,7 +14,18 @@ const input =
  * „Ergebnis speichern & Frist-Erinnerung erhalten“ – the soft step under a calculator result:
  * only e-mail, no password, no forwarding to providers. Folded until clicked, so the result stays calm.
  */
-export function SaveResult({ iabAmount, year, summary }: { iabAmount: number; year: number; summary: string }) {
+export function SaveResult({
+  iabAmount,
+  year,
+  summary,
+  light = false,
+}: {
+  iabAmount: number
+  year: number
+  summary: string
+  /** on a light background */
+  light?: boolean
+}) {
   const [open, setOpen] = useState(false)
   const [state, action, pending] = useActionState<LeadFormState, FormData>(saveResult, null)
   const tRef = useRef<HTMLInputElement>(null)
@@ -31,12 +42,12 @@ export function SaveResult({ iabAmount, year, summary }: { iabAmount: number; ye
   }, [state])
 
   if (state?.ok) {
-    return <p className="text-sm text-slate-300">✓ Gespeichert. Wir haben Ihnen das Ergebnis per E-Mail geschickt.</p>
+    return <p className={`text-sm ${light ? 'text-slate-600' : 'text-slate-300'}`}>✓ Gespeichert. Wir haben Ihnen das Ergebnis per E-Mail geschickt.</p>
   }
 
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className="text-sm font-medium text-slate-300 underline underline-offset-2 hover:text-white">
+      <button type="button" onClick={() => setOpen(true)} className={`text-sm font-medium underline underline-offset-2 ${light ? 'text-slate-600 hover:text-slate-900' : 'text-slate-300 hover:text-white'}`}>
         Ergebnis speichern & Frist-Erinnerung erhalten
       </button>
     )
@@ -46,7 +57,7 @@ export function SaveResult({ iabAmount, year, summary }: { iabAmount: number; ye
   return (
     <form
       noValidate
-      className="space-y-3 rounded-xl bg-white p-4"
+      className={`space-y-3 rounded-xl bg-white p-4 ${light ? 'ring-1 ring-slate-200' : ''}`}
       onSubmit={(e) => {
         e.preventDefault()
         const fd = new FormData(e.currentTarget)

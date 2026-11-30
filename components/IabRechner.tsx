@@ -334,7 +334,7 @@ export function IabRechner({ initialCategory, offers = [] }: { initialCategory?:
 /** The calculator must not end in a dead end: offers for the chosen investment good within the budget, each with an inquiry button */
 function MatchingOffers({ offers, category, investment, iab }: { offers: MarketOffer[]; category: string; investment: number; iab: number }) {
   const cat = getCategory(category)
-  // Categories still under review (e.g. mining hardware) are not recommended
+  // Categories still under review are not recommended
   const eligible = offers.filter(
     (o) => !getCategory(o.category_slug)?.comingSoon && (o.min_investment_cents == null || o.min_investment_cents / 100 <= investment),
   )

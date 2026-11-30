@@ -26,8 +26,9 @@ export function ZinsTimeline({ year }: { year: number }) {
   return (
     <figure className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <svg viewBox={`0 0 ${W} 205`} role="img" aria-labelledby={`zins-title-${year}`} className="h-auto w-full">
+        {/* One string: several text children in an SVG <title> break hydration */}
         <title id={`zins-title-${year}`}>
-          Zeitstrahl IAB {year}: Investition bis {formatDeadline(year)}, Zinsen bei Auflösung ab {zins.toLocaleDateString('de-DE')}
+          {`Zeitstrahl IAB ${year}: Investition bis ${formatDeadline(year)}, Zinsen bei Auflösung ab ${zins.toLocaleDateString('de-DE')}`}
         </title>
         {/* Investment window */}
         <rect x={x(start)} y={28} width={x(frist) - x(start)} height={30} rx={6} className="fill-emerald-100" />

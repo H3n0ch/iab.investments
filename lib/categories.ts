@@ -303,62 +303,6 @@ export const CATEGORIES: Category[] = [
       },
     ],
   },
-  {
-    slug: 'krypto-mining-hardware-iab',
-    // Under review: not recommended by check/calculator, not promoted on the home page
-    comingSoon: true,
-    sampleProject: {
-      title: 'ASIC-Miner mit Hosting in einem deutschen Rechenzentrum',
-      location: 'Musterbeispiel',
-      text: 'Aktuelle ASIC-Miner, die ein Hosting-Anbieter in einem inländischen Rechenzentrum betreibt und wartet. Erträge schwanken mit Bitcoin-Kurs und Netzwerk-Schwierigkeit.',
-      facts: [['Investition', 'ca. 20.000 € netto'], ['Möglicher IAB', 'bis 10.000 €'], ['Standort', 'Inland (wichtig für § 7g)'], ['Risiko', 'hoch']],
-    },
-    riskNote:
-      'Bitcoin-Miner sind beim IAB heikel. Das Wirtschaftsgut muss im Jahr der Anschaffung und im Folgejahr vermietet oder in einer inländischen Betriebsstätte (fast) ausschließlich betrieblich genutzt werden (§ 7g Abs. 6 EStG). Bei Hosting im Ausland ist das fraglich. Erträge schwanken stark, die Hardware veraltet schnell. Keine Steuerberatung: Lassen Sie das Modell vor einer Anfrage von Ihrem Steuerberater prüfen.',
-    name: 'Bitcoin-Miner & Krypto-Hardware',
-    short: 'ASIC-Miner und Mining-Rigs, betrieben in einem professionellen Rechenzentrum',
-    icon: '⛏️',
-    minInvestment: 10000,
-    yieldProfile: 'Mining-Erträge (BTC) / Vermietung von Hashrate',
-    effort: 'gering',
-    goals: ['rendite', 'steuer'],
-    gradient: 'from-amber-400 via-orange-500 to-slate-800',
-    image: {
-      src: '/images/categories/krypto-mining-hardware-iab.jpg',
-      alt: 'Regale mit Mining-Hardware in einem Rechenzentrum',
-      position: 'center 75%',
-      source: 'https://commons.wikimedia.org/ (Bitcoin-Mining-Farm Island) – Herkunft bitte prüfen',
-      credit: 'Foto: Marco Krohn, CC BY-SA 4.0, via Wikimedia Commons',
-    },
-    seoTitle: 'Bitcoin-Miner mit IAB: Krypto-Mining-Hardware als Investitionsgut?',
-    seoDescription:
-      'ASIC-Miner und Krypto-Hardware über den Investitionsabzugsbetrag finanzieren? Voraussetzungen, Standortfrage und Risiken. Jetzt für geprüfte Anbieter vormerken.',
-    intro:
-      'Beim Mining-Investment kaufen Sie ASIC-Miner oder andere Mining-Hardware, die ein Betreiber in einem Rechenzentrum betreibt. Je nach Modell erhalten Sie Mining-Erträge in Bitcoin oder Mieteinnahmen für die bereitgestellte Rechenleistung. Wir prüfen derzeit Anbieter und vermitteln erst, wenn ein Modell steuerlich und wirtschaftlich nachvollziehbar ist.',
-    highlights: [
-      'Hardware ist ein bewegliches Wirtschaftsgut',
-      'Betrieb und Wartung durch Hosting-Anbieter',
-      'Kurze Nutzungsdauer, hohes Ertragsrisiko',
-    ],
-    faq: [
-      {
-        q: 'Ist ein Bitcoin-Miner für den IAB begünstigt?',
-        a: 'Ein ASIC-Miner ist ein abnutzbares bewegliches Wirtschaftsgut und kann grundsätzlich begünstigt sein. Voraussetzung ist, dass er im Jahr der Anschaffung und im Folgejahr vermietet oder in einer inländischen Betriebsstätte fast ausschließlich betrieblich genutzt wird. Bei selbst betriebenen Minern, die im Ausland gehostet werden, ist das fraglich.',
-      },
-      {
-        q: 'Wovon hängt der Ertrag beim Mining ab?',
-        a: 'Vom Bitcoin-Kurs, der Netzwerk-Schwierigkeit, den Stromkosten am Standort und der Effizienz der Hardware. Mit jedem Halving, das nächste wird um 2028 erwartet, halbiert sich die Blockbelohnung. Erträge sind daher stark schwankend und nicht planbar.',
-      },
-      {
-        q: 'Wie lange sind Mining-Geräte wirtschaftlich nutzbar?',
-        a: 'ASIC-Miner werden durch neue, effizientere Generationen schnell verdrängt und sind oft nach zwei bis drei Jahren kaum noch rentabel. Rechnen Sie mit einem hohen Wertverlust.',
-      },
-      {
-        q: 'Warum gibt es hier noch keine Angebote?',
-        a: 'Wir prüfen Anbieter derzeit auf Standort, Vertragsmodell und steuerliches Konzept. Wenn Sie sich vormerken, informieren wir Sie, sobald ein geprüftes Angebot verfügbar ist.',
-      },
-    ],
-  },
 ]
 
 export function getCategory(slug: string): Category | undefined {

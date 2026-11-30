@@ -1,12 +1,12 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
 import { AufloesenRechner } from '@/components/AufloesenRechner'
 import { Faq } from '@/components/Faq'
 import { GuideCards } from '@/components/GuideCards'
 import { InquiryModal } from '@/components/InquiryModal'
+import { TeilinvestitionRechner } from '@/components/TeilinvestitionRechner'
 import { KeyFacts, QuickAnswer, Section, Sources, TextLink, Toc } from '@/components/seo/Blocks'
-import { CtaButton, TrustLine } from '@/components/seo/CtaCard'
+import { CalcHero } from '@/components/seo/CalcHero'
 import { ProjectPreview } from '@/components/seo/ProjectPreview'
 import { ZinsTimeline } from '@/components/seo/ZinsTimeline'
 import { lapseCost } from '@/lib/aufloesen'
@@ -26,7 +26,7 @@ export const revalidate = 300
 const PATH = '/iab-aufloesen'
 const UPDATED = 'Oktober 2026'
 const MODIFIED = '2026-10-11'
-const TITLE = 'IAB auflösen: Kosten & Zinsen berechnen'
+const TITLE = 'IAB auflösen: Kosten, Frist & Zinsen-Rechner'
 const DESCRIPTION =
   'Auflösung des IAB: Was kostet es, wenn der Investitionsabzugsbetrag aufgelöst wird? Nachzahlung + 0,15 % Zinsen pro Monat berechnen, Frist prüfen, Auswege.'
 
@@ -73,14 +73,15 @@ const FAQ: FaqItem[] = [
 ]
 
 const TOC = [
-  { id: 'bedeutung', label: 'Auflösung des IAB: was das bedeutet' },
+  { id: 'rechner', label: 'Ihre Kosten berechnen (Rechner)' },
+  { id: 'bedeutung', label: 'Investitionsabzugsbetrag auflösen: was das bedeutet' },
   { id: 'fristen', label: 'Wann der IAB aufgelöst wird: Fristen je Jahrgang' },
   { id: 'kosten', label: 'Was die Auflösung kostet: Nachzahlung und Zinsen' },
+  { id: 'teilinvestition', label: 'Teilweise investieren: Wie viel IAB bleibt?' },
   { id: 'projekte', label: 'Projekte, die jetzt noch passen' },
   { id: 'freiwillig', label: 'Investitionsabzugsbetrag freiwillig oder teilweise auflösen' },
   { id: 'anschaffung', label: 'Auflösung bei Anschaffung' },
   { id: 'auswege', label: 'Auflösung vermeiden: was bis Fristende lieferbar ist' },
-  { id: 'rechner', label: 'Ihre Kosten berechnen (Rechner)' },
   { id: 'fragen', label: 'Häufige Fragen' },
 ]
 
@@ -108,36 +109,32 @@ export default async function IabAufloesenPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(d) }} />
       ))}
 
-      {/* ── Hero: H1, direct answer, one button ── */}
-      <section className="hero-under-header relative overflow-hidden bg-hero">
-        {/* Same photo as the inquiry modal – mobile: full width under the navy overlay, md+: right half fading into the navy */}
-        <div aria-hidden className="absolute inset-y-0 right-0 left-0 md:left-1/2">
-          <Image src="/images/anfrage.jpg" alt="" fill loading="eager" fetchPriority="high" sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: 'center 72%' }} />
-          <div className="absolute inset-0 bg-hero/85 md:bg-transparent md:bg-linear-to-r md:from-hero md:via-hero/50 md:to-hero/10" />
-        </div>
-        <div className="relative mx-auto max-w-6xl px-4 py-8 sm:py-12">
-          <nav className="text-xs text-slate-400">
+      {/* ── Hero: the calculator is the eye-catcher, the direct answer sits next to it ── */}
+      <CalcHero
+        breadcrumb={
+          <>
             <Link href="/" className="hover:text-white">Start</Link> / IAB auflösen
-          </nav>
-          <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            IAB auflösen: Was die Auflösung kostet und wie Sie sie vermeiden
-          </h1>
-          <div className="mt-4">
-            <QuickAnswer updated={UPDATED}>
-              Wird ein Investitionsabzugsbetrag nicht bis zum Ende des dritten Folgejahres investiert, kommt es zur{' '}
-              <strong className="text-white">Auflösung des IAB</strong>: Das Finanzamt macht den Abzug im Jahr der Bildung rückgängig. Sie zahlen
-              die gesparte Steuer nach, plus <strong className="text-white">0,15 % Zinsen pro Monat</strong>. Für einen IAB aus {urgent} endet die
-              Frist am <strong className="text-amber-300">{formatDeadline(urgent)}</strong>.
-            </QuickAnswer>
-          </div>
-          <div className="mt-6">
-            <CtaButton where="hero" />
-            <div className="mt-2">
-              <TrustLine dark />
-            </div>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        kicker="Investitionsabzugsbetrag (IAB)"
+        title="IAB auflösen oder investieren? Was die Auflösung kostet und wie Sie sie vermeiden"
+        intro={
+          <QuickAnswer updated={UPDATED}>
+            Wird ein Investitionsabzugsbetrag nicht bis zum Ende des dritten Folgejahres investiert, kommt es zur{' '}
+            <strong className="text-white">Auflösung des IAB</strong>: Das Finanzamt muss den Investitionsabzugsbetrag auflösen und macht den Abzug
+            im Jahr der Bildung rückgängig. Sie zahlen
+            die gesparte Steuer nach, plus <strong className="text-white">0,15 % Zinsen pro Monat</strong>. Für einen IAB aus {urgent} endet die
+            Frist am <strong className="text-amber-300">{formatDeadline(urgent)}</strong>.
+          </QuickAnswer>
+        }
+        facts={[
+          { value: '31.12.', label: 'Stichtag im 3. Folgejahr: die Lieferung zählt', source: '§ 7g Abs. 3 EStG' },
+          { value: '50 %', label: 'der Anschaffungskosten decken den IAB', source: '§ 7g Abs. 2 EStG' },
+          { value: '1,8 %', label: 'Zinsen pro Jahr auf die Nachzahlung', source: '§ 238 Abs. 1a AO' },
+        ]}
+      >
+        <AufloesenRechner />
+      </CalcHero>
 
       {/* ── Content (element budget: key facts, text, one graphic, project preview, folded tool, FAQ, sources) ── */}
       <div className="mx-auto max-w-3xl space-y-10 px-4 py-12 leading-relaxed text-slate-700">
@@ -153,7 +150,7 @@ export default async function IabAufloesenPage() {
 
         <Toc items={TOC} />
 
-        <Section id="bedeutung" title="Auflösung des IAB: was das bedeutet">
+        <Section id="bedeutung" title="Investitionsabzugsbetrag auflösen: was das bedeutet">
           <p>
             Ein Investitionsabzugsbetrag ist ein Versprechen an das Finanzamt: Sie ziehen bis zu 50 % einer geplanten Investition vorab vom Gewinn ab
             und investieren innerhalb von drei Jahren. Bleibt die Investition aus, wird der Abzug <strong>im Jahr seiner Bildung rückgängig gemacht</strong>{' '}
@@ -199,14 +196,33 @@ export default async function IabAufloesenPage() {
             nicht erst mit der Auflösung, sondern schon 15 Monate nach Ende des Bildungsjahres.
           </p>
           <ZinsTimeline year={exampleYear} />
+          <h3 className="pt-2 text-lg font-bold text-slate-900">Beispielrechnung: IAB von 50.000 € auflösen</h3>
           <p>
             <strong>Beispiel {exampleYear}:</strong> Ein Unternehmer bildet für {exampleYear} einen IAB von 50.000 € bei 120.000 € zu versteuerndem
             Einkommen (Einzelveranlagung). Investiert er nicht bis {formatDeadline(exampleYear)}, zahlt er <strong>{eur(ex.backTax)}</strong> Steuern
             nach. Kommt der geänderte Bescheid etwa ein halbes Jahr nach Fristende, sind das {ex.months} Zinsmonate, also weitere{' '}
             <strong>{eur(ex.interest)}</strong>. Zusammen <strong>{eur(ex.total)}</strong>. Mit Ihren eigenen Zahlen rechnet der{' '}
-            <a href="#rechner" className="font-medium text-emerald-700 underline underline-offset-2">Rechner weiter unten</a>.
+            <a href="#rechner" className="font-medium text-emerald-700 underline underline-offset-2">Rechner oben</a>.
           </p>
         </Section>
+
+        <Section id="teilinvestition" title="Teilweise investieren: Wie viel IAB bleibt?">
+          <p>
+            Der IAB muss nicht ganz oder gar nicht genutzt werden. Jeder investierte Euro deckt 50 Cent des Abzugs; gestrichen wird nur der Teil,
+            der danach offen bleibt.
+          </p>
+        </Section>
+      </div>
+
+      <div className="mx-auto max-w-4xl px-4 pb-12">
+        <TeilinvestitionRechner />
+      </div>
+
+      <div className="mx-auto max-w-3xl space-y-10 px-4 pb-12 leading-relaxed text-slate-700">
+        <p className="text-sm text-slate-500">
+          Lieber den ganzen IAB retten? <a href="#rechner" className="font-medium text-emerald-700 underline underline-offset-2">Zum Rechner</a> oder direkt
+          passende Projekte ansehen:
+        </p>
       </div>
 
       {/* Project preview: the call to action in the text */}
@@ -248,31 +264,10 @@ export default async function IabAufloesenPage() {
           </p>
           <p>
             Entscheidend ist die <strong>Lieferung</strong>, nicht die Bestellung. Kurzfristig umsetzbar sind oft{' '}
-            <TextLink href="/photovoltaik-iab">PV-Modulpakete in Solarparks</TextLink>, <TextLink href="/batteriespeicher-iab">Batteriespeicher</TextLink>{' '}
+            <TextLink href="/photovoltaik-iab">Photovoltaik-Modulpakete in Solarparks</TextLink>, <TextLink href="/batteriespeicher-iab">Batteriespeicher</TextLink>{' '}
             und sofort verfügbare <TextLink href="/tiny-house-iab">Tiny Houses</TextLink>.
           </p>
         </Section>
-      </div>
-
-      {/* Optional calculator: folded, offered below the explanation instead of dominating the top of the page */}
-      <div className="mx-auto max-w-6xl px-4 pb-10">
-        <details id="rechner" className="group scroll-mt-28 rounded-2xl border border-slate-200 bg-white shadow-sm open:bg-linear-to-br open:from-hero open:to-hero-2">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 sm:p-6">
-            <span>
-              <span className="block text-lg font-bold text-slate-900 group-open:text-white">Ihre Kosten der Auflösung berechnen</span>
-              <span className="mt-0.5 block text-sm text-slate-500 group-open:text-slate-300">
-                Optional: mit Ihrem IAB-Betrag, Jahrgang und Einkommen. Steuernachzahlung und Zinsen auf den Euro.
-              </span>
-            </span>
-            <span className="shrink-0 rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 group-open:border-white/30 group-open:text-white">
-              <span className="group-open:hidden">Rechner öffnen</span>
-              <span className="hidden group-open:inline">Schließen</span>
-            </span>
-          </summary>
-          <div className="px-5 pb-6 sm:px-6">
-            <AufloesenRechner />
-          </div>
-        </details>
       </div>
 
       <div className="mx-auto max-w-3xl space-y-10 px-4 pb-12">

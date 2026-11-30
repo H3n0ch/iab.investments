@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useRef, useState } from 'react'
 import { lapseCost } from '@/lib/aufloesen'
 import { CATEGORIES, getCategory } from '@/lib/categories'
 import { formatDeadline, iabDeadline, iabYears } from '@/lib/iab'
@@ -8,6 +8,7 @@ import { eur, isTaxYear } from '@/lib/rechner'
 import type { MarketOffer } from '@/lib/supabase/types'
 import type { TaxYear } from '@/lib/tax'
 import { track } from '@/lib/track'
+import { useNow } from '@/lib/useNow'
 import { LeadForm } from './LeadForm'
 import { OfferCard } from './OfferList'
 import { SaveResult } from './seo/SaveResult'
@@ -24,17 +25,6 @@ const euroIn = (v: string) => Number(v.replace(/[^\d]/g, '')) || 0
 const show = (n: number) => (n ? n.toLocaleString('de-DE') : '')
 /** Deadline leads are only offered categories with a lead buyer */
 const LIVE_SLUGS = CATEGORIES.filter((c) => !c.comingSoon).map((c) => c.slug)
-
-// Current time, ticking once a minute. null during server rendering and hydration, so the markup matches.
-const subscribeMinute = (cb: () => void) => {
-  const t = setInterval(cb, 60_000)
-  return () => clearInterval(t)
-}
-const minuteSnapshot = () => Math.floor(Date.now() / 60_000) * 60_000
-const serverSnapshot = () => null
-function useNow(): number | null {
-  return useSyncExternalStore(subscribeMinute, minuteSnapshot, serverSnapshot)
-}
 
 function Countdown({ year, now }: { year: number; now: number | null }) {
   // Deadline = end of 31.12. (German time is close enough for a countdown)

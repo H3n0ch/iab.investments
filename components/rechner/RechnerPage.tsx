@@ -1,11 +1,12 @@
 import Link from 'next/link'
 import { Faq } from '@/components/Faq'
 import { GuideCards } from '@/components/GuideCards'
-import { IabRechner } from '@/components/IabRechner'
 import { LeadForm } from '@/components/LeadForm'
+import { IabRechnerHero } from '@/components/rechner/IabRechnerHero'
+import { CalcHero } from '@/components/seo/CalcHero'
+import { TeilinvestitionRechner } from '@/components/TeilinvestitionRechner'
 import { CATEGORIES, type Category } from '@/lib/categories'
 import type { FaqItem } from '@/lib/faq'
-import { getAllOffers } from '@/lib/offers'
 import { computeCalc, eur, pct } from '@/lib/rechner'
 import { guidesBySlug } from '@/lib/wissen'
 
@@ -60,8 +61,6 @@ const AUDIENCES = [
 ]
 
 export async function RechnerPage({ category }: { category?: Category }) {
-  // Offers for the result step („Passende Angebote für Ihre … IAB“)
-  const offers = await getAllOffers()
   const subject = category ? `für ${category.name}` : ''
   // Worked example for „investitionsabzugsbetrag beispiel“
   const ex = computeCalc({ zvE: 120000, joint: false, investment: 100000, year: 2026, church: 0, businesses: 1, profit: 120000, iab: 50000, category: '' })
@@ -79,27 +78,46 @@ export async function RechnerPage({ category }: { category?: Category }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />
-      <section className="hero-under-header bg-linear-to-br from-hero to-hero-2">
-        <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
-          <nav className="text-xs text-slate-400">
-            <Link href="/" className="hover:text-white">Start</Link> /{' '}
+      <CalcHero
+        breadcrumb={
+          <>
+            <Link href="/" className="hover:text-slate-900">Start</Link> /{' '}
             {category ? (
               <>
-                <Link href="/iab-rechner" className="hover:text-white">IAB-Rechner</Link> / {category.name}
+                <Link href="/iab-rechner" className="hover:text-slate-900">IAB-Rechner</Link> / {category.name}
               </>
             ) : (
               'IAB-Rechner'
             )}
-          </nav>
-          <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            {category ? `IAB-Rechner ${category.name}` : 'IAB-Rechner 2026'}: Steuerersparnis live berechnen
-          </h1>
-          <p className="mb-8 mt-3 max-w-3xl text-slate-300">
-            Einkommen, Investition und IAB eingeben und sofort sehen, wie viel Steuer Sie sparen, wie viel jeder weitere Euro bringt und ob
-            sich die Verteilung auf mehrere Jahre lohnt. Tarif nach § 32a EStG für 2023 bis 2026, mit Solidaritätszuschlag und Kirchensteuer.
-            Alle Beträge netto.
+          </>
+        }
+        tone="light"
+        kicker="Investitionsabzugsbetrag (IAB)"
+        title={<>{category ? `IAB-Rechner ${category.name}` : 'IAB-Rechner 2026'}: Steuerersparnis live berechnen</>}
+        intro={
+          <p className="max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
+            Mit dem IAB ziehen Sie bis zu 50 % einer geplanten Investition schon heute vom Gewinn ab. Die Steuer sinkt jetzt, investiert wird
+            innerhalb von drei Jahren. Bleibt die Investition aus, wird der Abzug gestrichen und die Steuer mit Zinsen nachgefordert.
           </p>
-          <IabRechner initialCategory={category?.slug} offers={offers} />
+        }
+        facts={[
+          { value: '50 %', label: 'der geplanten Investition vorab absetzen', source: '§ 7g Abs. 1 EStG' },
+          { value: '200.000 €', label: 'Höchstbetrag je Betrieb', source: '§ 7g Abs. 1 EStG' },
+          { value: '3 Jahre', label: 'Zeit zum Investieren', source: '§ 7g Abs. 3 EStG' },
+        ]}
+      >
+        <IabRechnerHero />
+      </CalcHero>
+
+      {/* Partial investment: how much of the IAB a smaller investment still rescues */}
+      <section id="teilinvestition" className="scroll-mt-28 bg-white">
+        <div className="mx-auto max-w-4xl px-4 py-12">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Teilweise investieren: Wie viel IAB bleibt?</h2>
+          <p className="mb-6 mt-2 max-w-2xl leading-relaxed text-slate-600">
+            Der IAB muss nicht ganz oder gar nicht genutzt werden. Jeder investierte Euro deckt 50 Cent des Abzugs; gestrichen wird nur der Teil,
+            der danach offen bleibt.
+          </p>
+          <TeilinvestitionRechner />
         </div>
       </section>
 
