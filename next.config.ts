@@ -10,6 +10,8 @@ const nextConfig: NextConfig = {
         destination: a.path!,
         permanent: true,
       })),
+      // Keyword URL shortened (November 2026): target "degressive afa / abschreibung"
+      { source: "/degressive-afa-bewegliche-wirtschaftsgueter", destination: "/degressive-afa", permanent: true },
       // Category removed (Wohnmobile) – old links go to the overview
       { source: "/wohnmobil-iab/:path*", destination: "/angebote", permanent: true },
       { source: "/iab-rechner/wohnmobil:rest(.*)", destination: "/iab-rechner", permanent: true },

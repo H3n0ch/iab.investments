@@ -82,7 +82,7 @@ export default function SoFunktioniertsPage() {
           </p>
           <p className="mt-3">
             Wenn Sie sich zuerst mit den Regeln vertraut machen möchten, lesen Sie unseren Grundlagenartikel{' '}
-            <Link href="/ratgeber/investitionsabzugsbetrag" className="font-medium text-emerald-700 underline underline-offset-2">
+            <Link href="/investitionsabzugsbetrag" className="font-medium text-emerald-700 underline underline-offset-2">
               Investitionsabzugsbetrag einfach erklärt
             </Link>
             .

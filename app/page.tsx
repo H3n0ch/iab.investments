@@ -14,8 +14,18 @@ import { HOME_FAQ } from '@/lib/faq'
 import { formatDeadline, iabYears } from '@/lib/iab'
 import { getAllOffers } from '@/lib/offers'
 import { guidesBySlug } from '@/lib/wissen'
+import { ldJson, organizationLd } from '@/lib/seo'
+import type { Metadata } from 'next'
 
 export const revalidate = 300
+
+// Canonical lives here, not in the layout: a layout canonical would be inherited by every page without its own
+export const metadata: Metadata = {
+  title: { absolute: 'IAB läuft aus? Investitionsgut finden | iab.investments' },
+  description:
+    'Ihr Investitionsabzugsbetrag läuft aus? In 30 Sekunden passende Wirtschaftsgüter finden: PV, Batteriespeicher, Tiny House. Kostenlos und unverbindlich.',
+  alternates: { canonical: '/' },
+}
 
 const HERO_IMAGE = getCategory('batteriespeicher-iab')!.image!
 
@@ -195,6 +205,9 @@ export default async function Home() {
           Alle Fragen zum IAB →
         </Link>
       </section>
+      {organizationLd().map((d, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(d) }} />
+      ))}
     </>
   )
 }

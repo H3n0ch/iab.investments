@@ -1,5 +1,5 @@
-// Conversion tracking via Plausible (cookieless). No-op when the script isn't loaded
-// (NEXT_PUBLIC_PLAUSIBLE_DOMAIN unset, ad blocker, server).
+// Conversion tracking via Plausible (cookieless) and/or Google Analytics (after consent).
+// No-op when neither script is loaded (env unset, no consent, ad blocker, server).
 
 type Props = Record<string, string | number | boolean>
 
@@ -12,7 +12,10 @@ declare global {
 export function track(event: string, props?: Props) {
   if (typeof window === 'undefined') return
   try {
-    window.plausible?.(event, props ? { props: { page: window.location.pathname, ...props } } : { props: { page: window.location.pathname } })
+    const all = { page: window.location.pathname, ...props }
+    window.plausible?.(event, { props: all })
+    // Google Analytics: only defined after cookie consent (components/CookieConsent.tsx)
+    window.gtag?.('event', event, all)
   } catch {
     // Tracking must never break a form
   }

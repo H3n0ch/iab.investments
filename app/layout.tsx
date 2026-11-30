@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { SiteModal } from "@/components/SiteModal";
 import { FloatingContact } from "@/components/FloatingContact";
 import { InquiryModal } from "@/components/InquiryModal";
+import { CookieConsent } from "@/components/CookieConsent";
 import { CATEGORIES } from "@/lib/categories";
 import "./globals.css";
 
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           form={{ preselected: [], options: CATEGORIES.filter((c) => !c.comingSoon).map((c) => c.slug), source: "landing", submitLabel: "Unterlagen & Kalkulation anfordern" }}
         />
         <FloatingContact />
+        <CookieConsent />
         {PLAUSIBLE_DOMAIN && (
           <>
             {/* Queue events fired before the script has loaded */}

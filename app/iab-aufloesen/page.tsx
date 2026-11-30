@@ -80,7 +80,7 @@ const TOC = [
   { id: 'teilinvestition', label: 'Teilweise investieren: Wie viel IAB bleibt?' },
   { id: 'projekte', label: 'Projekte, die jetzt noch passen' },
   { id: 'freiwillig', label: 'Investitionsabzugsbetrag freiwillig oder teilweise auflösen' },
-  { id: 'anschaffung', label: 'Auflösung bei Anschaffung' },
+  { id: 'anschaffung', label: 'Wenn Sie fristgerecht investieren' },
   { id: 'auswege', label: 'Auflösung vermeiden: was bis Fristende lieferbar ist' },
   { id: 'fragen', label: 'Häufige Fragen' },
 ]
@@ -159,7 +159,7 @@ export default async function IabAufloesenPage() {
           <p>
             Mit „Auflösung Investitionsabzugsbetrag“ ist manchmal auch etwas anderes gemeint: die <strong>Hinzurechnung bei Anschaffung</strong>, wenn Sie
             wie geplant investieren. Dann wird der IAB gewinnerhöhend hinzugerechnet und mit den Anschaffungskosten verrechnet, ganz ohne Nachzahlung.
-            Diesen Fall erklärt der Abschnitt <a href="#anschaffung" className="font-medium text-emerald-700 underline underline-offset-2">Auflösung bei Anschaffung</a>.
+            Diesen Fall erklärt der Abschnitt <a href="#anschaffung" className="font-medium text-emerald-700 underline underline-offset-2">Wenn Sie fristgerecht investieren</a>.
           </p>
         </Section>
 
@@ -242,16 +242,21 @@ export default async function IabAufloesenPage() {
             günstiger ist, klären Sie mit Ihrem Steuerberater.
           </p>
           <p>
+            Wie Sie das Finanzamt informieren, welcher Bescheid geändert wird und ein Musterschreiben finden Sie unter{' '}
+            <TextLink href="/iab-rueckgaengigmachung">Rückgängigmachung des IAB</TextLink>.
+          </p>
+          <p>
             <strong>Frist verlängern geht nicht.</strong> Die Corona-Sonderregeln galten nur für IAB aus 2017 bis 2019 und sind ausgelaufen.
           </p>
         </Section>
 
-        <Section id="anschaffung" title="Auflösung bei Anschaffung">
+        <Section id="anschaffung" title="Wenn Sie fristgerecht investieren">
           <p>
             Investieren Sie fristgerecht, wird der IAB im Jahr der Anschaffung dem Gewinn <strong>hinzugerechnet</strong> (§ 7g Abs. 2 EStG), höchstens 50 %
             der Anschaffungskosten. Gleichzeitig mindern Sie die Anschaffungskosten um denselben Betrag. Beides hebt sich auf. Auf die geminderten
-            Kosten ist zusätzlich eine <TextLink href="/ratgeber/sonderabschreibung-7g">Sonderabschreibung von 40 %</TextLink> möglich. Beispiel: Bei
-            100.000 € Investition und 50.000 € IAB bleiben 50.000 € Anschaffungskosten, davon 20.000 € Sonder-AfA im ersten Jahr.
+            Kosten ist zusätzlich eine <TextLink href="/sonderabschreibung-7g">Sonderabschreibung von 40 %</TextLink> möglich. Beispiel: Bei
+            100.000 € Investition und 50.000 € IAB bleiben 50.000 € Anschaffungskosten, davon 20.000 € Sonder-AfA im ersten Jahr. Die
+            Buchungssätze für SKR03 und SKR04 stehen unter <TextLink href="/iab-buchen">IAB buchen</TextLink>.
           </p>
         </Section>
 

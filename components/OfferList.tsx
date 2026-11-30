@@ -233,6 +233,21 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
   const facts = cardFacts(c.slug, o.public_facts ?? [])
   const excerpt = o.description ? o.description.slice(0, 160).trimEnd() + (o.description.length > 160 ? '…' : '') : null
 
+  // Hover overlay: only what the card body does not already show
+  const minEuro = o.min_investment_cents != null ? o.min_investment_cents / 100 : null
+  const shownKeys = new Set(facts.map((f) => f.key))
+  const hoverFacts: [string, string][] = [
+    ...(minEuro != null
+      ? ([
+          ['IAB vorab (50 %)', `bis ${formatEuro(minEuro / 2)}`],
+          ['Steuerwirkung bei 42 %', `ca. ${formatEuro(Math.round((minEuro / 2) * 0.42))}`],
+        ] as [string, string][])
+      : []),
+    ...(o.public_facts ?? []).filter((f) => !shownKeys.has(f.key)).map((f) => [f.label, f.value] as [string, string]),
+    ...(c.cardFacts ?? []),
+  ].slice(0, 5)
+  const photoCount = (o.image_url ? 1 : 0) + (o.gallery?.length ?? 0)
+
   const priceBlock = (compact: boolean) => (
     <div className={compact ? 'flex flex-wrap items-baseline gap-x-4 gap-y-1' : 'flex flex-col items-end gap-1'}>
       <div className="flex items-baseline gap-1.5">
@@ -253,19 +268,48 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
     >
       <div className="flex flex-col sm:flex-row">
         {/* ── Image ─────────────────────────────── */}
-        <div className={`relative h-48 w-full shrink-0 overflow-hidden bg-linear-to-br sm:h-auto sm:w-64 lg:w-72 ${c.gradient}`}>
+        <div className={`relative h-56 w-full shrink-0 overflow-hidden bg-linear-to-br sm:h-auto sm:min-h-60 sm:w-80 lg:w-96 ${c.gradient}`}>
           {o.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element -- arbitrary provider URLs
-            <img src={o.image_url} alt={o.title} className="absolute inset-0 h-full w-full object-cover" />
+            <img src={o.image_url} alt={o.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
           ) : c.image ? (
-            <>
-              <Image src={c.image.src} alt={c.image.alt} fill sizes="(min-width: 1024px) 288px, (min-width: 640px) 256px, 100vw" className="object-cover" style={{ objectPosition: c.image.position }} />
-              {c.image.credit && <span className="absolute right-1.5 top-1 text-[8px] text-white/70">{c.image.credit}</span>}
-            </>
+            <Image
+              src={c.image.src}
+              alt={c.image.alt}
+              fill
+              sizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              style={{ objectPosition: c.image.position }}
+            />
           ) : null}
-          <div className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+
+          {/* Overlay like the homepage category cards: soft gradient, details on hover */}
+          <span className="absolute inset-0 bg-linear-to-b from-slate-950/10 via-transparent to-slate-950/60" />
+          <span className="absolute inset-0 bg-slate-950/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
+
+          {/* Extra details – top of the image, on hover / focus */}
+          <dl className="absolute inset-x-0 top-0 divide-y divide-white/15 border-b border-white/15 p-4 pt-3 text-[13px] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+            {hoverFacts.map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-4 py-1.5">
+                <dt className="text-white/60">{k}</dt>
+                <dd className="text-right font-medium text-white/95">{v}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <span className="absolute bottom-3 left-3 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
             {c.name}
-          </div>
+          </span>
+
+          {photoCount > 1 && (
+            <span className="absolute left-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0">
+              {photoCount} Fotos
+            </span>
+          )}
+
+          {!o.image_url && c.image?.credit && (
+            <span className="absolute right-1.5 top-1 text-[8px] text-white/70">{c.image.credit}</span>
+          )}
         </div>
 
         {/* ── Middle: content ─────────────────────── */}

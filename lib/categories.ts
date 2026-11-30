@@ -8,6 +8,8 @@ export type Category = {
   /** Typischer Mindestbetrag in Euro */
   minInvestment: number
   yieldProfile: string
+  /** Two short, concrete facts shown on the category tile's hover */
+  cardFacts?: [string, string][]
   effort: 'gering' | 'mittel' | 'hoch'
   goals: Goal[]
   /** Tailwind-Gradient für die Bildfläche der Karte */
@@ -44,13 +46,14 @@ export const CATEGORIES: Category[] = [
     icon: '🔋',
     minInvestment: 50000,
     yieldProfile: 'Stromhandel / Netzdienstleistungen / Eigenverbrauch',
+    cardFacts: [['Lebensdauer', '10–15 Jahre, 6.000+ Zyklen'], ['Einsatz', 'Eigener Betrieb oder Speicherpark']],
     effort: 'gering',
     goals: ['rendite', 'eigennutzung', 'steuer'],
     gradient: 'from-emerald-300 via-teal-300 to-cyan-300',
     image: { src: '/images/categories/batteriespeicher-iab.webp', alt: 'Batteriegroßspeicher mit mehreren Speichercontainern', position: 'center 75%', source: 'vom Betreiber eingefügt – Quelle/Lizenz ergänzen' },
-    seoTitle: 'Batteriespeicher mit IAB: Speicher als Investitionsgut nutzen',
+    seoTitle: 'Investitionsabzugsbetrag für Batteriespeicher: Speicher mit IAB nutzen',
     seoDescription:
-      'Batteriespeicher als Investitionsgut für Ihren IAB: Gewerbespeicher oder Anteile an Großspeichern. Passende Anbieter finden, kostenlos und unverbindlich.',
+      'Investitionsabzugsbetrag für Batteriespeicher: Gewerbespeicher oder Großspeicher-Module als Investitionsgut für Ihren IAB. Passende Anbieter finden, kostenlos und unverbindlich.',
     intro:
       'Batteriespeicher lassen sich auf zwei Arten nutzen: als Gewerbespeicher, der im eigenen Betrieb Lastspitzen kappt, oder als Investment in Großspeicher, die Erlöse aus Stromhandel und Netzdienstleistungen erzielen.',
     highlights: [
@@ -93,6 +96,7 @@ export const CATEGORIES: Category[] = [
     icon: '☀️',
     minInvestment: 25000,
     yieldProfile: 'Einspeisevergütung / Direktvermarktung',
+    cardFacts: [['Nutzungsdauer', '20 Jahre lt. AfA-Tabelle'], ['Eigenes Dach', 'nicht nötig']],
     effort: 'gering',
     goals: ['rendite', 'steuer'],
     gradient: 'from-amber-300 via-orange-300 to-rose-300',
@@ -137,6 +141,7 @@ export const CATEGORIES: Category[] = [
     icon: '🏡',
     minInvestment: 75000,
     yieldProfile: 'Mieteinnahmen über Betreiber',
+    cardFacts: [['Rendite lt. Anbietern', 'häufig 4–7 % p.a.'], ['Betrieb', 'Vermietung & Pflege durch Betreiber']],
     effort: 'mittel',
     goals: ['rendite', 'eigennutzung'],
     gradient: 'from-lime-300 via-emerald-300 to-teal-400',
@@ -188,6 +193,7 @@ export const CATEGORIES: Category[] = [
     icon: '⚡',
     minInvestment: 5000,
     yieldProfile: 'Ladeerlöse / Kostenersparnis Flotte',
+    cardFacts: [['Lieferung', 'oft in 4–6 Wochen'], ['Nutzung', 'Flotte, Kunden oder öffentlich']],
     effort: 'mittel',
     goals: ['eigennutzung', 'rendite', 'steuer'],
     gradient: 'from-sky-300 via-blue-300 to-indigo-300',
@@ -231,6 +237,7 @@ export const CATEGORIES: Category[] = [
     icon: '📦',
     minInvestment: 25000,
     yieldProfile: 'Mieteinnahmen über Vermietpool',
+    cardFacts: [['Nutzungsdauer', 'oft 15 Jahre+'], ['Mieter', 'Baustellen & Industrie']],
     effort: 'gering',
     goals: ['rendite', 'eigennutzung', 'steuer'],
     gradient: 'from-slate-300 via-zinc-300 to-stone-400',
@@ -274,6 +281,7 @@ export const CATEGORIES: Category[] = [
     icon: '📺',
     minInvestment: 20000,
     yieldProfile: 'Werbeerlöse über Vermarkter',
+    cardFacts: [['Markt', 'Digital-Out-of-Home wächst'], ['Erlöse', 'abhängig von Auslastung']],
     effort: 'gering',
     goals: ['rendite'],
     gradient: 'from-fuchsia-300 via-violet-300 to-indigo-400',

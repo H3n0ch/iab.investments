@@ -19,6 +19,31 @@ export function articleLd(a: { title: string; description: string; path: string;
   }
 }
 
+/** Site-wide entity for the home page: who runs the site (E-E-A-T) and the site name shown in results */
+export function organizationLd() {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      '@id': `${APP_URL}/#organization`,
+      name: 'iab.investments',
+      url: APP_URL,
+      logo: `${APP_URL}/icon.svg`,
+      email: 'info@iab.investments',
+      description: 'Marktplatz für bewegliche Wirtschaftsgüter, mit denen Unternehmer einen Investitionsabzugsbetrag (§ 7g EStG) fristgerecht nutzen.',
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${APP_URL}/#website`,
+      name: 'iab.investments',
+      url: APP_URL,
+      inLanguage: 'de-DE',
+      publisher: { '@id': `${APP_URL}/#organization` },
+    },
+  ]
+}
+
 export function breadcrumbLd(items: { name: string; path: string }[]) {
   return {
     '@context': 'https://schema.org',

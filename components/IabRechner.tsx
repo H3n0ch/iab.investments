@@ -315,7 +315,7 @@ export function IabRechner({ initialCategory, offers = [] }: { initialCategory?:
             <li>
               Im Jahr der Investition wird der IAB dem Gewinn wieder hinzugerechnet, und die Anschaffungskosten sinken um denselben Betrag. Auf
               die verbleibenden {eur(investment - r.iab)} sind zusätzlich bis zu 40 %{' '}
-              <Link href="/ratgeber/sonderabschreibung-7g" className="text-emerald-700 underline">Sonderabschreibung</Link> und die reguläre AfA möglich.
+              <Link href="/sonderabschreibung-7g" className="text-emerald-700 underline">Sonderabschreibung</Link> und die reguläre AfA möglich.
             </li>
           </ol>
         </details>

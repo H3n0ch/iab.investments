@@ -7,3 +7,11 @@
 
 [build.environment]
   NODE_VERSION = "20"
+
+# One host only: the Netlify subdomain duplicates the site, so it 301s to the main domain.
+# Exact-host rule: deploy previews (deploy-preview-N--iabinvestments.netlify.app) are not affected.
+[[redirects]]
+  from = "https://iabinvestments.netlify.app/*"
+  to = "https://iab.investments/:splat"
+  status = 301
+  force = true

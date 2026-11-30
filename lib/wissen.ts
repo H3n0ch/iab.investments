@@ -5,8 +5,11 @@
 // General information only: no tax advice, no advice on specific offers (we are a contact broker).
 
 import type { FaqItem } from './faq'
+import { MORE_ARTICLES } from './wissen-themen'
 
-export type ArticleSection = { h: string; p: string[]; list?: string[]; after?: string[] }
+export type ArticleTable = { head: string[]; rows: string[][]; note?: string }
+
+export type ArticleSection = { h: string; p: string[]; list?: string[]; table?: ArticleTable; after?: string[] }
 
 export type Article = {
   slug: string
@@ -26,6 +29,8 @@ export type Article = {
   intro: string
   sections: ArticleSection[]
   faq: FaqItem[]
+  /** Optional source line under the article (laws, BMF letters, studies) */
+  sources?: { label: string; url: string }[]
 }
 
 export const UPDATED = 'Oktober 2026'
@@ -34,14 +39,15 @@ export const ARTICLES: Article[] = [
   // ─────────────────────────────────────────────────────────────
   {
     slug: 'investitionsabzugsbetrag',
+    path: '/investitionsabzugsbetrag',
     title: 'Investitionsabzugsbetrag (IAB) einfach erklärt',
-    seoTitle: 'Investitionsabzugsbetrag (IAB) erklärt: So funktioniert § 7g EStG',
+    seoTitle: 'Investitionsabzugsbetrag 2026: Höhe, Voraussetzungen, Frist',
     description:
       'Was ist der Investitionsabzugsbetrag, wie hoch darf er sein und wie läuft er ab? Der IAB nach § 7g EStG verständlich erklärt, mit Rechenbeispiel und Fristen.',
     teaser: 'Der Grundlagenartikel: wie der IAB funktioniert, wer ihn nutzen darf und was er wirklich bringt.',
     icon: '📘',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'mietcontainer-iab'],
-    related: ['iab-voraussetzungen', 'sonderabschreibung-7g', 'iab-frist', 'bewegliche-wirtschaftsgueter'],
+    related: ['investitionsabzugsbetrag-beispiel', 'iab-voraussetzungen', 'sonderabschreibung-7g', 'iab-frist'],
     intro:
       'Der Investitionsabzugsbetrag gehört zu den wirksamsten Steuerinstrumenten für kleine und mittlere Betriebe. Er erlaubt es, Aufwand für eine Investition steuerlich vorzuziehen, bevor auch nur ein Euro ausgegeben wurde. Damit das funktioniert, müssen Sie allerdings ein paar Regeln kennen. Die wichtigste: Ein IAB ist ein Versprechen an das Finanzamt, innerhalb von drei Jahren tatsächlich zu investieren.',
     sections: [
@@ -64,7 +70,7 @@ export const ARTICLES: Article[] = [
         h: 'Wer darf einen IAB bilden?',
         p: [
           'Berechtigt sind Betriebe mit Gewinneinkünften: Gewerbetreibende, Freiberufler sowie Land- und Forstwirte, unabhängig von der Rechtsform. Auch eine GmbH oder eine Personengesellschaft kann einen IAB bilden. Seit 2020 gilt für alle Betriebe einheitlich eine **Gewinngrenze von 200.000 €** im Jahr der Bildung. Der Gewinn wird dabei ohne den IAB selbst ermittelt.',
-          'Nicht berechtigt sind Privatpersonen, die nur Einkünfte aus Vermietung und Verpachtung oder aus Kapitalvermögen haben. Wer etwa privat eine Ferienwohnung vermietet, kann dafür keinen IAB bilden. Mehr Details zu Gewinngrenze, Nutzung und Verbleib finden Sie im Artikel [IAB-Voraussetzungen](/ratgeber/iab-voraussetzungen). Wie sich der IAB je nach Rechtsform auswirkt, beschreibt der Beitrag [IAB für GmbH, Freiberufler und Einzelunternehmer](/ratgeber/iab-rechtsform-gmbh-freiberufler).',
+          'Nicht berechtigt sind Privatpersonen, die nur Einkünfte aus Vermietung und Verpachtung oder aus Kapitalvermögen haben. Wer etwa privat eine Ferienwohnung vermietet, kann dafür keinen IAB bilden. Mehr Details zu Gewinngrenze, Nutzung und Verbleib finden Sie im Artikel [IAB-Voraussetzungen](/iab-voraussetzungen). Wie sich der IAB je nach Rechtsform auswirkt, beschreibt der Beitrag [IAB für GmbH, Freiberufler und Einzelunternehmer](/ratgeber/iab-rechtsform-gmbh-freiberufler).',
         ],
       },
       {
@@ -75,7 +81,7 @@ export const ARTICLES: Article[] = [
         list: [
           '**Bildung:** Sie ziehen den IAB in der Steuererklärung des Jahres ab, in dem Sie Steuern sparen möchten. Die Angaben werden elektronisch nach amtlichem Datensatz übermittelt. Das konkrete Wirtschaftsgut müssen Sie seit 2016 nicht mehr benennen.',
           '**Investition:** Innerhalb von drei Jahren schaffen Sie ein begünstigtes bewegliches Wirtschaftsgut an. Im Jahr der Anschaffung wird der IAB dem Gewinn hinzugerechnet. Gleichzeitig dürfen Sie die Anschaffungskosten um bis zu 50 % kürzen. Hinzurechnung und Kürzung gleichen sich in der Regel aus.',
-          '**Abschreibung:** Die reguläre Abschreibung läuft von den gekürzten Anschaffungskosten. Zusätzlich ist eine Sonderabschreibung von bis zu 40 % möglich, siehe [Sonderabschreibung nach § 7g EStG](/ratgeber/sonderabschreibung-7g).',
+          '**Abschreibung:** Die reguläre Abschreibung läuft von den gekürzten Anschaffungskosten. Zusätzlich ist eine Sonderabschreibung von bis zu 40 % möglich, siehe [Sonderabschreibung nach § 7g EStG](/sonderabschreibung-7g).',
         ],
         after: [
           'Bleibt die Investition aus, wird der IAB im Jahr seiner Bildung rückgängig gemacht. Die Steuer wird nachgezahlt, zuzüglich Zinsen. Was eine [Auflösung des IAB](/iab-aufloesen) konkret kostet, können Sie berechnen. Wie die Frist genau berechnet wird, zeigt unser Ratgeber [IAB-Frist](/ratgeber/iab-frist).',
@@ -86,7 +92,7 @@ export const ARTICLES: Article[] = [
         p: [
           'Ein vereinfachtes Beispiel: Eine Einzelunternehmerin erzielt 2026 einen Gewinn von 150.000 €. Sie plant, 2027 ein bewegliches Wirtschaftsgut für 100.000 € netto anzuschaffen, und bildet für 2026 einen IAB von 50.000 €. Ihr steuerpflichtiger Gewinn sinkt dadurch auf 100.000 €. Bei einem Grenzsteuersatz von rund 42 % ergibt das eine Steuerstundung von etwa 21.000 € zuzüglich Solidaritätszuschlag und gegebenenfalls Kirchensteuer.',
           '2027 schafft sie das Wirtschaftsgut an. Der IAB von 50.000 € wird dem Gewinn hinzugerechnet, gleichzeitig kürzt sie die Anschaffungskosten um 50.000 €. Die Abschreibung läuft nun von 50.000 €. Zusätzlich kann sie bis zu 40 % davon, also 20.000 €, als Sonderabschreibung geltend machen, verteilt über bis zu fünf Jahre.',
-          'Das Beispiel zeigt die Logik, ersetzt aber keine Berechnung für Ihren Fall. Wie stark sich der IAB auswirkt, hängt vom persönlichen Steuersatz, von der Gewinnentwicklung in den Folgejahren und von der Rechtsform ab. Das sollten Sie mit Ihrem Steuerberater durchrechnen.',
+          'Weitere durchgerechnete Fälle, etwa für eine GmbH, eine Auflösung und eine Teilinvestition, finden Sie unter [Investitionsabzugsbetrag: Beispiele und Beispielrechnung](/investitionsabzugsbetrag-beispiel). Das Beispiel zeigt die Logik, ersetzt aber keine Berechnung für Ihren Fall. Wie stark sich der IAB auswirkt, hängt vom persönlichen Steuersatz, von der Gewinnentwicklung in den Folgejahren und von der Rechtsform ab. Das sollten Sie mit Ihrem Steuerberater durchrechnen.',
         ],
       },
       {
@@ -121,10 +127,212 @@ export const ARTICLES: Article[] = [
   },
 
   // ─────────────────────────────────────────────────────────────
+  // Cluster „Beispiel“: investitionsabzugsbetrag beispiel 480 · beispiel investitionsabzugsbetrag 260 ·
+  // investitionsabzugsbetrag beispielrechnung 170. The only page that targets these; others link here.
+  // Figures of examples 1, 3 and 4 come from lib/tax + lib/aufloesen (same as /iab-aufloesen).
+  {
+    slug: 'investitionsabzugsbetrag-beispiel',
+    path: '/investitionsabzugsbetrag-beispiel',
+    title: 'Investitionsabzugsbetrag: Beispiele und Beispielrechnung',
+    seoTitle: 'Investitionsabzugsbetrag Beispiel: 4 Beispielrechnungen',
+    description:
+      'Investitionsabzugsbetrag an Beispielen erklärt: Beispielrechnung für Einzelunternehmer und GmbH, was eine Auflösung kostet und was bei einer Teilinvestition passiert.',
+    teaser: 'Vier durchgerechnete Fälle: Einzelunternehmerin, GmbH, Auflösung und Teilinvestition, Schritt für Schritt.',
+    icon: '🧮',
+    categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'tiny-house-iab'],
+    related: ['investitionsabzugsbetrag', 'sonderabschreibung-7g', 'iab-voraussetzungen', 'iab-frist'],
+    intro:
+      'Die Regeln zum Investitionsabzugsbetrag werden erst an konkreten Zahlen richtig greifbar. Die folgenden vier Beispiele zeigen, wie viel Steuer ein IAB stundet, was im Jahr der Investition passiert und was es kostet, wenn die Investition ganz oder teilweise ausbleibt. Alle Beispiele sind vereinfacht: Das zu versteuernde Einkommen entspricht dem Gewinn, Kirchensteuer und Sonderfälle bleiben außen vor. Ihre eigene Rechnung machen Sie mit Ihrem Steuerberater oder überschlägig im [IAB-Rechner](/iab-rechner).',
+    sections: [
+      {
+        h: 'Die Regeln in Kürze',
+        p: ['Alle Beispiele beruhen auf denselben Grundregeln des [Investitionsabzugsbetrags](/investitionsabzugsbetrag) nach § 7g EStG:'],
+        list: [
+          'Abziehbar sind bis zu **50 % der voraussichtlichen Anschaffungskosten** eines beweglichen Wirtschaftsguts.',
+          'Der Gewinn des Betriebs darf im Jahr der Bildung **200.000 €** nicht übersteigen, alle offenen IAB zusammen ebenfalls nicht.',
+          'Investiert werden muss **bis zum Ende des dritten Folgejahres**, sonst wird der Abzug rückgängig gemacht.',
+          'Bei der Anschaffung wird der IAB hinzugerechnet, und die Anschaffungskosten dürfen um bis zu 50 % gekürzt werden.',
+        ],
+      },
+      {
+        h: 'Beispiel 1: Einzelunternehmerin bildet einen IAB',
+        p: [
+          'Eine Einzelunternehmerin erzielt 2025 einen Gewinn von **140.000 €**. Sie plant, 2027 ein bewegliches Wirtschaftsgut für **80.000 € netto** anzuschaffen, und bildet in ihrer Steuererklärung 2025 einen IAB von **40.000 €** (50 % von 80.000 €).',
+          'Ihr Gewinn sinkt dadurch auf 100.000 €. Weil sie in diesem Bereich mit dem Spitzensteuersatz von 42 % besteuert wird, spart sie für 2025 **16.800 € Einkommensteuer**, mit Solidaritätszuschlag rund **18.100 €**. Das Geld bleibt bis zur Investition in ihrem Betrieb.',
+        ],
+      },
+      {
+        h: 'Beispiel 1, Fortsetzung: das Jahr der Investition',
+        p: ['Im Januar 2027 wird das Wirtschaftsgut für 80.000 € geliefert. Nun passiert dreierlei:'],
+        list: [
+          '**Hinzurechnung:** Der IAB von 40.000 € wird dem Gewinn 2027 hinzugerechnet (+ 40.000 €).',
+          '**Kürzung der Anschaffungskosten:** Gleichzeitig dürfen die Anschaffungskosten um 40.000 € gemindert werden (− 40.000 €). Beides gleicht sich aus.',
+          '**Abschreibung:** Abgeschrieben werden die restlichen 40.000 €. Bei zehn Jahren Nutzungsdauer sind das linear 4.000 € pro Jahr. Dazu kommt eine [Sonderabschreibung](/sonderabschreibung-7g) von bis zu 40 %, also bis zu 16.000 €, frei verteilbar auf fünf Jahre.',
+        ],
+        after: [
+          'Nutzt sie die Sonderabschreibung voll im Jahr 2027, mindert das Wirtschaftsgut ihren Gewinn 2027 um bis zu 20.000 €. Statt linear kann sie für Anschaffungen bis Ende 2027 auch [degressiv mit bis zu 30 %](/degressive-afa) abschreiben.',
+          'Unterm Strich ist der IAB eine **Steuerstundung**: Über die gesamte Nutzungsdauer wird nicht mehr abgeschrieben als die 80.000 €. Der Vorteil liegt in der früheren Steuerersparnis und oft in einem niedrigeren Steuersatz, wenn der Gewinn in späteren Jahren geringer ist.',
+        ],
+      },
+      {
+        h: 'Beispiel 2: Beispielrechnung für eine GmbH',
+        p: [
+          'Auch Kapitalgesellschaften können einen IAB bilden. Eine GmbH erzielt einen Gewinn von **180.000 €**, liegt also unter der Gewinngrenze, und plant eine Investition von **100.000 € netto**. Sie bildet einen IAB von **50.000 €**.',
+          'Die GmbH zahlt 15 % Körperschaftsteuer plus Solidaritätszuschlag (zusammen 15,825 %) und bei einem Hebesatz von 400 % rund 14 % Gewerbesteuer. Der IAB mindert beide Bemessungsgrundlagen. Die Steuerstundung beträgt damit rund **14.900 €** (50.000 € × 29,825 %).',
+          'Weil die Steuerbelastung einer GmbH niedriger ist als der Spitzensteuersatz einer natürlichen Person, fällt der Effekt kleiner aus als in Beispiel 1. Welche Rolle die Rechtsform spielt, erklärt der Artikel [IAB für GmbH, Freiberufler und Einzelunternehmer](/ratgeber/iab-rechtsform-gmbh-freiberufler).',
+        ],
+      },
+      {
+        h: 'Beispiel 3: Was die Auflösung kostet',
+        p: [
+          'Ein Unternehmer hat für 2023 einen IAB von **50.000 €** gebildet, bei einem zu versteuernden Einkommen von 120.000 € (Einzelveranlagung). Bis zum Fristende am **31.12.2026** investiert er nicht.',
+          'Das Finanzamt macht den Abzug im Jahr 2023 rückgängig. Er zahlt **22.999 €** Einkommensteuer und Solidaritätszuschlag nach. Hinzu kommen Zinsen von 0,15 % pro vollem Monat, gerechnet ab dem 1. April 2025. Ergeht der geänderte Bescheid Ende Juni 2027, sind das 27 Monate und rund **850 €** Zinsen. Zusammen kostet das Ausbleiben der Investition also rund **23.850 €**.',
+          'Was eine Auflösung mit Ihren eigenen Zahlen kostet, rechnet die Seite [IAB auflösen](/iab-aufloesen) aus.',
+        ],
+      },
+      {
+        h: 'Beispiel 4: Teilinvestition',
+        p: [
+          'Eine Unternehmerin hat für 2024 einen IAB von **50.000 €** gebildet, bei einem zu versteuernden Einkommen von 120.000 €. Bis zum Fristende am 31.12.2027 investiert sie nur **60.000 € netto**.',
+          'Gedeckt ist damit ein IAB von 30.000 €, denn angerechnet wird höchstens die Hälfte der Investition. Nur die übrigen **20.000 €** werden im Jahr 2024 rückgängig gemacht. Die Nachzahlung beträgt rund **9.010 €**, dazu kommen bei einem Bescheid Mitte 2028 rund **340 €** Zinsen. Hätte sie gar nicht investiert, wäre der gesamte IAB von 50.000 € betroffen.',
+          'Wie viel eines IAB sich mit einer kleineren Investition retten lässt, zeigt der Teilinvestitions-Rechner im [IAB-Rechner](/iab-rechner#teilinvestition).',
+        ],
+      },
+      {
+        h: 'Muss der IAB gebucht werden?',
+        p: [
+          'Nein. Der Investitionsabzugsbetrag wird **außerhalb der Buchführung** abgezogen, also nicht gebucht, sondern in der Steuererklärung bzw. der Gewinnermittlung geltend gemacht. Die Angaben werden elektronisch nach amtlichem Datensatz übermittelt. Auch die Hinzurechnung im Jahr der Investition erfolgt außerbilanziell.',
+          'Die Kürzung der Anschaffungskosten und die Abschreibung laufen dagegen über die Buchführung. Buchungssätze für SKR03 und SKR04 zeigt [IAB buchen](/iab-buchen). Wie IAB und Sonderabschreibung zusammen wirken, rechnet [IAB und Sonderabschreibung](/iab-und-sonderabschreibung) Jahr für Jahr vor.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Wie hoch ist die Steuerersparnis durch einen IAB?',
+        a: 'Vereinfacht: IAB mal persönlicher Grenzsteuersatz. Bei einem IAB von 40.000 € und 42 % Spitzensteuersatz sind das 16.800 € Einkommensteuer plus Solidaritätszuschlag. Bei einer GmbH liegt die Belastung bei rund 30 %, die Stundung entsprechend niedriger.',
+      },
+      {
+        q: 'Ist der IAB eine echte Steuerersparnis?',
+        a: 'In erster Linie ist er eine Steuerstundung, weil im Jahr der Investition die Abschreibungsbasis entsprechend sinkt. Ein echter Vorteil entsteht durch die frühere Liquidität und durch Progressionseffekte, wenn der Gewinn später niedriger ist.',
+      },
+      {
+        q: 'Was passiert, wenn ich weniger investiere als geplant?',
+        a: 'Dann wird nur der Teil des IAB rückgängig gemacht, der nicht durch die Investition gedeckt ist. Gedeckt ist höchstens die Hälfte der tatsächlichen Anschaffungskosten. Auf den Rest fallen Nachzahlung und Zinsen an.',
+      },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
+    // Cluster „7g estg“: 7g estg 9.900 · 7g estg 2024/2025/2023 · 7g abs 2 estg · 7g estg neue fassung.
+    // The law itself, paragraph by paragraph and by version; the how-to lives in /investitionsabzugsbetrag.
+    slug: '7g-estg',
+    path: '/7g-estg',
+    title: '§ 7g EStG: Investitionsabzugsbetrag und Sonderabschreibung',
+    seoTitle: '§ 7g EStG erklärt: alle Absätze und Fassungen bis 2026',
+    description:
+      '§ 7g EStG regelt Investitionsabzugsbetrag (IAB) und Sonderabschreibung. Alle sieben Absätze verständlich erklärt, mit Fassungen 2020 bis 2026 und Übersichtstabelle.',
+    teaser: 'Der Gesetzestext in Klartext: was jeder Absatz von § 7g EStG regelt und was sich seit 2020 geändert hat.',
+    icon: '⚖️',
+    categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'ladeinfrastruktur-iab'],
+    related: ['investitionsabzugsbetrag', 'sonderabschreibung-7g', 'iab-voraussetzungen', 'iab-frist'],
+    intro:
+      '**§ 7g EStG** ist die Vorschrift im Einkommensteuergesetz, die den **Investitionsabzugsbetrag (IAB)** und die **Sonderabschreibung** für kleine und mittlere Betriebe regelt. Betriebe mit einem Gewinn bis 200.000 € dürfen damit bis zu 50 % einer geplanten Investition vorab abziehen und nach dem Kauf zusätzlich bis zu 40 % sonderabschreiben. Hier erklären wir jeden der sieben Absätze in Klartext und zeigen, welche Fassung für welches Jahr gilt.',
+    sections: [
+      {
+        h: '§ 7g EStG auf einen Blick',
+        p: ['Die Vorschrift hat sieben Absätze. Die ersten vier regeln den Investitionsabzugsbetrag, die Absätze 5 und 6 die Sonderabschreibung, Absatz 7 die Personengesellschaften.'],
+        list: [
+          '**Abs. 1:** Bildung des IAB: bis zu 50 % der geplanten Kosten, Gewinngrenze 200.000 €, Höchstbetrag 200.000 € je Betrieb',
+          '**Abs. 2:** Investition: Hinzurechnung des IAB und Kürzung der Anschaffungskosten um bis zu 50 %',
+          '**Abs. 3:** keine Investition in drei Jahren: Rückgängigmachung im Jahr der Bildung',
+          '**Abs. 4:** Nutzung oder Verbleib verletzt: Rückgängigmachung auch nach der Investition',
+          '**Abs. 5:** Sonderabschreibung von bis zu 40 % über fünf Jahre',
+          '**Abs. 6:** Voraussetzungen der Sonderabschreibung',
+          '**Abs. 7:** Anwendung bei Personengesellschaften',
+        ],
+      },
+      {
+        h: '§ 7g Abs. 1 EStG: Bildung des Investitionsabzugsbetrags',
+        p: [
+          'Steuerpflichtige mit Gewinneinkünften dürfen für künftige Anschaffungen oder Herstellungen **abnutzbarer beweglicher Wirtschaftsgüter des Anlagevermögens** bis zu **50 % der voraussichtlichen Anschaffungs- oder Herstellungskosten** gewinnmindernd abziehen. Das Wirtschaftsgut muss in den drei folgenden Wirtschaftsjahren angeschafft und bis zum Ende des Folgejahres nach der Anschaffung vermietet oder in einer inländischen Betriebsstätte ausschließlich oder fast ausschließlich (mindestens 90 %) betrieblich genutzt werden.',
+          'Voraussetzung ist, dass der **Gewinn im Jahr der Bildung 200.000 €** nicht übersteigt, ermittelt ohne den IAB selbst. Die Beträge sind nach amtlichem Datensatz elektronisch zu übermitteln. Alle noch offenen IAB eines Betriebs dürfen zusammen **200.000 €** nicht überschreiten. Was das im Einzelnen bedeutet, steht im Artikel [Investitionsabzugsbetrag Voraussetzungen](/iab-voraussetzungen).',
+        ],
+      },
+      {
+        h: '§ 7g Abs. 2 EStG: Hinzurechnung und Kürzung bei der Investition',
+        p: [
+          'Im Wirtschaftsjahr der Anschaffung wird der IAB in Höhe von bis zu 50 % der tatsächlichen Anschaffungskosten dem Gewinn **hinzugerechnet**. Gleichzeitig dürfen die Anschaffungskosten um bis zu 50 % **gewinnmindernd gekürzt** werden. Beides gleicht sich in der Regel aus. Die reguläre Abschreibung und die Sonderabschreibung laufen danach von den gekürzten Kosten.',
+          'Fällt die Investition teurer aus als geplant, bleibt es beim gebildeten IAB. Fällt sie günstiger aus, wird der überschießende Teil nach Abs. 3 rückgängig gemacht. Durchgerechnete Fälle zeigt die Seite [Investitionsabzugsbetrag Beispiel](/investitionsabzugsbetrag-beispiel).',
+        ],
+      },
+      {
+        h: '§ 7g Abs. 3 EStG: Rückgängigmachung ohne Investition',
+        p: [
+          'Wird ein IAB nicht bis zum Ende des **dritten** auf die Bildung folgenden Wirtschaftsjahres durch eine Investition hinzugerechnet, ist er im Jahr seiner Bildung **rückgängig zu machen**. Der alte Steuerbescheid wird geändert, die Steuer nachgezahlt, und es fallen **Nachzahlungszinsen nach § 233a AO** an (0,15 % pro Monat). Auch eine freiwillige Rückgängigmachung vor Fristende ist möglich.',
+          'Was das in Euro kostet und welche Auswege es gibt, berechnet die Seite [IAB auflösen](/iab-aufloesen). Wie Sie das Finanzamt informieren, mit Musterschreiben, steht unter [Rückgängigmachung des IAB](/iab-rueckgaengigmachung). Die Fristen aller Jahrgänge stehen im Ratgeber [IAB-Frist](/ratgeber/iab-frist).',
+        ],
+      },
+      {
+        h: '§ 7g Abs. 4 EStG: Verstoß gegen Nutzung oder Verbleib',
+        p: [
+          'Wird das Wirtschaftsgut im Jahr der Anschaffung oder im Folgejahr nicht mehr vermietet, nicht mehr zu mindestens 90 % betrieblich genutzt oder aus der inländischen Betriebsstätte entfernt, werden Abzug, Hinzurechnung und Kürzung rückwirkend rückgängig gemacht. Bei Betreibermodellen ist deshalb wichtig, dass Miet- oder Betreibervertrag diese Zeit sicher abdecken.',
+        ],
+      },
+      {
+        h: '§ 7g Abs. 5 und 6 EStG: Sonderabschreibung',
+        p: [
+          'Neben der regulären linearen oder degressiven Abschreibung dürfen Betriebe im Jahr der Anschaffung und in den vier Folgejahren **Sonderabschreibungen von insgesamt bis zu 40 %** vornehmen (Abs. 5). Der Satz gilt für Wirtschaftsgüter, die nach dem 31.12.2023 angeschafft wurden, vorher waren es 20 %. Ein vorheriger IAB ist nicht nötig.',
+          'Absatz 6 nennt die Bedingungen: Der **Gewinn im Jahr vor der Anschaffung** darf 200.000 € nicht übersteigen, und das Wirtschaftsgut muss im Anschaffungsjahr und im Folgejahr vermietet oder zu mindestens 90 % betrieblich in einer inländischen Betriebsstätte genutzt werden. Details und ein Rechenbeispiel stehen im Artikel [Sonderabschreibung § 7g EStG](/sonderabschreibung-7g).',
+        ],
+      },
+      {
+        h: '§ 7g Abs. 7 EStG: Personengesellschaften',
+        p: [
+          'Bei Personengesellschaften wie GbR, OHG oder KG tritt die **Gesellschaft** an die Stelle des Steuerpflichtigen. Gewinngrenze und Höchstbetrag gelten also für die Gesellschaft insgesamt, nicht für jeden Gesellschafter. Wie sich der IAB je nach Rechtsform auswirkt, erklärt der Artikel [IAB für GmbH, Freiberufler und Einzelunternehmer](/ratgeber/iab-rechtsform-gmbh-freiberufler).',
+        ],
+      },
+      {
+        h: 'Fassungen von § 7g EStG: was ab wann gilt',
+        p: ['§ 7g EStG wurde mehrfach geändert. Für die Frage, welche Regeln gelten, kommt es auf das Wirtschaftsjahr der Bildung bzw. das Anschaffungsdatum an.'],
+        list: [
+          '**Bis 2015:** IAB von 40 %, das Wirtschaftsgut musste seiner Funktion nach benannt werden, Größengrenzen nach Betriebsvermögen bzw. Gewinn je nach Betriebsart',
+          '**Ab 2016:** keine Funktionsbenennung mehr, elektronische Übermittlung nach amtlichem Datensatz',
+          '**Ab 2020 (Jahressteuergesetz 2020):** IAB von **50 %** statt 40 %, einheitliche **Gewinngrenze 200.000 €** für alle Betriebe, **Vermietung** ausdrücklich begünstigt. Das ist die heute geltende „neue Fassung“, anzuwenden für Wirtschaftsjahre, die nach dem 31.12.2019 enden',
+          '**Ab 2024 (Wachstumschancengesetz):** Sonderabschreibung von **40 %** statt 20 % für Wirtschaftsgüter, die nach dem 31.12.2023 angeschafft werden',
+          '**2025 und 2026:** § 7g selbst unverändert. Neu ist die befristete [degressive Abschreibung von bis zu 30 %](/degressive-afa) aus dem [Investitionsbooster](/investitionsbooster), die neben IAB und Sonderabschreibung genutzt werden kann',
+        ],
+        after: [
+          'Für IAB aus den Jahren 2017 bis 2019 hatte der Gesetzgeber die Investitionsfrist wegen der Corona-Pandemie verlängert. Diese Fälle sind inzwischen abgelaufen. Für alle IAB ab 2020 gilt die reguläre Frist von drei Jahren.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Was regelt § 7g EStG?',
+        a: '§ 7g EStG regelt den Investitionsabzugsbetrag und die Sonderabschreibung für kleine und mittlere Betriebe. Mit dem IAB lassen sich bis zu 50 % einer geplanten Investition in bewegliche Wirtschaftsgüter vorab vom Gewinn abziehen, mit der Sonderabschreibung nach der Anschaffung zusätzlich bis zu 40 % abschreiben.',
+      },
+      {
+        q: 'Was regelt § 7g Abs. 2 EStG?',
+        a: 'Absatz 2 regelt, was im Jahr der Investition passiert: Der IAB wird dem Gewinn hinzugerechnet, und die Anschaffungskosten dürfen um bis zu 50 % gekürzt werden. Die weiteren Abschreibungen laufen von den gekürzten Kosten.',
+      },
+      {
+        q: 'Ab wann gilt die neue Fassung von § 7g EStG?',
+        a: 'Die wesentlichen Änderungen des Jahressteuergesetzes 2020 (50 %, Gewinngrenze 200.000 €, Vermietung begünstigt) gelten für Wirtschaftsjahre, die nach dem 31.12.2019 enden. Die Sonderabschreibung von 40 % gilt für Anschaffungen nach dem 31.12.2023.',
+      },
+      {
+        q: 'Hat sich § 7g EStG 2025 oder 2026 geändert?',
+        a: 'Nach aktuellem Stand nicht. Neu hinzugekommen ist mit dem Investitionsbooster die befristete degressive Abschreibung von bis zu 30 % für Anschaffungen vom 1.7.2025 bis 31.12.2027. Sie steht in § 7 EStG und lässt sich mit IAB und Sonderabschreibung kombinieren.',
+      },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
   {
     slug: 'iab-voraussetzungen',
+    path: '/iab-voraussetzungen',
     title: 'IAB-Voraussetzungen: Gewinngrenze, Nutzung und Verbleib',
-    seoTitle: 'IAB-Voraussetzungen 2026: Gewinngrenze, 90-%-Nutzung, Verbleib',
+    seoTitle: 'Investitionsabzugsbetrag Voraussetzungen 2026',
     description:
       'Welche Voraussetzungen gelten für den Investitionsabzugsbetrag? Gewinngrenze 200.000 €, betriebliche Nutzung von mindestens 90 %, Verbleib und Vermietung im Überblick.',
     teaser: 'Gewinngrenze, 90-%-Nutzung, Verbleibensfrist und Vermietung: alle Bedingungen, an denen ein IAB scheitern kann.',
@@ -160,7 +368,7 @@ export const ARTICLES: Article[] = [
         h: 'Nutzung zu mindestens 90 % und Verbleib',
         p: [
           'Die wohl wichtigste Bedingung gilt nach der Anschaffung: Das Wirtschaftsgut muss im Jahr der Anschaffung und im darauffolgenden Wirtschaftsjahr **vermietet oder in einer inländischen Betriebsstätte des Betriebs ausschließlich oder fast ausschließlich betrieblich genutzt** werden. Fast ausschließlich bedeutet: Die private Nutzung darf höchstens 10 % betragen.',
-          'Bei Fahrzeugen ist diese Grenze besonders heikel. Ein Pkw, der auch privat gefahren wird, erreicht die 90 % oft nicht, und der Nachweis gelingt in der Regel nur mit einem ordnungsgemäßen Fahrtenbuch. Bei Wohnmobilen ist eine eigene Urlaubsnutzung deshalb praktisch ausgeschlossen, wenn der IAB nicht gefährdet werden soll.',
+          'Bei Fahrzeugen ist diese Grenze besonders heikel. Ein Pkw, der auch privat gefahren wird, erreicht die 90 % oft nicht, und der Nachweis gelingt in der Regel nur mit einem ordnungsgemäßen Fahrtenbuch. Bei Wohnmobilen ist eine eigene Urlaubsnutzung deshalb praktisch ausgeschlossen, wenn der IAB nicht gefährdet werden soll. Was für Firmenwagen, 1-%-Regel, Leasing und E-Autos gilt, steht unter [IAB für den Pkw](/iab-pkw).',
           'Für Standorte im Ausland, zum Beispiel bei Hardware in einem ausländischen Rechenzentrum, sollten Sie die Voraussetzungen besonders sorgfältig mit Ihrem Steuerberater prüfen.',
         ],
       },
@@ -213,14 +421,15 @@ export const ARTICLES: Article[] = [
   // ─────────────────────────────────────────────────────────────
   {
     slug: 'sonderabschreibung-7g',
+    path: '/sonderabschreibung-7g',
     title: 'Sonderabschreibung nach § 7g EStG: bis zu 40 % zusätzlich',
-    seoTitle: 'Sonderabschreibung § 7g Abs. 5 EStG: 40 % zusätzlich zum IAB',
+    seoTitle: 'Sonderabschreibung § 7g EStG: Voraussetzungen 2026',
     description:
       'Die Sonderabschreibung nach § 7g Abs. 5 EStG beträgt seit 2024 bis zu 40 %. Voraussetzungen, Verteilung über fünf Jahre und Kombination mit IAB und degressiver AfA.',
     teaser: 'Seit 2024 bis zu 40 % zusätzliche Abschreibung: wie die Sonder-AfA funktioniert und wie sie mit dem IAB zusammenspielt.',
     icon: '📉',
     categories: ['batteriespeicher-iab', 'ladeinfrastruktur-iab', 'werbeflaechen-iab'],
-    related: ['investitionsabzugsbetrag', 'degressive-afa-investitionsbooster', 'iab-voraussetzungen', 'iab-faq'],
+    related: ['iab-und-sonderabschreibung', 'sonderabschreibung', 'degressive-afa-investitionsbooster', 'iab-voraussetzungen'],
     intro:
       'Der Investitionsabzugsbetrag wirkt vor der Investition. Die Sonderabschreibung nach § 7g Abs. 5 EStG wirkt danach. Beide zusammen ermöglichen es kleinen und mittleren Betrieben, einen großen Teil der Anschaffungskosten in kurzer Zeit steuerlich geltend zu machen. Seit dem Wachstumschancengesetz ist die Sonderabschreibung deutlich attraktiver geworden.',
     sections: [
@@ -235,22 +444,21 @@ export const ARTICLES: Article[] = [
         h: 'Voraussetzungen der Sonderabschreibung',
         p: [
           'Die Bedingungen ähneln denen des IAB, sind aber zeitlich anders verankert. Die **Gewinngrenze von 200.000 €** gilt hier für das Wirtschaftsjahr, das der Anschaffung vorangeht. Das Wirtschaftsgut muss im Jahr der Anschaffung und im Folgejahr vermietet oder in einer inländischen Betriebsstätte zu mindestens 90 % betrieblich genutzt werden.',
-          'Wichtig: Für die Sonderabschreibung ist kein vorheriger IAB nötig. Sie können sie auch für eine Investition nutzen, für die Sie keinen IAB gebildet haben. Umgekehrt setzt ein IAB keine Sonderabschreibung voraus. Die beiden Instrumente lassen sich aber gut kombinieren. Alle Voraussetzungen im Detail finden Sie im Artikel [IAB-Voraussetzungen](/ratgeber/iab-voraussetzungen).',
+          'Wichtig: Für die Sonderabschreibung ist kein vorheriger IAB nötig. Sie können sie auch für eine Investition nutzen, für die Sie keinen IAB gebildet haben. Umgekehrt setzt ein IAB keine Sonderabschreibung voraus. Die beiden Instrumente lassen sich aber gut kombinieren. Alle Voraussetzungen im Detail finden Sie im Artikel [IAB-Voraussetzungen](/iab-voraussetzungen).',
         ],
       },
       {
-        h: 'Kombination mit dem IAB: ein Beispiel',
+        h: 'Kombination mit dem IAB',
         p: [
-          'Angenommen, ein Betrieb schafft einen [Batteriespeicher](/batteriespeicher-iab) für 100.000 € netto an und hat dafür zwei Jahre vorher einen IAB von 50.000 € gebildet. Im Jahr der Anschaffung wird der IAB hinzugerechnet und die Anschaffungskosten um 50.000 € gekürzt. Bemessungsgrundlage für die weiteren Abschreibungen sind damit 50.000 €.',
-          'Von diesen 50.000 € darf der Betrieb bis zu 40 %, also 20.000 €, als Sonderabschreibung geltend machen. Hinzu kommt die reguläre Abschreibung. Insgesamt sind so innerhalb weniger Jahre deutlich mehr als 70 % der ursprünglichen Anschaffungskosten steuerlich wirksam, ein großer Teil davon bereits vor der eigentlichen Zahlung über den IAB.',
-          'Das Beispiel ist vereinfacht. Der tatsächliche Effekt hängt von Nutzungsdauer, Abschreibungsmethode und Steuersatz ab.',
+          'Wurde für die Investition vorher ein IAB gebildet, werden die Anschaffungskosten um den IAB gekürzt. Die Sonderabschreibung berechnet sich dann von den **gekürzten Kosten**: Bei 100.000 € Investition und 50.000 € IAB sind das bis zu 20.000 €.',
+          'Wie viel IAB, Sonderabschreibung und degressive AfA zusammen bringen, Jahr für Jahr durchgerechnet und mit allen Varianten im Vergleich, zeigt [IAB und Sonderabschreibung: Beispiel](/iab-und-sonderabschreibung). Einen Überblick über alle anderen Sonderabschreibungen, etwa für Neubauten, gibt [Sonderabschreibung: alle Arten](/sonderabschreibung).',
         ],
       },
       {
         h: 'Sonderabschreibung und degressive AfA',
         p: [
           'Die Sonderabschreibung kann sowohl neben der linearen als auch neben der **degressiven Abschreibung** genutzt werden. Für bewegliche Wirtschaftsgüter, die zwischen dem 1.7.2025 und dem 31.12.2027 angeschafft werden, ist wieder eine degressive Abschreibung von bis zu 30 % möglich. In Kombination mit Sonderabschreibung und IAB kann der Abschreibungseffekt in den ersten Jahren sehr hoch ausfallen.',
-          'Was die degressive Abschreibung genau bedeutet und welche Fristen gelten, erklärt der Artikel [Degressive AfA und Investitions-Booster](/degressive-afa-bewegliche-wirtschaftsgueter).',
+          'Was die degressive Abschreibung genau bedeutet und welche Fristen gelten, erklärt der Artikel [Degressive AfA und Investitions-Booster](/degressive-afa).',
         ],
       },
       {
@@ -287,17 +495,17 @@ export const ARTICLES: Article[] = [
   // ─────────────────────────────────────────────────────────────
   {
     slug: 'degressive-afa-investitionsbooster',
-    path: '/degressive-afa-bewegliche-wirtschaftsgueter',
+    path: '/degressive-afa',
     title: 'Degressive AfA 2025 und 2026 für bewegliche Wirtschaftsgüter',
-    seoTitle: 'Degressive AfA 2025 & 2026: 30 % für bewegliche Wirtschaftsgüter – mit Beispiel',
+    seoTitle: 'Degressive Abschreibung 2025 & 2026: 30 % mit Beispiel',
     description:
       'Degressive AfA 2025 und 2026: Für bewegliche Wirtschaftsgüter, angeschafft vom 1.7.2025 bis 31.12.2027, gilt bis zu 30 %. Beispielrechnung, Abgrenzung zu Gebäuden und Kombination mit IAB und Sonderabschreibung.',
     teaser: 'Bis Ende 2027 gilt eine degressive Abschreibung von bis zu 30 %. Was das für Ihre IAB-Planung bedeutet.',
     icon: '🚀',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'tiny-house-iab'],
-    related: ['sonderabschreibung-7g', 'bewegliche-wirtschaftsgueter', 'investitionsabzugsbetrag', 'iab-frist'],
+    related: ['investitionsbooster', 'sonderabschreibung-7g', 'bewegliche-wirtschaftsgueter', 'iab-frist'],
     intro:
-      'Mit dem steuerlichen Investitionssofortprogramm, oft „Investitions-Booster“ genannt, hat der Gesetzgeber 2025 die degressive Abschreibung für bewegliche Wirtschaftsgüter zurückgebracht. Sie gilt befristet bis Ende 2027. Für Unternehmer, die einen IAB gebildet haben, ist das ein zusätzlicher Grund, die Investition gut zu planen.',
+      'Mit dem steuerlichen Investitionssofortprogramm, oft [Investitionsbooster](/investitionsbooster) genannt, hat der Gesetzgeber 2025 die degressive Abschreibung für bewegliche Wirtschaftsgüter zurückgebracht. Sie gilt befristet bis Ende 2027. Für Unternehmer, die einen IAB gebildet haben, ist das ein zusätzlicher Grund, die Investition gut zu planen.',
     sections: [
       {
         h: 'Lineare und degressive Abschreibung',
@@ -332,13 +540,13 @@ export const ARTICLES: Article[] = [
           '2028: 15 % vom Restwert 72.250 € = **10.838 €**',
         ],
         after: [
-          'In den ersten drei Jahren sind das rund 38.600 € statt 15.000 € Abschreibung. Hat der Unternehmer vorher einen IAB von 50.000 € gebildet, mindern sich die Anschaffungskosten auf 50.000 €, und die Prozentsätze wirken auf diesen Betrag, zusätzlich zur Sonderabschreibung von bis zu 40 %. Bei Anschaffung im Laufe des Jahres wird die AfA im ersten Jahr zeitanteilig gekürzt.',
+          'In den ersten drei Jahren sind das rund 38.600 € statt 15.000 € Abschreibung. Hat der Unternehmer vorher einen IAB von 50.000 € gebildet, mindern sich die Anschaffungskosten auf 50.000 €, und die Prozentsätze wirken auf diesen Betrag, zusätzlich zur Sonderabschreibung von bis zu 40 %. Bei Anschaffung im Laufe des Jahres wird die AfA im ersten Jahr zeitanteilig gekürzt. Mit eigenen Zahlen rechnen Sie im [AfA-Rechner](/afa-rechner).',
         ],
       },
       {
         h: 'Kombination mit IAB und Sonderabschreibung',
         p: [
-          'Die drei Instrumente greifen nacheinander. Vor der Investition mindert der IAB den Gewinn um bis zu 50 % der geplanten Kosten. Bei der Anschaffung werden die Anschaffungskosten entsprechend gekürzt. Auf die gekürzten Kosten wirken dann die [Sonderabschreibung von bis zu 40 %](/ratgeber/sonderabschreibung-7g) und die reguläre Abschreibung, die bis Ende 2027 degressiv erfolgen kann.',
+          'Die drei Instrumente greifen nacheinander. Vor der Investition mindert der IAB den Gewinn um bis zu 50 % der geplanten Kosten. Bei der Anschaffung werden die Anschaffungskosten entsprechend gekürzt. Auf die gekürzten Kosten wirken dann die [Sonderabschreibung von bis zu 40 %](/sonderabschreibung-7g) und die reguläre Abschreibung, die bis Ende 2027 degressiv erfolgen kann.',
           'Für ein Wirtschaftsgut mit längerer Nutzungsdauer bedeutet das: Ein sehr großer Teil der Anschaffungskosten kann innerhalb der ersten Jahre steuerlich geltend gemacht werden. Das verbessert die Liquidität, ändert aber nichts daran, dass die Investition sich auch wirtschaftlich tragen sollte.',
         ],
       },
@@ -371,9 +579,96 @@ export const ARTICLES: Article[] = [
 
   // ─────────────────────────────────────────────────────────────
   {
+    // Cluster „investitionsbooster“: investitionsbooster 1.000 · 2025/2026 · gesetz · e-auto · abschreibung.
+    // The law as a whole; the AfA mechanics live in /degressive-afa (link there, don't repeat the maths).
+    slug: 'investitionsbooster',
+    path: '/investitionsbooster',
+    title: 'Investitionsbooster: Was das Investitionssofortprogramm regelt',
+    seoTitle: 'Investitionsbooster 2025/2026: Was das Gesetz regelt',
+    description:
+      'Investitionsbooster: 30 % degressive AfA bis 2027, 75 % Sonderabschreibung für E-Autos, sinkende Körperschaftsteuer ab 2028. Alle Regeln, Fristen und was das für den IAB bedeutet.',
+    teaser: 'Degressive AfA, E-Auto-Abschreibung, niedrigere Körperschaftsteuer: das Investitionssofortprogramm im Überblick.',
+    icon: '🚀',
+    categories: ['ladeinfrastruktur-iab', 'photovoltaik-iab', 'batteriespeicher-iab'],
+    related: ['degressive-afa-investitionsbooster', 'sonderabschreibung-7g', '7g-estg', 'iab-checkliste-jahresende'],
+    intro:
+      'Der **Investitionsbooster** ist das „Gesetz für ein steuerliches Investitionssofortprogramm“, das Bundestag und Bundesrat im Sommer 2025 beschlossen haben. Er bringt eine **degressive Abschreibung von bis zu 30 %** für bewegliche Wirtschaftsgüter, die vom 1.7.2025 bis 31.12.2027 angeschafft werden, eine **Sonderabschreibung von 75 %** für neue Elektrofahrzeuge und eine schrittweise **Senkung der Körperschaftsteuer** ab 2028. Für Unternehmer mit einem auslaufenden IAB fällt das Zeitfenster genau in die Investitionsfrist.',
+    sections: [
+      {
+        h: 'Was ist der Investitionsbooster?',
+        p: [
+          'Mit dem Begriff ist das Investitionssofortprogramm der Bundesregierung gemeint. Der Bundestag hat es am 26.6.2025 beschlossen, der Bundesrat hat am 11.7.2025 zugestimmt. Ziel ist, dass Unternehmen Investitionen vorziehen: Wer bis Ende 2027 investiert, kann einen größeren Teil der Kosten früher steuerlich geltend machen.',
+        ],
+        list: [
+          '**Degressive AfA:** bis zu 30 % für bewegliche Wirtschaftsgüter, Anschaffung 1.7.2025 bis 31.12.2027',
+          '**E-Fahrzeuge:** 75 % Sonderabschreibung im Anschaffungsjahr, Anschaffung 1.7.2025 bis 31.12.2027',
+          '**Dienstwagen:** 0,25-%-Regel für E-Autos bis 100.000 € Bruttolistenpreis (vorher 70.000 €)',
+          '**Körperschaftsteuer:** ab 2028 jährlich 1 Prozentpunkt niedriger, von 15 % auf 10 % im Jahr 2032',
+          '**Forschungszulage:** höhere Bemessungsgrundlage ab 2026',
+        ],
+      },
+      {
+        h: 'Degressive Abschreibung von 30 %',
+        p: [
+          'Das Kernstück: Für **bewegliche Wirtschaftsgüter des Anlagevermögens**, die nach dem 30.6.2025 und vor dem 1.1.2028 angeschafft oder hergestellt werden, darf degressiv abgeschrieben werden, mit dem **Dreifachen des linearen Satzes, höchstens 30 %**. Die Abschreibung ist dadurch in den ersten Jahren deutlich höher. Gebäude sind ausgenommen.',
+          'Wie sich das rechnet, mit Tabelle und Beispiel für PV-Module, zeigt der Artikel [Degressive Abschreibung 2025 und 2026](/degressive-afa).',
+        ],
+      },
+      {
+        h: 'Investitionsbooster für E-Autos',
+        p: [
+          'Für **neu angeschaffte, rein elektrische Fahrzeuge** im Betriebsvermögen gibt es eine eigene Sonderabschreibung: **75 % im Jahr der Anschaffung**, danach fallende Sätze von 10 %, 5 %, 5 %, 3 % und 2 %. Damit ist der größte Teil der Kosten im ersten Jahr abgeschrieben. Sie gilt für Anschaffungen vom 1.7.2025 bis 31.12.2027.',
+          'Zusätzlich gilt für privat genutzte Dienstwagen die günstige **0,25-%-Regel** jetzt bis zu einem Bruttolistenpreis von 100.000 €. Ob die E-Auto-Abschreibung für Ihr Fahrzeug infrage kommt und wie sie mit anderen Abschreibungen zusammenspielt, klären Sie mit Ihrem Steuerberater. Was beim IAB für Firmenwagen gilt, steht unter [IAB für den Pkw](/iab-pkw).',
+        ],
+      },
+      {
+        h: 'Niedrigere Körperschaftsteuer ab 2028',
+        p: ['Für Kapitalgesellschaften wie die GmbH sinkt der Körperschaftsteuersatz in fünf Schritten:'],
+        list: ['**2028:** 14 %', '**2029:** 13 %', '**2030:** 12 %', '**2031:** 11 %', '**ab 2032:** 10 %'],
+        after: [
+          'Für eine GmbH heißt das: Abschreibungen, die heute anfallen, mindern den Gewinn noch zum alten Satz von 15 %. Wer Aufwand **vorzieht**, also jetzt investiert und degressiv abschreibt, spart damit eher mehr als später. Für Personenunternehmen sinkt im gleichen Zeitraum der Steuersatz auf nicht entnommene Gewinne (Thesaurierung nach § 34a EStG).',
+        ],
+      },
+      {
+        h: 'Investitionsbooster und Investitionsabzugsbetrag',
+        p: [
+          'Der Investitionsbooster ändert § 7g EStG nicht, er kommt **zusätzlich** hinzu. Die drei Instrumente greifen nacheinander: Der [Investitionsabzugsbetrag](/investitionsabzugsbetrag) mindert den Gewinn vor der Investition um bis zu 50 %. Bei der Anschaffung werden die Kosten gekürzt, und auf den Rest wirken die [Sonderabschreibung von bis zu 40 %](/sonderabschreibung-7g) und die degressive AfA von bis zu 30 %.',
+          'Besonders interessant ist das für IAB aus **2024**: Deren Frist endet am 31.12.2027, genau wie die degressive AfA. Wer in diesem Zeitraum investiert, nutzt beides. Bei einem IAB aus **2023** endet die Frist schon am 31.12.2026. Welche Investitionen sich dafür eignen, zeigt der [IAB-Rechner](/iab-rechner).',
+        ],
+      },
+      {
+        h: 'Beispiel: Was der Investitionsbooster bringt',
+        p: [
+          'Ein Betrieb kauft im Januar 2026 eine Ladeinfrastruktur für 60.000 € netto mit zehn Jahren Nutzungsdauer. Linear wären das 6.000 € Abschreibung pro Jahr. Mit dem Investitionsbooster sind im ersten Jahr **30 % = 18.000 €** möglich, im zweiten 30 % vom Restwert 42.000 € = **12.600 €**. In zwei Jahren sind das 30.600 € statt 12.000 €.',
+          'Hatte der Betrieb vorher einen IAB von 30.000 € gebildet, laufen die Abschreibungen von 30.000 €. Zusätzlich kann er bis zu 40 % davon als Sonderabschreibung nutzen. Das Beispiel ist vereinfacht und ersetzt keine Berechnung für Ihren Fall.',
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: 'Was ist der Investitionsbooster?',
+        a: 'So wird das Gesetz für ein steuerliches Investitionssofortprogramm genannt, das im Juli 2025 beschlossen wurde. Es bringt eine degressive Abschreibung von bis zu 30 % für bewegliche Wirtschaftsgüter (Anschaffung 1.7.2025 bis 31.12.2027), eine Sonderabschreibung von 75 % für neue E-Fahrzeuge und eine Senkung der Körperschaftsteuer von 15 % auf 10 % bis 2032.',
+      },
+      {
+        q: 'Ist der Investitionsbooster beschlossen?',
+        a: 'Ja. Der Bundestag hat das Gesetz am 26.6.2025 verabschiedet, der Bundesrat hat am 11.7.2025 zugestimmt. Die degressive Abschreibung gilt für Anschaffungen ab dem 1.7.2025.',
+      },
+      {
+        q: 'Gilt der Investitionsbooster 2026 noch?',
+        a: 'Ja. Die degressive Abschreibung und die E-Auto-Sonderabschreibung gelten für Anschaffungen bis zum 31.12.2027. Maßgeblich ist das Datum, an dem das wirtschaftliche Eigentum übergeht, nicht die Bestellung.',
+      },
+      {
+        q: 'Kann ich Investitionsbooster und IAB kombinieren?',
+        a: 'Ja. Der IAB nach § 7g EStG mindert den Gewinn vor der Investition, nach der Anschaffung können Sonderabschreibung und degressive AfA nebeneinander genutzt werden. Wie sich das in Ihrem Fall auswirkt, sollten Sie mit Ihrem Steuerberater durchrechnen.',
+      },
+    ],
+  },
+
+  // ─────────────────────────────────────────────────────────────
+  {
     slug: 'bewegliche-wirtschaftsgueter',
     title: 'Bewegliche Wirtschaftsgüter: Was für den IAB zählt',
-    seoTitle: 'Bewegliche Wirtschaftsgüter für den IAB: Beispiele und Abgrenzung',
+    seoTitle: 'Bewegliche Wirtschaftsgüter: Was für den IAB zählt',
     description:
       'Welche Wirtschaftsgüter sind für den Investitionsabzugsbetrag begünstigt? Bewegliche Wirtschaftsgüter, Betriebsvorrichtungen und Scheinbestandteile erklärt, mit Beispielen von PV bis Tiny House.',
     teaser: 'PV-Module, Container, Tiny House oder Ladesäule: wann ein Wirtschaftsgut beweglich ist und wann nicht.',
@@ -453,7 +748,7 @@ export const ARTICLES: Article[] = [
   {
     slug: 'iab-direktinvestment-betreibermodell',
     title: 'IAB-Direktinvestments und Betreibermodelle',
-    seoTitle: 'IAB-Direktinvestment & Betreibermodell: So funktioniert es, darauf achten',
+    seoTitle: 'IAB-Direktinvestment & Betreibermodell erklärt',
     description:
       'Wie funktionieren Direktinvestments und Betreibermodelle für den Investitionsabzugsbetrag? Eigentum, Miet- und Betreiberverträge, Risiken und Fragen, die Sie jedem Anbieter stellen sollten.',
     teaser: 'Kaufen, vermieten, Erträge erhalten: wie Betreibermodelle funktionieren und welche Fragen Sie jedem Anbieter stellen sollten.',
@@ -480,7 +775,7 @@ export const ARTICLES: Article[] = [
       {
         h: 'Vermietung erfüllt die Nutzungsvoraussetzung',
         p: [
-          'Seit 2020 ist gesetzlich klargestellt, dass auch vermietete Wirtschaftsgüter für den IAB begünstigt sind. Der Miet- oder Betreibervertrag sollte mindestens das Jahr der Anschaffung und das gesamte Folgejahr abdecken, denn in diesem Zeitraum muss die Nutzungsvoraussetzung erfüllt sein. Endet die Vermietung früher, droht die rückwirkende Korrektur von IAB und [Sonderabschreibung](/ratgeber/sonderabschreibung-7g).',
+          'Seit 2020 ist gesetzlich klargestellt, dass auch vermietete Wirtschaftsgüter für den IAB begünstigt sind. Der Miet- oder Betreibervertrag sollte mindestens das Jahr der Anschaffung und das gesamte Folgejahr abdecken, denn in diesem Zeitraum muss die Nutzungsvoraussetzung erfüllt sein. Endet die Vermietung früher, droht die rückwirkende Korrektur von IAB und [Sonderabschreibung](/sonderabschreibung-7g).',
           'Klären Sie außerdem mit Ihrem Steuerberater, ob das Wirtschaftsgut zu Ihrem Betrieb passt. Für Freiberufler und Personengesellschaften kann die Vermietung von Wirtschaftsgütern steuerliche Folgen für den gesamten Betrieb haben. Mehr dazu im Artikel [IAB für GmbH, Freiberufler und Einzelunternehmer](/ratgeber/iab-rechtsform-gmbh-freiberufler).',
         ],
       },
@@ -541,7 +836,7 @@ export const ARTICLES: Article[] = [
   {
     slug: 'iab-rechtsform-gmbh-freiberufler',
     title: 'IAB für GmbH, Freiberufler und Einzelunternehmer',
-    seoTitle: 'IAB in GmbH, GbR, für Freiberufler und Einzelunternehmer: Unterschiede',
+    seoTitle: 'IAB für GmbH, Freiberufler und Einzelunternehmer',
     description:
       'Wie wirkt der Investitionsabzugsbetrag je nach Rechtsform? IAB in der GmbH, in Personengesellschaften, für Freiberufler und Einzelunternehmer, mit Hinweisen zu Gewerbesteuer und Abfärbung.',
     teaser: 'Einzelunternehmen, GbR, GmbH oder freier Beruf: wie stark der IAB wirkt und wo Fallstricke liegen.',
@@ -614,7 +909,7 @@ export const ARTICLES: Article[] = [
   {
     slug: 'iab-checkliste-jahresende',
     title: 'Checkliste: IAB-Investition vor dem Jahresende',
-    seoTitle: 'IAB-Checkliste Jahresende: Frist sicher einhalten (Lieferung, Rechnung, Nachweise)',
+    seoTitle: 'IAB-Checkliste Jahresende: Frist sicher einhalten',
     description:
       'Die IAB-Frist endet am 31.12.? Mit dieser Checkliste planen Sie Investition, Lieferung, Rechnung und Nachweise rechtzeitig und vermeiden Rückgängigmachung und Zinsen.',
     teaser: 'Schritt für Schritt zur rechtzeitigen Investition: Lieferzeiten, Anschaffungszeitpunkt, Rechnung und Nachweise.',
@@ -667,7 +962,7 @@ export const ARTICLES: Article[] = [
       {
         h: '6. Steuerberater frühzeitig einbinden',
         p: [
-          'Ihr Steuerberater kennt Ihre Zahlen und kann einschätzen, ob die geplante Investition zu Ihrem Betrieb passt, wie sich IAB, [Sonderabschreibung](/ratgeber/sonderabschreibung-7g) und gegebenenfalls die [degressive Abschreibung](/degressive-afa-bewegliche-wirtschaftsgueter) auswirken und ob eine Teilverwendung oder eine freiwillige Rückgängigmachung sinnvoller ist.',
+          'Ihr Steuerberater kennt Ihre Zahlen und kann einschätzen, ob die geplante Investition zu Ihrem Betrieb passt, wie sich IAB, [Sonderabschreibung](/sonderabschreibung-7g) und gegebenenfalls die [degressive Abschreibung](/degressive-afa) auswirken und ob eine Teilverwendung oder eine freiwillige Rückgängigmachung sinnvoller ist.',
           'Wer früh plant, hat mehr Auswahl. Wer erst im Dezember sucht, muss oft nehmen, was noch lieferbar ist.',
         ],
       },
@@ -700,9 +995,10 @@ export const ARTICLES: Article[] = [
   // ─────────────────────────────────────────────────────────────
   {
     slug: 'photovoltaik-investment',
+    path: '/pv-direktinvestment',
     group: 'wissenswertes',
     title: 'Photovoltaik-Investment: So funktioniert es',
-    seoTitle: 'Photovoltaik-Investment für Unternehmer: Modelle, Erträge, Risiken',
+    seoTitle: 'PV-Direktinvestment: Solarpark kaufen als Unternehmer',
     description:
       'Wie funktioniert ein Photovoltaik-Investment für Unternehmer? Direktinvestment in PV-Module, Einnahmequellen, Kosten, Abschreibung und Risiken verständlich erklärt.',
     teaser: 'Module kaufen, Strom verkaufen lassen: wie PV-Direktinvestments funktionieren und worauf es bei Erträgen und Risiken ankommt.',
@@ -728,12 +1024,15 @@ export const ARTICLES: Article[] = [
           '**Stromlieferverträge (PPA):** Ein Abnehmer kauft den Strom über viele Jahre zu einem vereinbarten Preis.',
           '**Feste Pacht:** Bei vielen Direktinvestments zahlt der Betreiber eine fixe Pacht, unabhängig vom Stromertrag. Das Ertragsrisiko liegt dann beim Betreiber, Sie tragen dafür sein Ausfallrisiko.',
         ],
+        after: [
+          'Wie Sie aus den beworbenen Prozentzahlen die echte Rendite machen und welche Kosten oft fehlen, zeigt [Photovoltaik-Rendite](/photovoltaik-rendite).',
+        ],
       },
       {
         h: 'Kosten und Abschreibung',
         p: [
           'Neben dem Kaufpreis fallen laufende Kosten an: Flächenpacht, Wartung, Versicherung, Direktvermarktung und Verwaltung. Bei Betreibermodellen sind diese Kosten oft in der Pacht verrechnet. Lassen Sie sich genau aufschlüsseln, was enthalten ist. Alle Beträge auf iab.investments sind netto.',
-          'PV-Anlagen werden laut amtlicher AfA-Tabelle in der Regel über **20 Jahre** abgeschrieben. Für bewegliche Wirtschaftsgüter, die zwischen Juli 2025 und Ende 2027 angeschafft werden, ist zusätzlich die [degressive Abschreibung von bis zu 30 %](/degressive-afa-bewegliche-wirtschaftsgueter) möglich. Wie sich ein Investitionsabzugsbetrag auf eine PV-Investition auswirkt, lesen Sie im Artikel [IAB für Photovoltaik](/iab-photovoltaik).',
+          'PV-Anlagen werden laut amtlicher AfA-Tabelle in der Regel über **20 Jahre** abgeschrieben. Für bewegliche Wirtschaftsgüter, die zwischen Juli 2025 und Ende 2027 angeschafft werden, ist zusätzlich die [degressive Abschreibung von bis zu 30 %](/degressive-afa) möglich. Wie sich ein Investitionsabzugsbetrag auf eine PV-Investition auswirkt, lesen Sie im Artikel [IAB für Photovoltaik](/iab-photovoltaik).',
         ],
       },
       {
@@ -752,7 +1051,7 @@ export const ARTICLES: Article[] = [
       {
         h: 'PV-Angebote finden',
         p: [
-          'Unter [Aktuelle Projekte](/angebote) finden Sie Projekte für [PV-Direktinvestments](/photovoltaik-iab) mit Einstiegspreis und Eckdaten. Viele Anbieter kombinieren Module inzwischen mit [Batteriespeichern](/ratgeber/batteriespeicher-investment), um Strom in teure Abendstunden zu verschieben. Wir stellen den Kontakt zu Anbietern her und beraten nicht zu konkreten Angeboten.',
+          'Unter [Aktuelle Projekte](/angebote) finden Sie Projekte für [PV-Direktinvestments](/photovoltaik-iab) mit Einstiegspreis und Eckdaten. Viele Anbieter kombinieren Module inzwischen mit [Batteriespeichern](/batteriespeicher-investment), um Strom in teure Abendstunden zu verschieben. Wir stellen den Kontakt zu Anbietern her und beraten nicht zu konkreten Angeboten.',
         ],
       },
     ],
@@ -775,9 +1074,10 @@ export const ARTICLES: Article[] = [
   // ─────────────────────────────────────────────────────────────
   {
     slug: 'batteriespeicher-investment',
+    path: '/batteriespeicher-investment',
     group: 'wissenswertes',
     title: 'Batteriespeicher-Investment: Chancen und Risiken',
-    seoTitle: 'Batteriespeicher als Investment: Erlösquellen, Risiken, Abschreibung',
+    seoTitle: 'Batteriespeicher Investment: Erlöse, Risiken, IAB',
     description:
       'Wie verdienen Batteriespeicher Geld? Stromhandel, Regelenergie und Betreibermodelle für Unternehmer erklärt, mit den wichtigsten Risiken und Fragen an Anbieter.',
     teaser: 'Strom günstig laden, teuer verkaufen: wie Großspeicher Erlöse erzielen und welche Risiken dabei zählen.',
@@ -799,7 +1099,7 @@ export const ARTICLES: Article[] = [
         list: [
           '**Stromhandel (Arbitrage):** Laden bei niedrigen, Entladen bei hohen Preisen am Day-Ahead- und Intraday-Markt.',
           '**Regelenergie:** Netzbetreiber bezahlen Speicher dafür, dass sie Leistung bereithalten, um Frequenzschwankungen auszugleichen.',
-          '**Kombination mit Photovoltaik:** Ein Speicher am Solarpark verschiebt Mittagsstrom in die teureren Abendstunden. Mehr dazu im Artikel [Photovoltaik-Investment](/ratgeber/photovoltaik-investment).',
+          '**Kombination mit Photovoltaik:** Ein Speicher am Solarpark verschiebt Mittagsstrom in die teureren Abendstunden. Mehr dazu im Artikel [Photovoltaik-Investment](/pv-direktinvestment).',
         ],
         after: [
           'Speicher, die bis August 2029 in Betrieb gehen, sind nach heutiger Rechtslage (§ 118 Abs. 6 EnWG) für 20 Jahre beim Strombezug von Netzentgelten befreit. Diese Regel ist befristet und ein wichtiger Teil vieler Kalkulationen. Fragen Sie nach, welche Annahmen ein Anbieter dazu trifft.',
@@ -819,7 +1119,7 @@ export const ARTICLES: Article[] = [
       {
         h: 'Abschreibung und IAB',
         p: [
-          'Ein Batteriespeicher ist ein [bewegliches Wirtschaftsgut](/ratgeber/bewegliche-wirtschaftsgueter) und kann damit grundsätzlich für den [Investitionsabzugsbetrag](/ratgeber/investitionsabzugsbetrag) infrage kommen. Für die Nutzungsdauer gibt es keinen eigenen Eintrag in der amtlichen AfA-Tabelle. In der Praxis wird sie oft aus Herstellerangaben und Zyklenzahl abgeleitet. Welche Nutzungsdauer und Abschreibungsmethode für Sie gilt, klären Sie mit Ihrem Steuerberater.',
+          'Ein Batteriespeicher ist ein [bewegliches Wirtschaftsgut](/ratgeber/bewegliche-wirtschaftsgueter) und kann damit grundsätzlich für den [Investitionsabzugsbetrag](/investitionsabzugsbetrag) infrage kommen. Für die Nutzungsdauer gibt es keinen eigenen Eintrag in der amtlichen AfA-Tabelle. In der Praxis wird sie oft aus Herstellerangaben und Zyklenzahl abgeleitet. Welche Nutzungsdauer und Abschreibungsmethode für Sie gilt, klären Sie mit Ihrem Steuerberater.',
         ],
       },
       {
@@ -859,7 +1159,7 @@ export const ARTICLES: Article[] = [
     path: '/iab-photovoltaik',
     group: 'wissenswertes',
     title: 'IAB für Photovoltaik: Was Sie wissen sollten',
-    seoTitle: 'IAB für Photovoltaik: Investitionsabzugsbetrag für PV-Anlagen nutzen',
+    seoTitle: 'IAB Photovoltaik: Investitionsabzugsbetrag für PV',
     description:
       'Investitionsabzugsbetrag für Photovoltaik: Wann der IAB für PV-Anlagen und PV-Direktinvestments möglich ist, wann nicht, und wie sich IAB und Sonderabschreibung auswirken.',
     teaser: 'Wann der IAB für PV-Anlagen funktioniert, warum kleine Dachanlagen meist ausscheiden und wie die Rechnung aussieht.',
@@ -878,20 +1178,20 @@ export const ARTICLES: Article[] = [
       },
       {
         h: 'Voraussetzungen für den IAB bei PV',
-        p: ['Es gelten die allgemeinen Regeln des [Investitionsabzugsbetrags](/ratgeber/investitionsabzugsbetrag):'],
+        p: ['Es gelten die allgemeinen Regeln des [Investitionsabzugsbetrags](/investitionsabzugsbetrag):'],
         list: [
           'Ihr Betrieb liegt unter der **Gewinngrenze von 200.000 €**.',
           'Sie werden **Eigentümer** einer konkreten Anlage oder konkret bezeichneter Module. Eine Fondsbeteiligung genügt nicht.',
           'Die Anlage wird im Jahr der Anschaffung und im Folgejahr fast ausschließlich betrieblich genutzt oder vermietet.',
           'Sie investieren innerhalb der [IAB-Frist](/ratgeber/iab-frist), also bis zum Ende des dritten Folgejahres.',
         ],
-        after: ['Alle Voraussetzungen im Detail finden Sie im Artikel [IAB-Voraussetzungen](/ratgeber/iab-voraussetzungen).'],
+        after: ['Alle Voraussetzungen im Detail finden Sie im Artikel [IAB-Voraussetzungen](/iab-voraussetzungen).'],
       },
       {
         h: 'Rechenbeispiel',
         p: [
           'Ein Unternehmer plant ein PV-Direktinvestment über **100.000 € netto**. Im Jahr 2025 bildet er einen IAB von 50.000 €. Sein Gewinn sinkt um diesen Betrag. Bei einem Grenzsteuersatz von 42 % zuzüglich Solidaritätszuschlag stundet er damit rund 22.000 € Steuern.',
-          'Im Jahr der Anschaffung, etwa 2027, wird der IAB dem Gewinn wieder hinzugerechnet. Gleichzeitig dürfen die Anschaffungskosten um bis zu 50.000 € gemindert werden, sodass sich beides ausgleicht. Auf die verbleibenden 50.000 € kommen bis zu **40 % [Sonderabschreibung](/ratgeber/sonderabschreibung-7g)** und die reguläre Abschreibung hinzu. Das Beispiel ist vereinfacht und ersetzt keine Berechnung durch Ihren Steuerberater. Eine eigene Überschlagsrechnung machen Sie im [IAB-Rechner](/iab-rechner).',
+          'Im Jahr der Anschaffung, etwa 2027, wird der IAB dem Gewinn wieder hinzugerechnet. Gleichzeitig dürfen die Anschaffungskosten um bis zu 50.000 € gemindert werden, sodass sich beides ausgleicht. Auf die verbleibenden 50.000 € kommen bis zu **40 % [Sonderabschreibung](/sonderabschreibung-7g)** und die reguläre Abschreibung hinzu. Das Beispiel ist vereinfacht und ersetzt keine Berechnung durch Ihren Steuerberater. Eine eigene Überschlagsrechnung machen Sie im [IAB-Rechner](/iab-rechner).',
         ],
       },
       {
@@ -927,7 +1227,7 @@ export const ARTICLES: Article[] = [
     slug: 'abfindung-anlegen',
     group: 'wissenswertes',
     title: 'Abfindung anlegen: Was mit Sachwerten möglich ist',
-    seoTitle: 'Abfindung anlegen und Steuern sparen? Fünftelregelung, Sachwerte, IAB',
+    seoTitle: 'Abfindung anlegen: Fünftelregelung, Sachwerte, IAB',
     description:
       'Abfindung erhalten? Wie die Fünftelregelung funktioniert, ob Sachwertinvestments wie Photovoltaik die Steuerlast senken können und welche Fallstricke es gibt.',
     teaser: 'Fünftelregelung, Sachwertinvestments, Unternehmerrolle: was bei einer Abfindung steuerlich zählt und wo die Grenzen liegen.',
@@ -947,7 +1247,7 @@ export const ARTICLES: Article[] = [
       {
         h: 'Kann ein IAB die Steuer auf die Abfindung senken?',
         p: [
-          'Den [Investitionsabzugsbetrag](/ratgeber/investitionsabzugsbetrag) können nur **Betriebe** nutzen. Als Arbeitnehmer haben Sie keinen Betrieb und damit auch keinen IAB. Manche Abfindungsempfänger werden deshalb selbst unternehmerisch tätig, etwa indem sie ein [PV-Direktinvestment](/ratgeber/photovoltaik-investment) oder einen [Batteriespeicher](/ratgeber/batteriespeicher-investment) erwerben und daraus gewerbliche Einkünfte erzielen.',
+          'Den [Investitionsabzugsbetrag](/investitionsabzugsbetrag) können nur **Betriebe** nutzen. Als Arbeitnehmer haben Sie keinen Betrieb und damit auch keinen IAB. Manche Abfindungsempfänger werden deshalb selbst unternehmerisch tätig, etwa indem sie ein [PV-Direktinvestment](/pv-direktinvestment) oder einen [Batteriespeicher](/batteriespeicher-investment) erwerben und daraus gewerbliche Einkünfte erzielen.',
           'Ein IAB darf auch zu einem Verlust führen, der grundsätzlich mit anderen Einkünften verrechnet werden kann. Ob und in welcher Höhe das im Gründungsjahr anerkannt wird, hängt von vielen Faktoren ab: Gewinnerzielungsabsicht, Nachweis der Investitionsabsicht, Ausgestaltung des Modells. Diese Fragen sollten Sie vor der Investition mit einem Steuerberater klären.',
         ],
       },
@@ -988,9 +1288,10 @@ export const ARTICLES: Article[] = [
   // ─────────────────────────────────────────────────────────────
   {
     slug: 'steuern-sparen-gutverdiener',
+    path: '/steuern-sparen-selbststaendige',
     group: 'wissenswertes',
     title: 'Steuern sparen für Gutverdiener',
-    seoTitle: 'Steuern sparen als Gutverdiener: Möglichkeiten für Angestellte und Unternehmer',
+    seoTitle: 'Steuern sparen als Gutverdiener und Selbstständiger',
     description:
       'Welche Möglichkeiten haben Gutverdiener, ihre Steuerlast legal zu senken? Altersvorsorge, Werbungskosten, IAB und Sachwertinvestments im Überblick, mit Grenzen und Risiken.',
     teaser: 'Altersvorsorge, Werbungskosten, IAB und Sachwerte: ein Überblick, welche Hebel es gibt und für wen sie passen.',
@@ -1018,9 +1319,9 @@ export const ARTICLES: Article[] = [
           'Unternehmer haben deutlich mehr Gestaltungsspielraum, weil sie den Zeitpunkt von Investitionen und damit von Betriebsausgaben steuern können:',
         ],
         list: [
-          '**[Investitionsabzugsbetrag](/ratgeber/investitionsabzugsbetrag):** bis zu 50 % einer geplanten Investition vorab abziehen, sofern der Gewinn unter 200.000 € liegt.',
-          '**[Sonderabschreibung](/ratgeber/sonderabschreibung-7g):** zusätzlich bis zu 40 % im Jahr der Anschaffung und den vier Folgejahren.',
-          '**[Degressive Abschreibung](/degressive-afa-bewegliche-wirtschaftsgueter):** bis zu 30 % pro Jahr für bewegliche Wirtschaftsgüter, die von Juli 2025 bis Ende 2027 angeschafft werden.',
+          '**[Investitionsabzugsbetrag](/investitionsabzugsbetrag):** bis zu 50 % einer geplanten Investition vorab abziehen, sofern der Gewinn unter 200.000 € liegt.',
+          '**[Sonderabschreibung](/sonderabschreibung-7g):** zusätzlich bis zu 40 % im Jahr der Anschaffung und den vier Folgejahren.',
+          '**[Degressive Abschreibung](/degressive-afa):** bis zu 30 % pro Jahr für bewegliche Wirtschaftsgüter, die von Juli 2025 bis Ende 2027 angeschafft werden.',
           '**Altersvorsorge:** Basisrente und für GmbH-Geschäftsführer die betriebliche Altersvorsorge.',
         ],
         after: [
@@ -1062,7 +1363,7 @@ export const ARTICLES: Article[] = [
     slug: 'spitzensteuersatz-senken',
     group: 'wissenswertes',
     title: 'Spitzensteuersatz senken: So funktioniert die Progression',
-    seoTitle: 'Spitzensteuersatz 2026 senken: Grenzsteuersatz, Progression und IAB',
+    seoTitle: 'Spitzensteuersatz 2026 senken: Progression und IAB',
     description:
       'Ab wann gilt der Spitzensteuersatz 2026, was ist der Unterschied zwischen Grenz- und Durchschnittssteuersatz, und wie können Unternehmer mit IAB und Abschreibungen die Progression nutzen?',
     teaser: 'Grenz- oder Durchschnittssteuersatz? Wie die Progression funktioniert und wie Unternehmer Gewinne zeitlich verlagern.',
@@ -1098,9 +1399,9 @@ export const ARTICLES: Article[] = [
           'Unternehmer können die Progression nutzen, indem sie Aufwand in Jahre mit hohem Gewinn legen. Dafür gibt es drei Instrumente, die sich kombinieren lassen:',
         ],
         list: [
-          '**[Investitionsabzugsbetrag](/ratgeber/investitionsabzugsbetrag):** bis zu 50 % einer geplanten Investition schon vor dem Kauf abziehen.',
-          '**[Sonderabschreibung](/ratgeber/sonderabschreibung-7g):** bis zu 40 % zusätzlich im Jahr der Anschaffung und den Folgejahren.',
-          '**[Degressive AfA](/degressive-afa-bewegliche-wirtschaftsgueter):** höhere Abschreibung in den ersten Jahren für Anschaffungen bis Ende 2027.',
+          '**[Investitionsabzugsbetrag](/investitionsabzugsbetrag):** bis zu 50 % einer geplanten Investition schon vor dem Kauf abziehen.',
+          '**[Sonderabschreibung](/sonderabschreibung-7g):** bis zu 40 % zusätzlich im Jahr der Anschaffung und den Folgejahren.',
+          '**[Degressive AfA](/degressive-afa):** höhere Abschreibung in den ersten Jahren für Anschaffungen bis Ende 2027.',
         ],
         after: [
           'Der Effekt ist eine Steuerstundung: Die Steuer fällt später an. Dauerhaft sparen Sie, wenn der spätere Steuersatz niedriger ist, etwa weil der Gewinn sinkt oder Sie in den Ruhestand gehen. Bei gleichbleibend hohem Einkommen bleibt vor allem der Liquiditätsvorteil.',
@@ -1110,7 +1411,7 @@ export const ARTICLES: Article[] = [
         h: 'Was nicht funktioniert',
         p: [
           'Ein Investment nur wegen des Steuereffekts lohnt sich selten. Wer 10.000 € ausgibt, um 4.430 € Steuern zu sparen, hat trotzdem 5.570 € weniger, wenn die Investition selbst keinen Ertrag bringt. Entscheidend ist, dass das Wirtschaftsgut wirtschaftlich sinnvoll ist. Welche Güter für den IAB infrage kommen, zeigt der Artikel [Bewegliche Wirtschaftsgüter](/ratgeber/bewegliche-wirtschaftsgueter).',
-          'Dieser Artikel dient der allgemeinen Information und ersetzt keine Steuerberatung. Welche Gestaltung für Sie passt, klären Sie mit Ihrem Steuerberater. Einen Überblick über weitere Möglichkeiten gibt der Artikel [Steuern sparen für Gutverdiener](/ratgeber/steuern-sparen-gutverdiener).',
+          'Dieser Artikel dient der allgemeinen Information und ersetzt keine Steuerberatung. Welche Gestaltung für Sie passt, klären Sie mit Ihrem Steuerberater. Einen Überblick über weitere Möglichkeiten gibt der Artikel [Steuern sparen für Gutverdiener](/steuern-sparen-selbststaendige).',
         ],
       },
     ],
@@ -1136,7 +1437,7 @@ export const ARTICLES: Article[] = [
     path: '/solarpark-anteile-kaufen',
     group: 'wissenswertes',
     title: 'Solarpark kaufen oder Anteile erwerben: Direktinvestment, Fonds oder Aktie?',
-    seoTitle: 'Solarpark kaufen & Anteile kaufen: Direktinvestment, Fonds oder Aktie im Vergleich',
+    seoTitle: 'Solarpark-Anteile kaufen: Direktinvestment oder Fonds?',
     description:
       'Solarpark kaufen oder Anteile an einem Solarpark erwerben: Unterschiede zwischen PV-Direktinvestment, Fondsbeteiligung und Solar-Aktie, Kosten, Erträge und wann der IAB möglich ist.',
     teaser: 'Eigene Module im Solarpark, Fondsanteil oder Aktie: Was Sie wirklich besitzen und wann der IAB greift.',
@@ -1196,6 +1497,8 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  // Second wave (December 2026): lib/wissen-themen.ts
+  ...MORE_ARTICLES,
 ]
 
 /** The two hand-built guides under /ratgeber, listed in the hub and in related links */
@@ -1219,6 +1522,7 @@ export type GuideLink = { slug: string; title: string; teaser: string; icon: str
 /** Card cover per guide (photos already in /public, spread so neighbours differ) */
 const GUIDE_IMAGES: Record<string, string> = {
   investitionsabzugsbetrag: '/images/anfrage.jpg',
+  'investitionsabzugsbetrag-beispiel': '/images/categories/mietcontainer-iab-2.webp',
   'iab-voraussetzungen': '/images/tinyhouses/tinyhouse4.jpg',
   'sonderabschreibung-7g': '/images/categories/ladeinfrastruktur-iab-2.jpg',
   'degressive-afa-investitionsbooster': '/images/photovoltaik/photovoltaik3.jpg',
@@ -1235,6 +1539,15 @@ const GUIDE_IMAGES: Record<string, string> = {
   'steuern-sparen-gutverdiener': '/images/anfrage.jpg',
   'spitzensteuersatz-senken': '/images/categories/ladeinfrastruktur-iab-2.jpg',
   'solarpark-anteile-kaufen': '/images/photovoltaik/photovoltaik3.jpg',
+  'iab-pkw': '/images/categories/ladeinfrastruktur-iab-2.jpg',
+  'iab-buchen': '/images/categories/werbeflaechen-iab.jpg',
+  'iab-rueckgaengigmachung': '/images/categories/wohnmobil-iab-2.jpg',
+  'iab-und-sonderabschreibung': '/images/categories/batteriespeicher-iab.webp',
+  sonderabschreibung: '/images/categories/mietcontainer-iab-2.webp',
+  'afa-rechner': '/images/anfrage.jpg',
+  'photovoltaik-rendite': '/images/photovoltaik/photovoltaik1.jpg',
+  'immobilien-abschreibung': '/images/tinyhouses/tinyhouse4.jpg',
+  'steuern-sparen-immobilien': '/images/tinyhouses/tinyhouse3.jpg',
 }
 
 export function articlePath(a: Article): string {

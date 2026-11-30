@@ -86,7 +86,7 @@ export function iabYears(now = new Date()): number[] {
 }
 
 /** Formation years with their own deadline page (app/iab-<year>-frist). Add a folder + the year once a year. */
-export const FRIST_PAGE_YEARS = [2023, 2024] as const
+export const FRIST_PAGE_YEARS = [2023, 2024, 2025] as const
 
 /** Deadline page of a vintage, falling back to the general page */
 export function fristPath(year: number): string {

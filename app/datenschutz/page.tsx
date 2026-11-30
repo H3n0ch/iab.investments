@@ -11,7 +11,7 @@ export default function DatenschutzPage() {
       <div className="mt-8 space-y-6 leading-relaxed">
         <section>
           <h2 className="font-bold text-slate-900">1. Verantwortlicher</h2>
-          <p>[Firmenname, Anschrift, E-Mail: info@iab.investments]</p>
+          <p>[Vor- und Nachname], Unterlindau 71, 60323 Frankfurt am Main, E-Mail: info@iab.investments</p>
         </section>
 
         <section>
@@ -83,7 +83,24 @@ export default function DatenschutzPage() {
             <li>Datenbank: Supabase (Region Frankfurt, EU)</li>
             <li>E-Mail-Versand: Resend [Standort / Standardvertragsklauseln prüfen]</li>
             <li>Reichweitenmessung: Plausible Insights OÜ, Estland (EU)</li>
+            <li>Webanalyse (nur mit Einwilligung): Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland</li>
           </ul>
+        </section>
+
+        <section>
+          <h2 className="font-bold text-slate-900">6b. Google Analytics (nur mit Einwilligung)</h2>
+          <p>
+            Wenn Sie im Cookie-Hinweis auf „Akzeptieren“ klicken, nutzen wir Google Analytics 4 der Google Ireland Limited. Google Analytics
+            setzt Cookies (z. B. „_ga“, Laufzeit bis zu 2 Jahre) und erfasst, welche Seiten Sie aufrufen, wie Sie dorthin gelangt sind, Ihr
+            ungefähres Herkunftsgebiet, Gerät und Browser sowie Ereignisse wie das Absenden eines Formulars. IP-Adressen werden von Google
+            Analytics 4 nicht gespeichert. Daten können an die Google LLC in den USA übermittelt werden; Google ist nach dem EU-US Data Privacy
+            Framework zertifiziert.
+          </p>
+          <p className="mt-2">
+            Rechtsgrundlage ist Ihre Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Ohne Einwilligung wird Google Analytics nicht
+            geladen. Sie können Ihre Einwilligung jederzeit über den Link „Cookie-Einstellungen“ im Fußbereich der Website widerrufen. Ihre
+            Entscheidung speichern wir im lokalen Speicher Ihres Browsers.
+          </p>
         </section>
 
         <section>

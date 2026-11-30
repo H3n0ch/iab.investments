@@ -25,7 +25,7 @@ export function GET() {
     '## Rechner und Fristen',
     link('IAB-Rechner', '/iab-rechner', 'Fristcheck mit Kosten bei Nichtinvestition und Teilinvestitions-Rechner'),
     link('IAB auflösen: Kosten, Frist und Zinsen', '/iab-aufloesen', 'Was die Auflösung kostet (Nachzahlung plus 0,15 % Zinsen pro Monat) und wie man sie vermeidet'),
-    ...FRIST_PAGE_YEARS.map((y) => link(`IAB ${y}: Frist und Auswege`, fristPath(y), `Investitionsfrist für einen IAB aus ${y} endet am 31.12.${y + 3}`)),
+    ...FRIST_PAGE_YEARS.map((y) => link(`Investitionsabzugsbetrag ${y}: Frist und Regeln`, fristPath(y), `Investitionsfrist für einen IAB aus ${y} endet am 31.12.${y + 3}`)),
     ...STATIC_GUIDES.map((g) => link(g.title, `/ratgeber/${g.slug}`, g.teaser)),
     '',
     '## Investitionsgüter für den IAB',

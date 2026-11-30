@@ -13,22 +13,14 @@ export default function ImpressumPage() {
           <p>
             [Firmenname / Vor- und Nachname]
             <br />
-            [Straße Hausnummer]
+            Unterlindau 71
             <br />
-            [PLZ Ort]
+            60323 Frankfurt am Main
           </p>
         </section>
         <section>
           <h2 className="font-bold text-slate-900">Kontakt</h2>
-          <p>
-            E-Mail: info@iab.investments
-            <br />
-            Telefon: [Telefonnummer]
-          </p>
-        </section>
-        <section>
-          <h2 className="font-bold text-slate-900">Umsatzsteuer-ID</h2>
-          <p>[USt-IdNr. gemäß § 27a UStG]</p>
+          <p>E-Mail: info@iab.investments</p>
         </section>
         <section>
           <h2 className="font-bold text-slate-900">Hinweis zur Tätigkeit</h2>

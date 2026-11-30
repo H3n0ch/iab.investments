@@ -56,7 +56,7 @@ export const RECHNER_FAQ: FaqItem[] = [
 const AUDIENCES = [
   { t: 'Spitzenverdiener', d: 'Wer im 42-%-Bereich liegt, stundet mit jedem Euro IAB rund 44 % Steuern.', href: '/ratgeber/spitzensteuersatz-senken' },
   { t: 'Freiberufler', d: 'Ärzte, Berater, Architekten: IAB für bewegliche Wirtschaftsgüter, mit Blick auf die Abfärbewirkung.', href: '/ratgeber/iab-rechtsform-gmbh-freiberufler' },
-  { t: 'Gutverdiener', d: 'Welche Hebel Angestellte und Unternehmer haben, und wo der IAB passt.', href: '/ratgeber/steuern-sparen-gutverdiener' },
+  { t: 'Gutverdiener', d: 'Welche Hebel Angestellte und Unternehmer haben, und wo der IAB passt.', href: '/steuern-sparen-selbststaendige' },
   { t: 'Abfindung', d: 'Fünftelregelung, Sachwerte und die Frage, wann ein IAB überhaupt möglich ist.', href: '/ratgeber/abfindung-anlegen' },
 ]
 
@@ -134,7 +134,7 @@ export async function RechnerPage({ category }: { category?: Category }) {
             Anders als viele Rechner bewertet unser Hinweis den <strong>gesamten IAB</strong>, nicht nur den Steuersatz vor dem ersten Euro.
             Die Kurve zeigt, ab welchem Betrag der Grenzsteuersatz sinkt, und der Mehrjahres-Vergleich, ob sich ein Teil des IAB in einem
             Folgejahr besser auswirkt. Im Jahr der Investition wird der IAB wieder hinzugerechnet. Dann sind zusätzlich bis zu 40 %{' '}
-            <Link href="/ratgeber/sonderabschreibung-7g" className="font-medium text-emerald-700 underline underline-offset-2">Sonderabschreibung</Link>{' '}
+            <Link href="/sonderabschreibung-7g" className="font-medium text-emerald-700 underline underline-offset-2">Sonderabschreibung</Link>{' '}
             möglich.
           </p>
         </section>
@@ -234,7 +234,7 @@ export async function RechnerPage({ category }: { category?: Category }) {
           </ul>
           <p className="mt-3 text-sm">
             Fristen im Detail: <Link href="/ratgeber/iab-frist" className="font-medium text-emerald-700 underline underline-offset-2">IAB-Frist</Link>.
-            Alle Voraussetzungen: <Link href="/ratgeber/iab-voraussetzungen" className="font-medium text-emerald-700 underline underline-offset-2">IAB-Voraussetzungen</Link>.
+            Alle Voraussetzungen: <Link href="/iab-voraussetzungen" className="font-medium text-emerald-700 underline underline-offset-2">IAB-Voraussetzungen</Link>.
           </p>
         </section>
 

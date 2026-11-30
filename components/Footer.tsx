@@ -4,6 +4,7 @@ import { DISCLAIMER } from '@/lib/consent'
 import { FRIST_PAGE_YEARS, fristPath } from '@/lib/iab'
 import { iabGuides, wissenswertes } from '@/lib/wissen'
 import { Logo } from './Header'
+import { CookieSettingsButton } from './CookieConsent'
 
 export function Footer() {
   return (
@@ -60,7 +61,7 @@ export function Footer() {
             <li><Link href="/iab-rechner" className="text-slate-600 hover:text-slate-900">IAB-Rechner</Link></li>
             <li><Link href="/iab-aufloesen" className="text-slate-600 hover:text-slate-900">IAB auflösen: Kosten und Auswege</Link></li>
             {FRIST_PAGE_YEARS.map((y) => (
-              <li key={y}><Link href={fristPath(y)} className="text-slate-600 hover:text-slate-900">IAB {y}: Frist und Auswege</Link></li>
+              <li key={y}><Link href={fristPath(y)} className="text-slate-600 hover:text-slate-900">Investitionsabzugsbetrag {y}</Link></li>
             ))}
             <li><Link href="/solarpark-flaeche-verpachten" className="text-slate-600 hover:text-slate-900">Solarpark-Fläche verpachten</Link></li>
             <li><Link href="/so-funktionierts" className="text-slate-600 hover:text-slate-900">So funktioniert&apos;s</Link></li>
@@ -69,6 +70,7 @@ export function Footer() {
             <li><Link href="/ratgeber" className="text-slate-600 hover:text-slate-900">IAB-Wissen</Link></li>
             <li><Link href="/impressum" className="text-slate-600 hover:text-slate-900">Impressum</Link></li>
             <li><Link href="/datenschutz" className="text-slate-600 hover:text-slate-900">Datenschutz</Link></li>
+            <li><CookieSettingsButton className="text-slate-600 hover:text-slate-900" /></li>
           </ul>
         </div>
       </div>

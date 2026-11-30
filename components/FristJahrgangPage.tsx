@@ -10,13 +10,14 @@ import { getAllOffers } from '@/lib/offers'
 import { guidesBySlug } from '@/lib/wissen'
 
 // Deadline page per formation year (/iab-2023-frist, /iab-2024-frist …).
-// Target keywords: „iab <year> wann auflösen“, „investitionsabzugsbetrag <year>“.
+// Cluster „Jahrgang“: the only page per year for „investitionsabzugsbetrag <year>“ (2024: 590, 2025: 260) and
+// „iab <year> auflösen“. Rules of that year + deadline + lapse, so no second page competes for the year.
 
 export function fristMetadata(year: number): Metadata {
   const deadline = formatDeadline(year)
   return {
-    title: `IAB ${year} auflösen: Frist ${deadline} – bis wann investieren?`,
-    description: `Investitionsabzugsbetrag ${year}: Investieren Sie bis ${deadline}, sonst wird der IAB rückgängig gemacht – mit Nachzahlung und Zinsen. Frist-Check, Countdown und passende Projekte.`,
+    title: `Investitionsabzugsbetrag ${year}: Frist ${deadline} & Auflösung`,
+    description: `Investitionsabzugsbetrag ${year}: Was für den IAB ${year} gilt, bis ${deadline} investieren, sonst wird er aufgelöst, mit Nachzahlung und Zinsen. Frist-Check und passende Projekte.`,
     alternates: { canonical: fristPath(year) },
   }
 }
@@ -62,7 +63,7 @@ export async function FristJahrgangPage({ year }: { year: number }) {
             <Link href="/" className="hover:text-white">Start</Link> / <Link href="/iab-aufloesen" className="hover:text-white">IAB auflösen</Link> / IAB {year}
           </nav>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-            IAB {year} auflösen: Frist {deadline}
+            Investitionsabzugsbetrag {year}: Frist {deadline}
           </h1>
           <p className="mb-8 mt-3 max-w-3xl text-slate-300">
             Haben Sie für {year} einen Investitionsabzugsbetrag gebildet, muss die Investition bis {deadline} geliefert sein. Sonst wird der IAB
@@ -96,6 +97,24 @@ export async function FristJahrgangPage({ year }: { year: number }) {
               </tbody>
             </table>
           </div>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Was für den Investitionsabzugsbetrag {year} gilt</h2>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5">
+            <li>Abziehbar sind bis zu <strong>50 % der voraussichtlichen Anschaffungskosten</strong> eines beweglichen Wirtschaftsguts.</li>
+            <li>Der Gewinn des Betriebs darf {year} ohne den IAB <strong>200.000 €</strong> nicht übersteigen, für alle Rechtsformen.</li>
+            <li>Alle offenen IAB aus {year} und den drei Vorjahren dürfen zusammen höchstens <strong>200.000 €</strong> betragen.</li>
+            <li>Das Wirtschaftsgut muss im Jahr der Anschaffung und im Folgejahr zu mindestens 90 % betrieblich genutzt oder vermietet werden.</li>
+            <li>
+              Bei der Anschaffung ist zusätzlich eine <Link href="/sonderabschreibung-7g" className={link}>Sonderabschreibung von bis zu 40 %</Link>{' '}
+              möglich, bei Anschaffung bis Ende 2027 auch die <Link href="/degressive-afa" className={link}>degressive AfA von bis zu 30 %</Link>.
+            </li>
+          </ul>
+          <p className="mt-3">
+            Ein IAB für {year} kann auch nachträglich geltend gemacht werden, solange die Steuerfestsetzung für {year} noch änderbar ist. Wie sich das
+            in Zahlen auswirkt, zeigen unsere <Link href="/investitionsabzugsbetrag-beispiel" className={link}>Beispielrechnungen zum Investitionsabzugsbetrag</Link>.
+          </p>
         </section>
 
         <section>

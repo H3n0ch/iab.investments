@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { CategoryCard } from '@/components/CategoryCard'
 import { Faq } from '@/components/Faq'
@@ -14,7 +15,8 @@ const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://iab.investments'
 
 export function articleMetadata(a: Article): Metadata {
   return {
-    title: a.seoTitle,
+    // Absolute: seoTitle is written to fit Google's ~60 characters; the " | iab.investments" suffix would push it over
+    title: { absolute: a.seoTitle },
     description: a.description,
     alternates: { canonical: articlePath(a) },
     openGraph: { type: 'article', title: a.seoTitle, description: a.description },
@@ -31,7 +33,8 @@ const anchor = (h: string) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '')
 
-export function ArticleView({ article: a }: { article: Article }) {
+/** tool: optional interactive block (e.g. the AfA calculator), shown right after the table of contents */
+export function ArticleView({ article: a, tool }: { article: Article; tool?: ReactNode }) {
   const categories = CATEGORIES.filter((c) => a.categories.includes(c.slug)).slice(0, 3)
   // Offer the article's categories in the form; articles without categories offer all live ones
   const formOptions = a.categories.length ? a.categories : CATEGORIES.filter((c) => !c.comingSoon).map((c) => c.slug)
@@ -88,6 +91,8 @@ export function ArticleView({ article: a }: { article: Article }) {
           </ol>
         </nav>
 
+        {tool && <div className="mt-8">{tool}</div>}
+
         <div className="mt-10 space-y-10 leading-relaxed text-slate-700">
           {a.sections.map((s) => (
             <section key={s.h} id={anchor(s.h)} className="scroll-mt-20">
@@ -105,6 +110,31 @@ export function ArticleView({ article: a }: { article: Article }) {
                     </li>
                   ))}
                 </ul>
+              )}
+              {s.table && (
+                <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full min-w-[28rem] text-left text-sm">
+                    <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                      <tr>
+                        {s.table.head.map((h) => (
+                          <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {s.table.rows.map((row, i) => (
+                        <tr key={i}>
+                          {row.map((cell, j) => (
+                            <td key={j} className={`px-3 py-2 align-top ${j === 0 ? 'font-medium text-slate-900' : 'tabular-nums'}`}>
+                              <RichText text={cell} />
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  {s.table.note && <p className="border-t border-slate-100 px-3 py-2 text-xs text-slate-500">{s.table.note}</p>}
+                </div>
               )}
               {s.after?.map((p, i) => (
                 <p key={i} className="mt-3">
@@ -130,6 +160,20 @@ export function ArticleView({ article: a }: { article: Article }) {
               Alle Fragen zum IAB →
             </Link>
           </section>
+
+          {a.sources && a.sources.length > 0 && (
+            <p className="text-xs leading-relaxed text-slate-500">
+              <span className="font-semibold">Quellen: </span>
+              {a.sources.map((src, i) => (
+                <span key={src.url}>
+                  {i > 0 && ' · '}
+                  <a href={src.url} target="_blank" rel="noopener nofollow" className="underline decoration-slate-300 underline-offset-2 hover:text-slate-700">
+                    {src.label}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
 
           <p className="text-xs text-slate-400">
             Dieser Artikel dient der allgemeinen Information und ersetzt keine Steuerberatung. Ob ein Wirtschaftsgut für Ihren IAB

@@ -54,10 +54,11 @@ export default async function CategoryPage({ params }: PageProps<'/[slug]'>) {
               fill
               loading="eager"
               sizes="100vw"
-              className="object-cover opacity-35"
+              className="object-cover"
               style={{ objectPosition: c.image.position }}
             />
-            <div aria-hidden className="absolute inset-0 bg-linear-to-r from-hero via-hero/85 to-hero/40" />
+            {/* Mobile: even tint for readable text. md+: solid behind the text, photo clearly visible on the right */}
+            <div aria-hidden className="absolute inset-0 bg-hero/75 md:bg-transparent md:bg-linear-to-r md:from-hero md:from-30% md:via-hero/60 md:to-hero/5" />
             {c.image.credit && <span className="absolute bottom-1 right-2 z-10 text-[10px] text-white/50">{c.image.credit}</span>}
           </>
         )}
