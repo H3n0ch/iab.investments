@@ -178,3 +178,18 @@ export function cardFacts(categorySlug: string, publicFacts: OfferFact[]): Offer
   const keys = datasheetFields(categorySlug).filter((f) => f.card).map((f) => f.key)
   return keys.map((k) => publicFacts.find((f) => f.key === k)).filter((f): f is OfferFact => Boolean(f)).slice(0, 3)
 }
+
+/**
+ * Size of the entry package from the "Kleinstes Paket" fact, e.g. "ab ca. 250 kWh (Schätzwert)" → "250 kWh".
+ * Shown next to the entry ticket so a high ticket reads as "big package", not as a placeholder price.
+ */
+export function entrySize(publicFacts: OfferFact[]): string | null {
+  const v = publicFacts.find((f) => f.key === 'paket')?.value
+  const m = v?.replace(/\(.*?\)/g, '').match(/(\d[\d.,]*)\s*(kWh|MWh|kWp|MWp)\b/i)
+  return m ? `${m[1]} ${m[2]}` : null
+}
+
+/** Entry ticket is an estimate when the price per kWp or the package size is marked "(Schätzwert)" */
+export function isEstimate(publicFacts: OfferFact[]): boolean {
+  return publicFacts.some((f) => (f.key === 'preis_kwp' || f.key === 'paket') && /schätz/i.test(f.value))
+}

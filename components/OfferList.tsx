@@ -7,7 +7,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { CATEGORIES, formatEuro, type Category } from '@/lib/categories'
-import { cardFacts } from '@/lib/datasheets'
+import { cardFacts, entrySize, isEstimate } from '@/lib/datasheets'
 import { isFastDelivery } from '@/lib/iab'
 import { OFFER_STATUS, statusOf } from '@/lib/offer-status'
 import type { PublicOffer } from '@/lib/supabase/types'
@@ -245,6 +245,8 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
   // Without an entry ticket the price per kWp takes the price slot.
   const kwpFact = (o.public_facts ?? []).find((f) => f.key === 'preis_kwp')?.value ?? null
   const kwpEstimate = Boolean(kwpFact && /schätz/i.test(kwpFact))
+  const estimate = isEstimate(o.public_facts ?? [])
+  const size = price ? entrySize(o.public_facts ?? []) : null
   const kwpRaw = price ? null : kwpFact
   const kwpPrice = kwpRaw?.replace(/\(.*?\)/g, '').replace(/^ca\.\s*/i, '').replace(/\s*je kWp/i, '').trim() || null
   // The price slot already shows it – don't repeat it in the fact row
@@ -274,11 +276,17 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
         ) : (
           <div className={compact ? 'flex flex-col' : 'flex flex-col items-end'}>
             <div className="flex items-baseline gap-1.5">
-              <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>{price && kwpEstimate ? 'ab ca.' : 'ab'}</span>
+              <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>{price && estimate ? 'ab ca.' : 'ab'}</span>
               <span className={`font-bold text-slate-900 ${compact ? 'text-xl' : 'text-2xl'}`}>{price ?? 'auf Anfrage'}</span>
               {price && <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>netto</span>}
             </div>
-            {price && kwpEstimate && <span className="text-xs text-slate-400">Schätzwert, Konditionen im Gespräch</span>}
+            {price && size && (
+              <span className="text-xs text-slate-500">
+                für <span className="font-semibold text-slate-700">{size}</span>
+                {estimate ? ' · Schätzwert' : ''}
+              </span>
+            )}
+            {price && !size && estimate && <span className="text-xs text-slate-400">Schätzwert, Konditionen im Gespräch</span>}
           </div>
         )}
         {o.expected_yield && (

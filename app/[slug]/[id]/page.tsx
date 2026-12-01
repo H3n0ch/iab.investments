@@ -12,6 +12,7 @@ import { Datasheet } from '@/components/offer/Datasheet'
 import { UnlockBox } from '@/components/offer/UnlockBox'
 import { getCurrentUser } from '@/lib/auth'
 import { formatEuro, getCategory, GOALS } from '@/lib/categories'
+import { entrySize, isEstimate } from '@/lib/datasheets'
 import { getGatedOffer, getOfferFactLabels, getPublicOffer, recordOfferView, useDemo } from '@/lib/offers'
 import { OFFER_STATUS, statusOf } from '@/lib/offer-status'
 import type { GatedOfferData, OfferFact } from '@/lib/supabase/types'
@@ -53,13 +54,14 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
   const path = `/${slug}/${id}`
   const images = [offer.image_url, ...(offer.gallery ?? [])].filter((x): x is string => Boolean(x))
   const price = offer.min_investment_cents != null ? formatEuro(offer.min_investment_cents / 100) : null
-  // Entry ticket counts as an estimate when the data sheet price is marked "(Schätzwert)"
-  const estimate = (offer.public_facts ?? []).some((f) => f.key === 'preis_kwp' && /schätz/i.test(f.value))
+  // Entry ticket counts as an estimate when the data sheet price or package is marked "(Schätzwert)"
+  const estimate = isEstimate(offer.public_facts ?? [])
+  const size = price ? entrySize(offer.public_facts ?? []) : null
   const location = [offer.location, countryName(offer.country)].filter(Boolean).join(', ')
   // Open key data – locking values that are visible elsewhere on the page costs trust
   const publicFacts = (
     [
-      ['Mindestinvestition', price ? `${estimate ? 'ca. ' : ''}${price} netto${estimate ? ' (Schätzwert)' : ''}` : null, /mindest|einstieg/i],
+      ['Mindestinvestition', price ? `${size ? `${size} · ` : ''}${estimate ? 'ca. ' : ''}${price} netto${estimate ? ' (Schätzwert)' : ''}` : null, /mindest|einstieg/i],
       ['Ertrag (lt. Anbieter)', offer.expected_yield, /ertrag|rendite/i],
       ['Verfügbarkeit', offer.availability, /verfügbar|liefer/i],
       ['Standort', location, /standort|lage|land/i],
@@ -114,6 +116,11 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
               </span>
             </div>
             <p className="text-2xl font-bold text-[#003580]">{price ? `ab ${estimate ? 'ca. ' : ''}${price} netto` : 'auf Anfrage'}</p>
+            {price && size && (
+              <p className="mt-0.5 text-sm text-slate-600">
+                für <span className="font-semibold text-slate-800">{size}</span>
+              </p>
+            )}
             {price && estimate && <p className="mt-0.5 text-xs text-slate-400">Schätzwert, die genauen Konditionen erhalten Sie im Gespräch</p>}
             {offer.expected_yield && <p className="mt-1 text-sm font-bold text-emerald-600">{offer.expected_yield}</p>}
             {offer.availability && status !== 'ausverkauft' && (
