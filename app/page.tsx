@@ -172,9 +172,9 @@ export default async function Home() {
             </Link>
           </div>
 
-          <ol className="relative mt-12 grid gap-5 md:grid-cols-3 md:gap-6">
-            {/* Connecting line between the step badges (desktop) */}
-            <div aria-hidden className="absolute left-[16.66%] right-[16.66%] top-7 hidden border-t-2 border-dashed border-emerald-300 md:block" />
+          <ol className="relative mt-12 grid gap-5 md:grid-cols-3 md:gap-10">
+            {/* Connecting line between the cards at mid-height (desktop); the opaque cards hide it, so it only shows in the gaps */}
+            <div aria-hidden className="absolute left-[16.66%] right-[16.66%] top-[calc(50%+0.875rem)] hidden border-t-2 border-dashed border-emerald-300 md:block" />
 
             {HOW_STEPS.map((s, i) => (
               <li
