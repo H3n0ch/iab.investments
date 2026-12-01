@@ -11,9 +11,9 @@ import { formatDeadline, iabYears } from '@/lib/iab'
 import { guidesBySlug } from '@/lib/wissen'
 
 export const metadata: Metadata = {
-  title: 'So funktioniert iab.investments: Investitionsgut für Ihren IAB finden',
+  title: { absolute: 'So funktioniert iab.investments: Ablauf & Kosten' },
   description:
-    'Wie iab.investments Unternehmern mit auslaufendem Investitionsabzugsbetrag hilft: Ablauf, Kosten, Datenschutz und was wir tun und nicht tun. Kostenlos und unverbindlich.',
+    'Wie iab.investments Unternehmern mit auslaufendem Investitionsabzugsbetrag hilft: Ablauf, Kosten, Datenschutz und Grenzen. Kostenlos und unverbindlich.',
   alternates: { canonical: '/so-funktionierts' },
 }
 

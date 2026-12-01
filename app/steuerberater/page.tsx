@@ -8,9 +8,9 @@ import type { FaqItem } from '@/lib/faq'
 import { formatDeadline, iabYears } from '@/lib/iab'
 
 export const metadata: Metadata = {
-  title: 'Partnerprogramm für Steuerberater: Mandanten mit auslaufendem IAB unterstützen',
+  title: { absolute: 'Partnerprogramm für Steuerberater: Mandanten mit IAB' },
   description:
-    'Ihre Mandanten haben einen Investitionsabzugsbetrag gebildet und suchen eine passende Investition? Mit dem Partnerprogramm von iab.investments geben Sie ihnen einen Marktüberblick, ohne selbst Anbieter suchen zu müssen.',
+    'Ihre Mandanten haben einen IAB gebildet und suchen eine passende Investition? Mit unserem Partnerprogramm geben Sie ihnen Marktüberblick, ohne Anbietersuche.',
   alternates: { canonical: '/steuerberater' },
 }
 

@@ -15,7 +15,7 @@ export const MORE_ARTICLES: Article[] = [
     title: 'Investitionsabzugsbetrag für den Pkw: Voraussetzungen und Fallstricke',
     seoTitle: 'IAB für Pkw: Voraussetzungen, Fahrtenbuch, E-Auto',
     description:
-      'Investitionsabzugsbetrag für ein Auto: Wann der IAB beim Pkw möglich ist, warum die 1-%-Regel ihn ausschließt, was für Dienstwagen, Gebrauchtwagen, Leasing und E-Autos gilt.',
+      'IAB für ein Auto: Wann er beim Pkw möglich ist, warum die 1-%-Regel ihn ausschließt und was für Dienstwagen, Gebrauchtwagen, Leasing und E-Autos gilt.',
     teaser: 'Fahrtenbuch statt 1-%-Regel, Dienstwagen in der GmbH, Leasing und E-Auto: wann der IAB beim Firmenwagen hält.',
     icon: '🚗',
     categories: ['ladeinfrastruktur-iab', 'photovoltaik-iab', 'batteriespeicher-iab'],
@@ -122,7 +122,7 @@ export const MORE_ARTICLES: Article[] = [
     title: 'IAB buchen: Auflösung bei Anschaffung mit Buchungssätzen',
     seoTitle: 'IAB buchen bei Anschaffung: Beispiel mit SKR03/SKR04',
     description:
-      'Investitionsabzugsbetrag buchen: Bildung außerbilanziell, Hinzurechnung und Kürzung bei Anschaffung, Sonderabschreibung. Mit Buchungsbeispiel für SKR03 und SKR04.',
+      'Investitionsabzugsbetrag buchen: außerbilanzielle Bildung, Hinzurechnung und Kürzung bei Anschaffung. Mit Buchungsbeispiel für SKR03 und SKR04.',
     teaser: 'Was bei der Anschaffung gebucht wird und was nicht: Hinzurechnung, Kürzung und Sonder-AfA mit SKR03/SKR04-Beispiel.',
     icon: '📒',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'mietcontainer-iab'],
@@ -220,7 +220,7 @@ export const MORE_ARTICLES: Article[] = [
     title: 'Rückgängigmachung des IAB: Ablauf und Mitteilung an das Finanzamt',
     seoTitle: 'IAB Rückgängigmachung: Mitteilung ans Finanzamt + Muster',
     description:
-      'Rückgängigmachung des Investitionsabzugsbetrags nach § 7g Abs. 3 und 4 EStG: wann sie nötig ist, wie Sie das Finanzamt informieren, welcher Bescheid geändert wird. Mit Musterschreiben.',
+      'Rückgängigmachung des IAB nach § 7g Abs. 3 und 4 EStG: wann sie nötig ist, wie Sie das Finanzamt informieren, welcher Bescheid sich ändert. Mit Muster.',
     teaser: 'Wann der IAB rückgängig gemacht wird, wer was dem Finanzamt mitteilt und ein Musterschreiben zum Anpassen.',
     icon: '↩️',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'tiny-house-iab'],
@@ -421,7 +421,7 @@ export const MORE_ARTICLES: Article[] = [
     title: 'Sonderabschreibung: alle Arten im Überblick',
     seoTitle: 'Sonderabschreibung 2026: Arten, Höhe, Unterschiede',
     description:
-      'Sonderabschreibung einfach erklärt: Unterschied zu AfA und erhöhten Absetzungen, alle Sonder-AfA-Arten 2026 im Überblick (§ 7g, § 7b, Denkmal, E-Auto) und die gemeinsamen Regeln nach § 7a EStG.',
+      'Sonderabschreibung einfach erklärt: Unterschied zur AfA, alle Sonder-AfA-Arten 2026 (§ 7g, § 7b, Denkmal, E-Auto) und die Regeln nach § 7a EStG.',
     teaser: 'Was eine Sonderabschreibung ist, welche es 2026 gibt und welche zu Ihrer Investition passt.',
     icon: '🗂️',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'ladeinfrastruktur-iab'],
@@ -507,7 +507,7 @@ export const MORE_ARTICLES: Article[] = [
     title: 'AfA-Rechner mit AfA-Tabelle: Nutzungsdauer und Abschreibung berechnen',
     seoTitle: 'AfA-Rechner 2026 mit AfA-Tabelle und Nutzungsdauer',
     description:
-      'Abschreibung berechnen: AfA-Rechner für lineare und degressive AfA, mit IAB-Kürzung und Sonderabschreibung. Dazu die AfA-Tabelle mit den wichtigsten Nutzungsdauern.',
+      'Abschreibung berechnen: AfA-Rechner für lineare und degressive AfA, mit IAB und Sonderabschreibung. Dazu die AfA-Tabelle mit wichtigen Nutzungsdauern.',
     teaser: 'Linear oder degressiv, mit IAB und Sonder-AfA: Abschreibung Jahr für Jahr berechnen, plus AfA-Tabelle.',
     icon: '🧾',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'tiny-house-iab'],
@@ -601,7 +601,7 @@ export const MORE_ARTICLES: Article[] = [
     title: 'Photovoltaik-Rendite: Was wirklich übrig bleibt',
     seoTitle: 'Photovoltaik Rendite: Wahrheit oder Lüge? So rechnen Sie',
     description:
-      'Photovoltaik-Rendite realistisch berechnen: warum 10 % Rückfluss keine 10 % Rendite sind, welche Kosten oft fehlen und wie Sie Renditeangaben von Anbietern prüfen.',
+      'Photovoltaik-Rendite realistisch berechnen: warum 10 % Rückfluss keine 10 % Rendite sind, welche Kosten oft fehlen und wie Sie Anbieterangaben prüfen.',
     teaser: 'Rückfluss ist nicht Rendite: Rechentricks bei PV-Angeboten erkennen und die echte Rendite selbst überschlagen.',
     icon: '☀️',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab'],
@@ -703,7 +703,7 @@ export const MORE_ARTICLES: Article[] = [
     title: 'Immobilien-Abschreibung: AfA, degressive AfA und Sonder-AfA Neubau',
     seoTitle: 'Sonder-AfA Neubau & Immobilien-AfA 2026 erklärt',
     description:
-      'Abschreibung von Immobilien 2026: lineare AfA (2, 2,5 oder 3 %), degressive AfA 5 % für Neubauten, Sonder-AfA nach § 7b für Mietwohnungen, Denkmal-AfA. Voraussetzungen und Beispiel.',
+      'Immobilien-AfA 2026: linear (2, 2,5 oder 3 %), degressiv 5 % für Neubauten, Sonder-AfA nach § 7b für Mietwohnungen und Denkmal-AfA, mit Beispiel.',
     teaser: 'Lineare AfA, 5 % degressiv und 4 × 5 % Sonder-AfA für den Mietwohnungsneubau: was für vermietete Immobilien gilt.',
     icon: '🏢',
     categories: ['photovoltaik-iab'],
@@ -809,7 +809,7 @@ export const MORE_ARTICLES: Article[] = [
     title: 'Steuern sparen mit Immobilien: die wichtigsten Hebel',
     seoTitle: 'Steuern sparen mit Immobilien: die Hebel 2026',
     description:
-      'Steuern sparen mit Immobilien: Werbungskosten bei Vermietung, Abschreibung, Erhaltungsaufwand und 15-%-Grenze, steuerfreier Verkauf nach zehn Jahren, Handwerkerbonus. Mit Fallstricken.',
+      'Steuern sparen mit Immobilien: Werbungskosten, Abschreibung, Erhaltungsaufwand und 15-%-Grenze, steuerfreier Verkauf nach 10 Jahren, Handwerkerbonus.',
     teaser: 'Werbungskosten, Abschreibung, Erhaltungsaufwand, Spekulationsfrist: wo Immobilien wirklich Steuern sparen und wo nicht.',
     icon: '🏠',
     categories: ['photovoltaik-iab'],

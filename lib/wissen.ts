@@ -136,7 +136,7 @@ export const ARTICLES: Article[] = [
     title: 'Investitionsabzugsbetrag: Beispiele und Beispielrechnung',
     seoTitle: 'Investitionsabzugsbetrag Beispiel: 4 Beispielrechnungen',
     description:
-      'Investitionsabzugsbetrag an Beispielen erklärt: Beispielrechnung für Einzelunternehmer und GmbH, was eine Auflösung kostet und was bei einer Teilinvestition passiert.',
+      'Investitionsabzugsbetrag an Beispielen erklärt: Beispielrechnung für Einzelunternehmer und GmbH, Kosten einer Auflösung und was bei Teilinvestition passiert.',
     teaser: 'Vier durchgerechnete Fälle: Einzelunternehmerin, GmbH, Auflösung und Teilinvestition, Schritt für Schritt.',
     icon: '🧮',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'tiny-house-iab'],
@@ -231,7 +231,7 @@ export const ARTICLES: Article[] = [
     title: '§ 7g EStG: Investitionsabzugsbetrag und Sonderabschreibung',
     seoTitle: '§ 7g EStG erklärt: alle Absätze und Fassungen bis 2026',
     description:
-      '§ 7g EStG regelt Investitionsabzugsbetrag (IAB) und Sonderabschreibung. Alle sieben Absätze verständlich erklärt, mit Fassungen 2020 bis 2026 und Übersichtstabelle.',
+      '§ 7g EStG regelt Investitionsabzugsbetrag und Sonderabschreibung. Alle sieben Absätze verständlich erklärt, mit Fassungen 2020 bis 2026 und Übersicht.',
     teaser: 'Der Gesetzestext in Klartext: was jeder Absatz von § 7g EStG regelt und was sich seit 2020 geändert hat.',
     icon: '⚖️',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'ladeinfrastruktur-iab'],
@@ -334,7 +334,7 @@ export const ARTICLES: Article[] = [
     title: 'IAB-Voraussetzungen: Gewinngrenze, Nutzung und Verbleib',
     seoTitle: 'Investitionsabzugsbetrag Voraussetzungen 2026',
     description:
-      'Welche Voraussetzungen gelten für den Investitionsabzugsbetrag? Gewinngrenze 200.000 €, betriebliche Nutzung von mindestens 90 %, Verbleib und Vermietung im Überblick.',
+      'Voraussetzungen für den Investitionsabzugsbetrag: Gewinngrenze 200.000 €, betriebliche Nutzung von mindestens 90 %, Verbleib und Vermietung im Überblick.',
     teaser: 'Gewinngrenze, 90-%-Nutzung, Verbleibensfrist und Vermietung: alle Bedingungen, an denen ein IAB scheitern kann.',
     icon: '✅',
     categories: ['tiny-house-iab', 'ladeinfrastruktur-iab'],
@@ -425,7 +425,7 @@ export const ARTICLES: Article[] = [
     title: 'Sonderabschreibung nach § 7g EStG: bis zu 40 % zusätzlich',
     seoTitle: 'Sonderabschreibung § 7g EStG: Voraussetzungen 2026',
     description:
-      'Die Sonderabschreibung nach § 7g Abs. 5 EStG beträgt seit 2024 bis zu 40 %. Voraussetzungen, Verteilung über fünf Jahre und Kombination mit IAB und degressiver AfA.',
+      'Die Sonderabschreibung nach § 7g Abs. 5 EStG beträgt seit 2024 bis zu 40 %. Voraussetzungen, Verteilung auf fünf Jahre, Kombination mit IAB und AfA.',
     teaser: 'Seit 2024 bis zu 40 % zusätzliche Abschreibung: wie die Sonder-AfA funktioniert und wie sie mit dem IAB zusammenspielt.',
     icon: '📉',
     categories: ['batteriespeicher-iab', 'ladeinfrastruktur-iab', 'werbeflaechen-iab'],
@@ -499,7 +499,7 @@ export const ARTICLES: Article[] = [
     title: 'Degressive AfA 2025 und 2026 für bewegliche Wirtschaftsgüter',
     seoTitle: 'Degressive Abschreibung 2025 & 2026: 30 % mit Beispiel',
     description:
-      'Degressive AfA 2025 und 2026: Für bewegliche Wirtschaftsgüter, angeschafft vom 1.7.2025 bis 31.12.2027, gilt bis zu 30 %. Beispielrechnung, Abgrenzung zu Gebäuden und Kombination mit IAB und Sonderabschreibung.',
+      'Degressive AfA: bis zu 30 % für bewegliche Wirtschaftsgüter, angeschafft vom 1.7.2025 bis 31.12.2027. Mit Beispielrechnung und Kombination mit IAB.',
     teaser: 'Bis Ende 2027 gilt eine degressive Abschreibung von bis zu 30 %. Was das für Ihre IAB-Planung bedeutet.',
     icon: '🚀',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'tiny-house-iab'],
@@ -586,7 +586,7 @@ export const ARTICLES: Article[] = [
     title: 'Investitionsbooster: Was das Investitionssofortprogramm regelt',
     seoTitle: 'Investitionsbooster 2025/2026: Was das Gesetz regelt',
     description:
-      'Investitionsbooster: 30 % degressive AfA bis 2027, 75 % Sonderabschreibung für E-Autos, sinkende Körperschaftsteuer ab 2028. Alle Regeln, Fristen und was das für den IAB bedeutet.',
+      'Investitionsbooster: 30 % degressive AfA bis 2027, 75 % Sonder-AfA für E-Autos, sinkende Körperschaftsteuer ab 2028. Regeln, Fristen und Folgen für den IAB.',
     teaser: 'Degressive AfA, E-Auto-Abschreibung, niedrigere Körperschaftsteuer: das Investitionssofortprogramm im Überblick.',
     icon: '🚀',
     categories: ['ladeinfrastruktur-iab', 'photovoltaik-iab', 'batteriespeicher-iab'],
@@ -670,7 +670,7 @@ export const ARTICLES: Article[] = [
     title: 'Bewegliche Wirtschaftsgüter: Was für den IAB zählt',
     seoTitle: 'Bewegliche Wirtschaftsgüter: Was für den IAB zählt',
     description:
-      'Welche Wirtschaftsgüter sind für den Investitionsabzugsbetrag begünstigt? Bewegliche Wirtschaftsgüter, Betriebsvorrichtungen und Scheinbestandteile erklärt, mit Beispielen von PV bis Tiny House.',
+      'Welche Wirtschaftsgüter sind für den IAB begünstigt? Bewegliche Wirtschaftsgüter, Betriebsvorrichtungen und Scheinbestandteile erklärt, von PV bis Tiny House.',
     teaser: 'PV-Module, Container, Tiny House oder Ladesäule: wann ein Wirtschaftsgut beweglich ist und wann nicht.',
     icon: '📦',
     categories: [
@@ -750,7 +750,7 @@ export const ARTICLES: Article[] = [
     title: 'IAB-Direktinvestments und Betreibermodelle',
     seoTitle: 'IAB-Direktinvestment & Betreibermodell erklärt',
     description:
-      'Wie funktionieren Direktinvestments und Betreibermodelle für den Investitionsabzugsbetrag? Eigentum, Miet- und Betreiberverträge, Risiken und Fragen, die Sie jedem Anbieter stellen sollten.',
+      'Direktinvestments und Betreibermodelle für den Investitionsabzugsbetrag: Eigentum, Miet- und Betreiberverträge, Risiken und Fragen an jeden Anbieter.',
     teaser: 'Kaufen, vermieten, Erträge erhalten: wie Betreibermodelle funktionieren und welche Fragen Sie jedem Anbieter stellen sollten.',
     icon: '🤝',
     categories: ['photovoltaik-iab', 'mietcontainer-iab', 'tiny-house-iab', 'batteriespeicher-iab', 'werbeflaechen-iab'],
@@ -838,7 +838,7 @@ export const ARTICLES: Article[] = [
     title: 'IAB für GmbH, Freiberufler und Einzelunternehmer',
     seoTitle: 'IAB für GmbH, Freiberufler und Einzelunternehmer',
     description:
-      'Wie wirkt der Investitionsabzugsbetrag je nach Rechtsform? IAB in der GmbH, in Personengesellschaften, für Freiberufler und Einzelunternehmer, mit Hinweisen zu Gewerbesteuer und Abfärbung.',
+      'Investitionsabzugsbetrag je nach Rechtsform: IAB in GmbH, Personengesellschaft, für Freiberufler und Einzelunternehmer, mit Gewerbesteuer und Abfärbung.',
     teaser: 'Einzelunternehmen, GbR, GmbH oder freier Beruf: wie stark der IAB wirkt und wo Fallstricke liegen.',
     icon: '🏢',
     categories: ['ladeinfrastruktur-iab', 'mietcontainer-iab'],
@@ -911,7 +911,7 @@ export const ARTICLES: Article[] = [
     title: 'Checkliste: IAB-Investition vor dem Jahresende',
     seoTitle: 'IAB-Checkliste Jahresende: Frist sicher einhalten',
     description:
-      'Die IAB-Frist endet am 31.12.? Mit dieser Checkliste planen Sie Investition, Lieferung, Rechnung und Nachweise rechtzeitig und vermeiden Rückgängigmachung und Zinsen.',
+      'Die IAB-Frist endet am 31.12.? Mit dieser Checkliste planen Sie Investition, Lieferung, Rechnung und Nachweise rechtzeitig und vermeiden Zinsen.',
     teaser: 'Schritt für Schritt zur rechtzeitigen Investition: Lieferzeiten, Anschaffungszeitpunkt, Rechnung und Nachweise.',
     icon: '📋',
     categories: ['ladeinfrastruktur-iab', 'mietcontainer-iab', 'batteriespeicher-iab'],
@@ -1000,7 +1000,7 @@ export const ARTICLES: Article[] = [
     title: 'Photovoltaik-Investment: So funktioniert es',
     seoTitle: 'PV-Direktinvestment: Solarpark kaufen als Unternehmer',
     description:
-      'Wie funktioniert ein Photovoltaik-Investment für Unternehmer? Direktinvestment in PV-Module, Einnahmequellen, Kosten, Abschreibung und Risiken verständlich erklärt.',
+      'Photovoltaik-Investment für Unternehmer: Direktinvestment in PV-Module, Einnahmequellen, Kosten, Abschreibung und Risiken verständlich erklärt.',
     teaser: 'Module kaufen, Strom verkaufen lassen: wie PV-Direktinvestments funktionieren und worauf es bei Erträgen und Risiken ankommt.',
     icon: '☀️',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab'],
@@ -1161,7 +1161,7 @@ export const ARTICLES: Article[] = [
     title: 'IAB für Photovoltaik: Was Sie wissen sollten',
     seoTitle: 'IAB Photovoltaik: Investitionsabzugsbetrag für PV',
     description:
-      'Investitionsabzugsbetrag für Photovoltaik: Wann der IAB für PV-Anlagen und PV-Direktinvestments möglich ist, wann nicht, und wie sich IAB und Sonderabschreibung auswirken.',
+      'Investitionsabzugsbetrag für Photovoltaik: Wann der IAB für PV-Anlagen und PV-Direktinvestments möglich ist und wie IAB und Sonder-AfA wirken.',
     teaser: 'Wann der IAB für PV-Anlagen funktioniert, warum kleine Dachanlagen meist ausscheiden und wie die Rechnung aussieht.',
     icon: '🔆',
     categories: ['photovoltaik-iab'],
@@ -1293,7 +1293,7 @@ export const ARTICLES: Article[] = [
     title: 'Steuern sparen für Gutverdiener',
     seoTitle: 'Steuern sparen als Gutverdiener und Selbstständiger',
     description:
-      'Welche Möglichkeiten haben Gutverdiener, ihre Steuerlast legal zu senken? Altersvorsorge, Werbungskosten, IAB und Sachwertinvestments im Überblick, mit Grenzen und Risiken.',
+      'Wie Gutverdiener ihre Steuerlast legal senken: Altersvorsorge, Werbungskosten, IAB und Sachwertinvestments im Überblick, mit Grenzen und Risiken.',
     teaser: 'Altersvorsorge, Werbungskosten, IAB und Sachwerte: ein Überblick, welche Hebel es gibt und für wen sie passen.',
     icon: '📈',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'mietcontainer-iab'],
@@ -1365,7 +1365,7 @@ export const ARTICLES: Article[] = [
     title: 'Spitzensteuersatz senken: So funktioniert die Progression',
     seoTitle: 'Spitzensteuersatz 2026 senken: Progression und IAB',
     description:
-      'Ab wann gilt der Spitzensteuersatz 2026, was ist der Unterschied zwischen Grenz- und Durchschnittssteuersatz, und wie können Unternehmer mit IAB und Abschreibungen die Progression nutzen?',
+      'Ab wann gilt der Spitzensteuersatz 2026? Grenz- vs. Durchschnittssteuersatz und wie Unternehmer mit IAB und Abschreibungen die Progression nutzen.',
     teaser: 'Grenz- oder Durchschnittssteuersatz? Wie die Progression funktioniert und wie Unternehmer Gewinne zeitlich verlagern.',
     icon: '📉',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab', 'mietcontainer-iab'],
@@ -1439,7 +1439,7 @@ export const ARTICLES: Article[] = [
     title: 'Solarpark kaufen oder Anteile erwerben: Direktinvestment, Fonds oder Aktie?',
     seoTitle: 'Solarpark-Anteile kaufen: Direktinvestment oder Fonds?',
     description:
-      'Solarpark kaufen oder Anteile an einem Solarpark erwerben: Unterschiede zwischen PV-Direktinvestment, Fondsbeteiligung und Solar-Aktie, Kosten, Erträge und wann der IAB möglich ist.',
+      'Solarpark kaufen oder Anteile erwerben: PV-Direktinvestment, Fonds und Solar-Aktie im Vergleich, mit Kosten, Erträgen und wann der IAB möglich ist.',
     teaser: 'Eigene Module im Solarpark, Fondsanteil oder Aktie: Was Sie wirklich besitzen und wann der IAB greift.',
     icon: '🏞️',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab'],

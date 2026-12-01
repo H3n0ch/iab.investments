@@ -8,9 +8,9 @@ import { ALL_IAB_FAQ, IAB_FAQ } from '@/lib/faq'
 import { FristCta } from '@/components/FristCta'
 
 export const metadata: Metadata = {
-  title: 'IAB FAQ: Häufige Fragen zum Investitionsabzugsbetrag (§ 7g EStG)',
+  title: { absolute: 'IAB FAQ: Fragen zum Investitionsabzugsbetrag (§ 7g EStG)' },
   description:
-    'Höhe, Frist, Gewinngrenze, begünstigte Wirtschaftsgüter, Vermietung und Sonderabschreibung: Die wichtigsten Fragen und Antworten zum Investitionsabzugsbetrag nach § 7g EStG.',
+    'Höhe, Frist, Gewinngrenze, begünstigte Wirtschaftsgüter, Vermietung, Sonder-AfA: Die wichtigsten Antworten zum Investitionsabzugsbetrag (§ 7g EStG).',
   alternates: { canonical: '/ratgeber/iab-faq' },
 }
 

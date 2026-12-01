@@ -6,9 +6,9 @@ import { guidesBySlug, iabGuides, wissenswertes } from '@/lib/wissen'
 import { FristCta } from '@/components/FristCta'
 
 export const metadata: Metadata = {
-  title: 'IAB-Wissen: Ratgeber zum Investitionsabzugsbetrag',
+  title: { absolute: 'IAB-Ratgeber: Investitionsabzugsbetrag einfach erklärt' },
   description:
-    'Ratgeber zum Investitionsabzugsbetrag nach § 7g EStG: Grundlagen, Voraussetzungen, Frist, Sonderabschreibung, degressive AfA, bewegliche Wirtschaftsgüter und Betreibermodelle.',
+    'Ratgeber zum Investitionsabzugsbetrag nach § 7g EStG: Voraussetzungen, Frist, Sonderabschreibung, degressive AfA, Wirtschaftsgüter und Betreibermodelle.',
   alternates: { canonical: '/ratgeber' },
 }
 

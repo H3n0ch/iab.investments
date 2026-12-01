@@ -31,7 +31,7 @@ const DESCRIPTION =
   'Auflösung des IAB: Was kostet es, wenn der Investitionsabzugsbetrag aufgelöst wird? Nachzahlung + 0,15 % Zinsen pro Monat berechnen, Frist prüfen, Auswege.'
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESCRIPTION,
   alternates: { canonical: PATH },
   openGraph: { type: 'article', title: TITLE, description: DESCRIPTION },

@@ -4,9 +4,9 @@ import { RechnerPage } from '@/components/rechner/RechnerPage'
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'IAB-Rechner 2026 mit Beispiel: Investitionsabzugsbetrag berechnen',
+  title: { absolute: 'IAB-Rechner 2026: Investitionsabzugsbetrag berechnen' },
   description:
-    'IAB-Rechner mit Beispielrechnung: Steuerersparnis durch den Investitionsabzugsbetrag live berechnen. Tarif 2023–2026, Soli, Kirchensteuer, Grenzsteuersatz-Kurve und Verteilung auf mehrere Jahre. Kostenlos.',
+    'IAB-Rechner mit Beispiel: Steuerersparnis durch den Investitionsabzugsbetrag live berechnen, inkl. Soli, Kirchensteuer und Verteilung auf mehrere Jahre.',
   alternates: { canonical: '/iab-rechner' },
 }
 

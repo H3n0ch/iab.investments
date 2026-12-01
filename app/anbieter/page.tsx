@@ -7,9 +7,9 @@ import type { FaqItem } from '@/lib/faq'
 import { formatDeadline, iabYears } from '@/lib/iab'
 
 export const metadata: Metadata = {
-  title: 'Für Anbieter: qualifizierte Anfragen von Unternehmern mit IAB',
+  title: 'Für Anbieter: qualifizierte IAB-Anfragen',
   description:
-    'Sie bieten bewegliche Wirtschaftsgüter für den Investitionsabzugsbetrag an? Erhalten Sie qualifizierte Anfragen von Unternehmern mit IAB-Frist: mit Budget, Frist und bestätigter E-Mail.',
+    'Sie bieten bewegliche Wirtschaftsgüter für den IAB an? Erhalten Sie qualifizierte Anfragen von Unternehmern mit IAB-Frist, Budget und bestätigter E-Mail.',
   alternates: { canonical: '/anbieter' },
 }
 

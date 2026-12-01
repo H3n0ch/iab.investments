@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: PageProps<'/iab-rechner/[kate
   const c = find((await params).kategorie)
   if (!c) return {}
   return {
-    title: `IAB-Rechner ${c.name}: Steuerersparnis mit Investitionsabzugsbetrag berechnen`,
-    description: `Wie viel Steuer spart ein Investitionsabzugsbetrag für ${c.name}? Live-Rechner mit Tarif 2023–2026, Grenzsteuersatz-Kurve, Mehrjahres-Vergleich und passenden Angeboten ab ${c.minInvestment.toLocaleString('de-DE')} € netto.`,
+    title: { absolute: `IAB-Rechner ${c.name}: Steuerersparnis` },
+    description: `Wie viel Steuer spart ein IAB für ${c.name}? Live-Rechner mit Tarif 2026, Mehrjahres-Vergleich und Angeboten ab ${c.minInvestment.toLocaleString('de-DE')} € netto.`,
     alternates: { canonical: `/iab-rechner/${rechnerSlug(c)}` },
   }
 }

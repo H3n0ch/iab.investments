@@ -9,7 +9,7 @@ import { FristCta } from '@/components/FristCta'
 export const revalidate = 3600
 
 export const metadata: Metadata = {
-  title: 'IAB-Frist: Bis wann muss der Investitionsabzugsbetrag investiert werden?',
+  title: { absolute: 'IAB-Frist: Bis wann muss investiert werden? Mit Tabelle' },
   description:
     'Frist, Rückgängigmachung und Zinsen: Was Unternehmer zur Investitionsfrist beim Investitionsabzugsbetrag (§ 7g EStG) wissen sollten, mit Fristen-Tabelle.',
   alternates: { canonical: '/ratgeber/iab-frist' },

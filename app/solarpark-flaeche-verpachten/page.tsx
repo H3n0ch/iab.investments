@@ -7,9 +7,9 @@ import type { FaqItem } from '@/lib/faq'
 // Separate funnel for landowners („fläche für solarpark verpachten“). Buyers are solar park developers.
 
 export const metadata: Metadata = {
-  title: 'Fläche für Solarpark verpachten: Pacht, Voraussetzungen, Ablauf',
+  title: { absolute: 'Fläche für Solarpark verpachten: Pacht & Voraussetzungen' },
   description:
-    'Fläche für einen Solarpark verpachten: Welche Flächen geeignet sind, welche Pacht üblich ist und wie der Ablauf aussieht. Fläche kostenlos von Projektierern prüfen lassen.',
+    'Fläche für einen Solarpark verpachten: Welche Flächen geeignet sind, welche Pacht üblich ist und wie der Ablauf aussieht. Kostenlos prüfen lassen.',
   alternates: { canonical: '/solarpark-flaeche-verpachten' },
 }
 

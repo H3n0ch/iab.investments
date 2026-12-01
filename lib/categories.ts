@@ -53,7 +53,7 @@ export const CATEGORIES: Category[] = [
     image: { src: '/images/categories/batteriespeicher-iab.webp', alt: 'Batteriegroßspeicher mit mehreren Speichercontainern', position: 'center 75%', source: 'vom Betreiber eingefügt – Quelle/Lizenz ergänzen' },
     seoTitle: 'Batteriespeicher-Investment mit IAB',
     seoDescription:
-      'Investitionsabzugsbetrag für Batteriespeicher: Gewerbespeicher oder Großspeicher-Module als Investitionsgut für Ihren IAB. Passende Anbieter finden, kostenlos und unverbindlich.',
+      'Investitionsabzugsbetrag für Batteriespeicher: Gewerbe- oder Großspeicher als Investitionsgut für Ihren IAB. Anbieter finden, kostenlos und unverbindlich.',
     intro:
       'Batteriespeicher lassen sich auf zwei Arten nutzen: als Gewerbespeicher, der im eigenen Betrieb Lastspitzen kappt, oder als Investment in Großspeicher, die Erlöse aus Stromhandel und Netzdienstleistungen erzielen.',
     highlights: [

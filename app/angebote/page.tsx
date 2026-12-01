@@ -12,9 +12,9 @@ import { getAllOffers } from '@/lib/offers'
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'Aktuelle Projekte für Ihren IAB: PV, Batteriespeicher, Tiny Houses',
+  title: { absolute: 'Aktuelle IAB-Projekte: PV, Batteriespeicher, Tiny Houses' },
   description:
-    'Reale Projekte für Ihren Investitionsabzugsbetrag: PV-Direktinvestments, Batteriespeicher und mobile Tiny Houses. Eckdaten sofort, Unterlagen und Kalkulation nach kostenloser Anfrage. Alle Preise netto.',
+    'Reale Projekte für Ihren Investitionsabzugsbetrag: PV-Direktinvestments, Batteriespeicher und Tiny Houses. Unterlagen und Kalkulation kostenlos anfordern.',
   alternates: { canonical: '/angebote' },
 }
 

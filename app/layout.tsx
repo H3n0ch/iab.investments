@@ -23,11 +23,11 @@ const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 export const metadata: Metadata = {
   metadataBase: new URL(APP_URL),
   title: {
-    default: "IAB läuft aus? Passendes Investitionsgut finden | iab.investments",
+    default: "IAB läuft aus? Investitionsgut finden | iab.investments",
     template: "%s | iab.investments",
   },
   description:
-    "Ihr Investitionsabzugsbetrag läuft aus? Finden Sie in 30 Sekunden passende bewegliche Wirtschaftsgüter von PV über Batteriespeicher bis Tiny House. Kostenlos und unverbindlich.",
+    "Ihr Investitionsabzugsbetrag läuft aus? In 30 Sekunden passende Wirtschaftsgüter finden: PV, Batteriespeicher, Tiny House. Kostenlos und unverbindlich.",
   openGraph: { type: "website", locale: "de_DE", siteName: "iab.investments" },
 };
 
