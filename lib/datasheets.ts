@@ -4,7 +4,8 @@
 //   inquiry:  value only after the inquiry; before that the label shows with a blurred fake `mask`
 //   personal: never on the page – everything that identifies the provider (operator, manufacturer,
 //             exact site). Robert passes it on in the personal call, so leads can't bypass the sale.
-// Return figures are always the provider's statement and stay gated (§ 34f GewO question, see plan).
+// Return figures are always the provider's statement and stay gated. The price per kWp is public
+// (PV, since December 2026 – iab.investments holds a § 34f GewO licence).
 
 import type { OfferFact } from '@/lib/supabase/types'
 
@@ -30,7 +31,7 @@ const pv: DatasheetSection[] = [
     fields: [
       { key: 'art', label: 'Art', level: 'public', placeholder: 'Freiland mit Batteriespeicher', card: true },
       { key: 'leistung', label: 'Leistung', level: 'public', placeholder: '4.955 kWp', card: true },
-      { key: 'status', label: 'Status', level: 'public', placeholder: 'Inbetriebnahme geplant Q4 2026', card: true },
+      { key: 'status', label: 'Status', level: 'public', placeholder: 'Inbetriebnahme geplant Q4 2026' },
       { key: 'netzanschluss', label: 'Netzanschluss', level: 'public', placeholder: 'voraussichtlich Q4 2026' },
       { key: 'einspeisung', label: 'Einspeiseart', level: 'public', placeholder: 'EEG gem. Solarpaket 1' },
       { key: 'ertrag', label: 'Spez. Jahresertrag', level: 'inquiry', placeholder: '1.048 kWh/kWp', mask: '0.000 kWh/kWp' },
@@ -43,7 +44,7 @@ const pv: DatasheetSection[] = [
     fields: [
       { key: 'paket', label: 'Kleinstes Paket', level: 'public', placeholder: 'ab 100 kWp bzw. Gesamtpark' },
       { key: 'kaufpreis', label: 'Kaufpreis netto (gesamt)', level: 'inquiry', placeholder: '5.946.048 €', mask: '0.000.000 €' },
-      { key: 'preis_kwp', label: 'Preis je kWp', level: 'inquiry', placeholder: '1.200 € je kWp', mask: '0.000 € je kWp' },
+      { key: 'preis_kwp', label: 'Preis je kWp', level: 'public', placeholder: '1.200 € je kWp', card: true },
       { key: 'gesamtkaufpreis', label: 'Gesamtkaufpreis inkl. Nebenkosten', level: 'inquiry', placeholder: '7.075.797 €', mask: '0.000.000 €' },
       { key: 'rendite', label: 'Nachkostenrendite 1. Jahr (lt. Anbieter)', level: 'inquiry', placeholder: '8,5 %', mask: '0,0 %' },
     ],

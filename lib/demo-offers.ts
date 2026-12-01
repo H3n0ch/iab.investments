@@ -13,8 +13,8 @@ const DEMO: Record<string, Demo[]> = {
     { title: 'Solarpark-Anteil Bayern', location: 'Bayern', min: 50000, yield: 'ca. 6 % p.a. lt. Anbieter', availability: 'Q4', description: 'Direktinvestment in Module eines Parks mit Direktvermarktungsvertrag.', image: '/images/photovoltaik/photovoltaik3.jpg' },
   ],
   'batteriespeicher-iab': [
-    { title: 'Großspeicher-Einheit 250 kWh', location: 'Sachsen-Anhalt', min: 75000, yield: 'Erlöse aus Stromhandel', availability: 'Q4', description: 'Eigene Speichereinheit in einem netzgekoppelten Großspeicher.', image: '/images/batteriespeicher/batteriespeicher13.jpg' },
-    { title: 'Gewerbespeicher für Ihren Betrieb', location: 'bundesweit', min: 60000, availability: 'Installation in 6–8 Wochen', description: 'Speicher zur Lastspitzenkappung und Eigenverbrauchsoptimierung, inkl. Analyse.', image: '/images/batteriespeicher/batteriespeicher2.jpg' },
+    { title: 'Großspeicher-Einheit 250 kWh', location: 'Sachsen-Anhalt', min: 75000, yield: 'Erlöse aus Stromhandel', availability: 'Q4', description: 'Eigene Speichereinheit in einem netzgekoppelten Großspeicher.', image: '/images/batteriespeicher/batteriespeicher6.webp' },
+    { title: 'Gewerbespeicher für Ihren Betrieb', location: 'bundesweit', min: 60000, availability: 'Installation in 6–8 Wochen', description: 'Speicher zur Lastspitzenkappung und Eigenverbrauchsoptimierung, inkl. Analyse.', image: '/images/batteriespeicher/batteriespeicher2.webp' },
   ],
   'tiny-house-iab': [
     { title: 'Tiny House im Ferienpark Ostsee', location: 'Mecklenburg-Vorpommern', min: 65000, yield: 'ca. 6 % p.a. lt. Betreiber', availability: '3 von 8 frei', description: 'Mobiles Tiny House auf Trailer, Vermietung über den Parkbetreiber.', image: '/images/tinyhouses/tinyhouse4.jpg' },

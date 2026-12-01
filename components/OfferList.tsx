@@ -241,7 +241,14 @@ function ComingSoonState({ category: c }: { category: Category }) {
 
 export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; category: Category }) {
   const price = o.min_investment_cents != null ? formatEuro(o.min_investment_cents / 100) : null
-  const facts = cardFacts(c.slug, o.public_facts ?? [])
+  // Prices marked "(Schätzwert)" in the data sheet are estimates – the entry ticket is then shown as "ab ca. … · Schätzwert".
+  // Without an entry ticket the price per kWp takes the price slot.
+  const kwpFact = (o.public_facts ?? []).find((f) => f.key === 'preis_kwp')?.value ?? null
+  const kwpEstimate = Boolean(kwpFact && /schätz/i.test(kwpFact))
+  const kwpRaw = price ? null : kwpFact
+  const kwpPrice = kwpRaw?.replace(/\(.*?\)/g, '').replace(/^ca\.\s*/i, '').replace(/\s*je kWp/i, '').trim() || null
+  // The price slot already shows it – don't repeat it in the fact row
+  const facts = cardFacts(c.slug, o.public_facts ?? []).filter((f) => !(kwpPrice && f.key === 'preis_kwp'))
   const excerpt = o.description ? o.description.slice(0, 160).trimEnd() + (o.description.length > 160 ? '…' : '') : null
 
   // IAB effect on the entry ticket – the main buying argument, always visible
@@ -256,11 +263,24 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
   const priceBlock = (compact: boolean) => (
     <div className={compact ? 'flex flex-col gap-1' : 'flex flex-col items-end gap-1'}>
       <div className={compact ? 'flex flex-wrap items-baseline gap-x-4 gap-y-1' : 'flex flex-col items-end gap-1'}>
-        <div className="flex items-baseline gap-1.5">
-          <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>ab</span>
-          <span className={`font-bold text-slate-900 ${compact ? 'text-xl' : 'text-2xl'}`}>{price ?? 'auf Anfrage'}</span>
-          {price && <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>netto</span>}
-        </div>
+        {!price && kwpPrice ? (
+          <div className={compact ? 'flex flex-col' : 'flex flex-col items-end'}>
+            <div className="flex items-baseline gap-1.5">
+              <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>ca.</span>
+              <span className={`font-bold text-slate-900 ${compact ? 'text-xl' : 'text-2xl'}`}>{kwpPrice}</span>
+            </div>
+            <span className="text-xs text-slate-400">je kWp netto{kwpEstimate ? ' · Schätzwert' : ''}</span>
+          </div>
+        ) : (
+          <div className={compact ? 'flex flex-col' : 'flex flex-col items-end'}>
+            <div className="flex items-baseline gap-1.5">
+              <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>{price && kwpEstimate ? 'ab ca.' : 'ab'}</span>
+              <span className={`font-bold text-slate-900 ${compact ? 'text-xl' : 'text-2xl'}`}>{price ?? 'auf Anfrage'}</span>
+              {price && <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>netto</span>}
+            </div>
+            {price && kwpEstimate && <span className="text-xs text-slate-400">Schätzwert, Konditionen im Gespräch</span>}
+          </div>
+        )}
         {o.expected_yield && (
           <span className={`font-semibold text-emerald-700 ${compact ? 'text-sm' : 'text-right text-sm'}`}>{o.expected_yield}</span>
         )}
@@ -414,9 +434,6 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
 
           {/* Provider row – name is shared only after the inquiry */}
           <div className="mt-3 flex items-center gap-3 border-t border-slate-100 pt-3 sm:mt-auto">
-            <div aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl">
-              {c.icon}
-            </div>
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-semibold text-slate-700">Geprüfter Anbieter</p>
               <p className="mt-0.5 text-xs text-slate-400">Name und Unterlagen erhalten Sie mit Ihrer Anfrage</p>

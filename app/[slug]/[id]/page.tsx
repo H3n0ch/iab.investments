@@ -53,11 +53,13 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
   const path = `/${slug}/${id}`
   const images = [offer.image_url, ...(offer.gallery ?? [])].filter((x): x is string => Boolean(x))
   const price = offer.min_investment_cents != null ? formatEuro(offer.min_investment_cents / 100) : null
+  // Entry ticket counts as an estimate when the data sheet price is marked "(Schätzwert)"
+  const estimate = (offer.public_facts ?? []).some((f) => f.key === 'preis_kwp' && /schätz/i.test(f.value))
   const location = [offer.location, countryName(offer.country)].filter(Boolean).join(', ')
   // Open key data – locking values that are visible elsewhere on the page costs trust
   const publicFacts = (
     [
-      ['Mindestinvestition', price ? `${price} netto` : null, /mindest|einstieg/i],
+      ['Mindestinvestition', price ? `${estimate ? 'ca. ' : ''}${price} netto${estimate ? ' (Schätzwert)' : ''}` : null, /mindest|einstieg/i],
       ['Ertrag (lt. Anbieter)', offer.expected_yield, /ertrag|rendite/i],
       ['Verfügbarkeit', offer.availability, /verfügbar|liefer/i],
       ['Standort', location, /standort|lage|land/i],
@@ -111,7 +113,8 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
                 {OFFER_STATUS[status].label}
               </span>
             </div>
-            <p className="text-2xl font-bold text-[#003580]">{price ? `ab ${price} netto` : 'auf Anfrage'}</p>
+            <p className="text-2xl font-bold text-[#003580]">{price ? `ab ${estimate ? 'ca. ' : ''}${price} netto` : 'auf Anfrage'}</p>
+            {price && estimate && <p className="mt-0.5 text-xs text-slate-400">Schätzwert, die genauen Konditionen erhalten Sie im Gespräch</p>}
             {offer.expected_yield && <p className="mt-1 text-sm font-bold text-emerald-600">{offer.expected_yield}</p>}
             {offer.availability && status !== 'ausverkauft' && (
               <p className="mt-3 inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">{offer.availability}</p>

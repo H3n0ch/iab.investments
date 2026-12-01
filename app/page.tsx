@@ -70,6 +70,8 @@ const HOW_STEPS: { t: string; d: string; tags: string[]; href?: string; cta?: st
 export default async function Home() {
   const years = iabYears()
   const latest = (await getAllOffers())
+    // Sold-out projects stay online as references, but are not "new"
+    .filter((o) => o.status !== 'ausverkauft')
     .map((o) => ({ offer: o, category: getCategory(o.category_slug) }))
     // Categories still under review are not promoted on the home page
     .filter((x): x is { offer: typeof x.offer; category: NonNullable<typeof x.category> } => Boolean(x.category && !x.category.comingSoon))
