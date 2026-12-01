@@ -305,3 +305,12 @@ alter table leads add column if not exists callback_time text;       -- vormitta
 create index if not exists leads_form_token_idx on leads(form_token) where form_token is not null;
 -- Altbestand gilt als vollständig
 update leads set completed_at = created_at where completed_at is null and form_token is null;
+
+-- ════════════════════════════════════════════════════════════
+-- Projektstatus (Dezember 2026)
+-- planung = angekündigt, noch nicht investierbar · aktiv = investierbar · ausverkauft = bleibt als Referenz online
+-- Vor dem Deploy ausführen: die Seite liest status als öffentliche Spalte.
+-- ════════════════════════════════════════════════════════════
+alter table offers add column if not exists status text not null default 'aktiv'
+  check (status in ('planung','aktiv','ausverkauft'));
+grant select (status) on offers to anon, authenticated;

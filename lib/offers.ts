@@ -5,6 +5,7 @@ import { getAllDemoOffers, getDemoOffer, getDemoOffers } from '@/lib/demo-offers
 import { personalKeys } from '@/lib/datasheets'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { CATEGORIES } from '@/lib/categories'
+import { isFastDelivery } from '@/lib/iab'
 
 /** Categories on the site – offers of removed categories (e.g. Wohnmobile) stay in the DB but never show */
 const SITE_SLUGS = CATEGORIES.map((c) => c.slug)
@@ -13,7 +14,7 @@ const SITE_SLUGS = CATEGORIES.map((c) => c.slug)
 export const useDemo = !isSupabaseConfigured && process.env.NODE_ENV === 'development'
 
 const PUBLIC_COLUMNS =
-  'id, category_id, title, description, location, country, min_investment_cents, expected_yield, availability, image_url, gallery, public_facts, is_published, created_at'
+  'id, category_id, title, description, location, country, min_investment_cents, expected_yield, availability, status, image_url, gallery, public_facts, is_published, created_at'
 
 export async function getOffersForCategory(slug: string): Promise<PublicOffer[]> {
   if (useDemo) return getDemoOffers(slug)
@@ -130,7 +131,6 @@ export type MarketStat = {
   kwpPriceRange: [number, number] | null
 }
 
-const FAST_RE = /sofort|woche|bis dez|lieferbar/i
 const num = (v: string | undefined, re: RegExp) => {
   const m = v?.replace(/\./g, '').match(re)
   return m ? Number(m[1].replace(',', '.')) : null
@@ -166,7 +166,7 @@ export async function getMarketSnapshot(): Promise<MarketStat[]> {
       slug,
       count: rs.length,
       minEntry: entries.length ? Math.min(...entries) / 100 : null,
-      fastCount: rs.filter((r) => r.availability && FAST_RE.test(r.availability)).length,
+      fastCount: rs.filter((r) => isFastDelivery(r.availability)).length,
       yieldRange: range(rs.map((r) => num(fact(r, 'rendite'), /(\d+(?:,\d+)?)\s*%/))),
       kwpPriceRange: range(rs.map((r) => num(fact(r, 'preis_kwp'), /(\d+(?:,\d+)?)\s*€/))),
     }
@@ -181,7 +181,8 @@ export type PreviewOffer = MarketOffer & { gatedKeys: string[] }
  * Gated facts are reduced to their keys here, on the server, so no locked value can reach the page.
  */
 export async function getPreviewOffers({ slugs, limit = 3 }: { slugs: string[]; limit?: number }): Promise<PreviewOffer[]> {
-  const offers = (await getAllOffers()).filter((o) => slugs.includes(o.category_slug))
+  // Sold-out projects stay listed in their category but are never teased in guide texts
+  const offers = (await getAllOffers()).filter((o) => slugs.includes(o.category_slug) && o.status !== 'ausverkauft')
   if (offers.length === 0) return []
   let keysById = new Map<string, string[]>()
   if (!useDemo && isSupabaseConfigured) {
@@ -193,7 +194,7 @@ export async function getPreviewOffers({ slugs, limit = 3 }: { slugs: string[]; 
       ((data ?? []) as { id: string; facts: OfferFact[] }[]).map((r) => [r.id, (Array.isArray(r.facts) ? r.facts : []).map((f) => f.key).filter((k): k is string => Boolean(k))]),
     )
   }
-  const fast = (o: MarketOffer) => (o.availability && FAST_RE.test(o.availability) ? 0 : 1)
+  const fast = (o: MarketOffer) => (isFastDelivery(o.availability) ? 0 : 1)
   // One per category first, so the preview shows the range of options, then fill up
   const sorted = [...offers].sort((a, b) => fast(a) - fast(b))
   const picked: MarketOffer[] = []

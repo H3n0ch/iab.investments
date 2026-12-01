@@ -212,7 +212,11 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
             {shown.map((o) => (
               <OfferCard key={o.id} offer={o} category={c} />
             ))}
-            <p className="text-xs text-slate-400">Alle Preise netto. Ertragsangaben stammen von den Anbietern und sind nicht garantiert.</p>
+            <p className="text-xs leading-relaxed text-slate-400">
+              Alle Preise netto. Ertragsangaben stammen von den Anbietern und sind nicht garantiert. So sortieren wir: standardmäßig nach
+              Aktualität (neueste zuerst), wahlweise nach Einstiegsbetrag. Es gibt keine bezahlten Platzierungen. Anbieter vergüten uns für
+              Anfragen, das beeinflusst die Reihenfolge nicht.
+            </p>
           </div>
         ) : (
           <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">

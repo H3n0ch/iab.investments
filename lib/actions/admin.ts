@@ -7,6 +7,7 @@ import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { LEAD_STATUSES, type LeadStatus } from '@/lib/supabase/types'
 import { DEFAULT_COUNTRY, isCountryCode } from '@/lib/countries'
 import { splitDatasheet } from '@/lib/datasheets'
+import { statusOf } from '@/lib/offer-status'
 import { redirect } from 'next/navigation'
 
 // ── Leads ─────────────────────────────────────────────────
@@ -112,6 +113,7 @@ async function offerPayload(formData: FormData) {
       min_investment_cents: euroToCents(formData.get('min_investment')),
       expected_yield: text('expected_yield'),
       availability: text('availability'),
+      status: statusOf(text('status')),
       image_url: text('image_url'),
       provider_name: text('provider_name'),
       gallery: lines(formData.get('gallery')),

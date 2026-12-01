@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Faq } from '@/components/Faq'
 import { PartnerForm } from '@/components/PartnerForm'
@@ -42,8 +43,13 @@ export default function SteuerberaterPage() {
 
   return (
     <>
-      <section className="hero-under-header bg-linear-to-br from-hero to-hero-2">
-        <div className="mx-auto max-w-4xl px-4 py-12 sm:py-16">
+      <section className="hero-under-header relative overflow-hidden bg-linear-to-br from-hero to-hero-2">
+        <div aria-hidden className="absolute inset-0">
+          <Image src="/images/photovoltaik/photovoltaik1.jpg" alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: 'center 55%' }} />
+          {/* Mobile: even navy veil. md+: solid behind the text, opening up to the right */}
+          <div className="absolute inset-0 bg-hero/85 md:bg-transparent md:bg-linear-to-r md:from-hero md:via-hero/85 md:to-hero/40" />
+        </div>
+        <div className="relative mx-auto max-w-4xl px-4 py-12 sm:py-16">
           <nav className="text-xs text-slate-400">
             <Link href="/" className="hover:text-white">Start</Link> / Für Steuerberater
           </nav>

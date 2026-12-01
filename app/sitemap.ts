@@ -12,7 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const offers = await getPublishedOfferPaths()
   return [
     { url: APP_URL, changeFrequency: 'weekly', priority: 1 },
-    ...CATEGORIES.map((c) => ({ url: `${APP_URL}/${c.slug}`, changeFrequency: 'weekly' as const, priority: 0.8 })),
+    // Only categories with published offers – empty ones are noindex (app/[slug]/page.tsx)
+    ...CATEGORIES.filter((c) => offers.some((o) => o.slug === c.slug)).map((c) => ({ url: `${APP_URL}/${c.slug}`, changeFrequency: 'weekly' as const, priority: 0.8 })),
     ...offers.map((o) => ({ url: `${APP_URL}/${o.slug}/${o.id}`, changeFrequency: 'weekly' as const, priority: 0.6 })),
     { url: `${APP_URL}/angebote`, changeFrequency: 'daily', priority: 0.9 },
     { url: `${APP_URL}/iab-rechner`, changeFrequency: 'monthly', priority: 0.8 },

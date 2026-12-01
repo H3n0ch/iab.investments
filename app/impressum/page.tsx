@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = { title: 'Impressum', robots: { index: false } }
 
-// TODO: Echte Angaben eintragen (§ 5 DDG) – Platzhalter in [eckigen Klammern]
 export default function ImpressumPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 text-slate-700">
@@ -11,7 +10,7 @@ export default function ImpressumPage() {
         <section>
           <h2 className="font-bold text-slate-900">Angaben gemäß § 5 DDG</h2>
           <p>
-            [Firmenname / Vor- und Nachname]
+            Michael Rautenberg
             <br />
             Unterlindau 71
             <br />
@@ -21,6 +20,10 @@ export default function ImpressumPage() {
         <section>
           <h2 className="font-bold text-slate-900">Kontakt</h2>
           <p>E-Mail: info@iab.investments</p>
+        </section>
+        <section>
+          <h2 className="font-bold text-slate-900">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+          <p>Michael Rautenberg, Anschrift wie oben</p>
         </section>
         <section>
           <h2 className="font-bold text-slate-900">Hinweis zur Tätigkeit</h2>

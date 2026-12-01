@@ -38,7 +38,7 @@ export function OfferGallery({
       <div className="relative mb-6 flex h-64 gap-2 overflow-hidden rounded-2xl sm:h-96 lg:h-[28rem]">
         {images.map((src, i) => (
           <div key={src} className="flex-1 overflow-hidden bg-slate-100">
-            <img src={src} alt={i === 0 ? title : ''} className="h-full w-full object-cover" />
+            <img src={src} alt={`${title} – Bild ${i + 1}`} className="h-full w-full object-cover" />
           </div>
         ))}
         {overlay}
@@ -55,10 +55,10 @@ export function OfferGallery({
         </div>
         <div className="flex w-[40%] flex-col gap-2">
           <div className="flex-1 overflow-hidden bg-slate-100">
-            <img src={second} alt="" className="h-full w-full object-cover" />
+            <img src={second} alt={`${title} – Bild 2`} className="h-full w-full object-cover" />
           </div>
           <div className="flex-1 overflow-hidden bg-slate-100">
-            <img src={third} alt="" className="h-full w-full object-cover" />
+            <img src={third} alt={`${title} – Bild 3`} className="h-full w-full object-cover" />
           </div>
         </div>
         {overlay}
@@ -67,7 +67,7 @@ export function OfferGallery({
         <div className="mt-2 flex gap-2">
           {rest.slice(0, 5).map((src, i) => (
             <div key={src} className="relative h-24 flex-1 overflow-hidden rounded-xl bg-slate-100 first:rounded-bl-2xl last:rounded-br-2xl">
-              <img src={src} alt="" className="h-full w-full object-cover" />
+              <img src={src} alt={`${title} – Bild ${i + 4}`} className="h-full w-full object-cover" />
               {i === 4 && rest.length > 5 && (
                 <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-sm font-semibold text-white">
                   + {rest.length - 5} Fotos

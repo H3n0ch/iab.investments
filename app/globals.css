@@ -58,6 +58,17 @@ body {
 }
 .animate-fade-up { animation: fade-up 0.25s ease-out both; }
 
+/* Offer card IAB bar: segments grow from the left each time the card is hovered */
+@keyframes bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.group:hover .animate-bar-grow { animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.group:hover .animate-bar-grow-late { animation: bar-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both; }
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .animate-bar-grow, .group:hover .animate-bar-grow-late { animation: none; }
+}
+
 dialog::backdrop { background: rgb(15 23 42 / 0.6); backdrop-filter: blur(2px); }
 /* No background scrolling while a modal is open */
 html:has(dialog[open]) { overflow: hidden; }

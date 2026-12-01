@@ -6,7 +6,7 @@ Wir qualifizieren ihn telefonisch und verkaufen ihn pro Lead oder bei großen Ti
 
 - **Zielgruppe:** Selbständige, Freiberufler, kleine GmbHs mit IAB-Frist oder Steuerlast vor Jahresende
 - **Kategorien live:** PV-Direktinvestment, Batteriespeicher, Mobile Tiny Houses
-- **„Bald verfügbar“** (Musterprojekt + Vormerken): Ladeinfrastruktur, Container, Werbeflächen
+- **„Bald verfügbar“** (Musterprojekt + Vormerken): derzeit keine Kategorie (Flag `comingSoon` in `lib/categories.ts`)
 - **Kein Marktplatz:** Anbieter bleiben unsichtbar. Den Kontakt stellen wir persönlich her. Der Marktplatz-Code bleibt erhalten, falls wir später umbauen.
 
 Technik: Next.js 16 (App Router), Supabase (Region Frankfurt), Resend (E-Mail), Tailwind 4, Plausible, Hosting Netlify.
@@ -21,7 +21,7 @@ Technik: Next.js 16 (App Router), Supabase (Region Frankfurt), Resend (E-Mail), 
 | `/` | Startseite: Suche, Kategorien, neueste Projekte, Frist-Box | – | ✅ |
 | `/iab-aufloesen` | Auflösungs-/Zinsrechner, Frist-Übersicht | iab auflösen 390 · 19, auflösung iab 320 · 13 | ✅ → Pilot fürs neue Template |
 | `/iab-2023-frist`, `/iab-2024-frist` | Frist-Check mit Countdown je Jahrgang | investitionsabzugsbetrag 2023 320 · 27 / 2024 590 · 24 | ✅ |
-| `/iab-rechner` (+ `/iab-rechner/<kategorie>`) | IAB-Rechner mit Beispielrechnung | iab rechner | ✅ |
+| `/iab-rechner` (+ `/iab-rechner/<kategorie>`) | Ersparnis-Rechner beim **Bilden** (Kurve, Mehrjahres-Vergleich, Beispiel). Frist/Auflösung/Teilinvestition gehören auf `/iab-aufloesen` | iab rechner, investitionsabzugsbetrag berechnen | ✅ |
 | `/iab-photovoltaik` | Ratgeber IAB + PV | investitionsabzugsbetrag photovoltaik 210 · 24 | ✅ |
 | `/degressive-afa-bewegliche-wirtschaftsgueter` | Degressive AfA 2025/2026 | degressive afa 2025 880 · 15 | ✅ |
 | `/solarpark-anteile-kaufen` | Direktinvestment vs. Fonds vs. Aktie | anteile solarpark kaufen 50 | ✅ |

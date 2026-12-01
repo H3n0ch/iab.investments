@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import type { ReactNode } from 'react'
 
 // Two-column hero with the calculator as the eye-catcher: text + fact tiles left, calculator card right.
@@ -13,6 +14,7 @@ export function CalcHero({
   facts,
   children,
   tone = 'dark',
+  bgImage,
 }: {
   breadcrumb: ReactNode
   kicker: string
@@ -23,6 +25,8 @@ export function CalcHero({
   children: ReactNode
   /** light: friendly green-tinted background; the header then stays solid (no .hero-under-header) */
   tone?: 'dark' | 'light'
+  /** Optional background photo (dark tone only), laid under a navy overlay */
+  bgImage?: { src: string; position?: string }
 }) {
   const light = tone === 'light'
   return (
@@ -30,10 +34,25 @@ export function CalcHero({
       className={
         light
           ? 'border-b border-slate-200 bg-linear-to-br from-emerald-50 via-white to-slate-100'
-          : 'hero-under-header bg-linear-to-br from-hero to-hero-2'
+          : 'hero-under-header relative overflow-hidden bg-linear-to-br from-hero to-hero-2'
       }
     >
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-center">
+      {!light && bgImage && (
+        <div aria-hidden className="absolute inset-0">
+          <Image
+            src={bgImage.src}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+            style={{ objectPosition: bgImage.position ?? 'center' }}
+          />
+          {/* Mobile: even navy veil. lg+: solid behind the text, opening up towards the calculator */}
+          <div className="absolute inset-0 bg-hero/85 lg:bg-transparent lg:bg-linear-to-r lg:from-hero lg:via-hero/80 lg:to-hero/40" />
+        </div>
+      )}
+      <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)] lg:items-center">
         <div className="min-w-0">
           <nav className={`text-xs ${light ? 'text-slate-500' : 'text-slate-400'}`}>{breadcrumb}</nav>
           <p className={`mt-5 text-xs font-semibold uppercase tracking-widest ${light ? 'text-emerald-700' : 'text-emerald-400'}`}>{kicker}</p>

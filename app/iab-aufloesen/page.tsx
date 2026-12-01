@@ -116,6 +116,7 @@ export default async function IabAufloesenPage() {
             <Link href="/" className="hover:text-white">Start</Link> / IAB auflösen
           </>
         }
+        bgImage={{ src: '/images/categories/photovoltaik-iab.jpg', position: 'center 60%' }}
         kicker="Investitionsabzugsbetrag (IAB)"
         title="IAB auflösen oder investieren? Was die Auflösung kostet und wie Sie sie vermeiden"
         intro={

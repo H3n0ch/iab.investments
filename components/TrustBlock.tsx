@@ -1,31 +1,53 @@
 import Link from 'next/link'
 import { FEE_NOTE } from '@/lib/consent'
+import { CATEGORIES } from '@/lib/categories'
+import { allGuides } from '@/lib/wissen'
 
 // Trust without a person: real numbers and openness about how the site is paid.
+// Counts come from the data so they never drift; the 7 matches the list on /anbieter#pruefkriterien.
+// Deliberately light (no box): a quiet strip, not another card.
 
-const FACTS = [
-  ['persönlich', 'Rückruf statt Callcenter'],
-  ['§ 7g EStG', 'Fristen und Beispiele mit Quelle'],
-  ['0 €', 'für Sie: Anbieter vergüten uns'],
+const FACTS: { value: string; title: string; href?: string }[] = [
+  { value: String(CATEGORIES.length), title: 'Investmentarten' },
+  { value: String(allGuides().length), title: 'Ratgeber zum IAB', href: '/ratgeber' },
+  { value: '7', title: 'Prüfkriterien', href: '/anbieter#pruefkriterien' },
 ]
 
 export function TrustBlock({ className = '' }: { className?: string }) {
   return (
-    <section className={`rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 ${className}`}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Über iab.investments</p>
-      <p className="mt-1 text-sm leading-relaxed text-slate-700">
-        Wir begleiten Unternehmer bei Investitionen mit Investitionsabzugsbetrag, vom Tiny House bis zur PV-Anlage.
-      </p>
-      <dl className="mt-5 grid gap-3 sm:grid-cols-3">
-        {FACTS.map(([v, l]) => (
-          <div key={l} className="rounded-xl bg-slate-50 px-3 py-2.5">
-            <dt className="text-lg font-extrabold text-slate-900">{v}</dt>
-            <dd className="text-xs text-slate-500">{l}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-4 text-xs text-slate-500">
-        {FEE_NOTE} <Link href="/anbieter#pruefkriterien" className="underline">So prüfen wir Anbieter</Link>.
+    <section className={`border-y border-slate-200 py-8 ${className}`}>
+      <h2 className="text-center text-lg font-semibold tracking-tight text-slate-900 sm:text-xl">
+        Steuern sparen mit echten Sachwerten, geprüft und verständlich erklärt.
+      </h2>
+
+      <div className="mx-auto mt-6 grid max-w-2xl grid-cols-3 divide-x divide-slate-200">
+        {FACTS.map((f) => {
+          const body = (
+            <>
+              <span className="order-2 mt-1 text-xs text-slate-500 sm:text-sm">{f.title}</span>
+              <span className="order-1 text-3xl font-bold tracking-tight text-emerald-700 sm:text-4xl">{f.value}</span>
+            </>
+          )
+          const cell = 'flex flex-col items-center px-2 text-center'
+          return f.href ? (
+            <Link key={f.title} href={f.href} className={`${cell} group`}>
+              {body}
+              <span className="order-3 mt-0.5 text-xs font-medium text-emerald-700 opacity-0 transition group-hover:opacity-100">
+                ansehen →
+              </span>
+            </Link>
+          ) : (
+            <div key={f.title} className={cell}>{body}</div>
+          )
+        })}
+      </div>
+
+      <p className="mx-auto mt-6 max-w-2xl text-center text-xs text-slate-500 sm:text-sm">
+        {FEE_NOTE}{' '}
+        <Link href="/anbieter#pruefkriterien" className="font-medium text-emerald-700 underline underline-offset-2 hover:text-emerald-900">
+          So prüfen wir Anbieter
+        </Link>
+        .
       </p>
     </section>
   )

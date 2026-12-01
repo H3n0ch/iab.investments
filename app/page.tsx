@@ -16,18 +16,56 @@ import { getAllOffers } from '@/lib/offers'
 import { guidesBySlug } from '@/lib/wissen'
 import { ldJson, organizationLd } from '@/lib/seo'
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 
 export const revalidate = 300
 
 // Canonical lives here, not in the layout: a layout canonical would be inherited by every page without its own
 export const metadata: Metadata = {
-  title: { absolute: 'IAB läuft aus? Investitionsgut finden | iab.investments' },
+  title: { absolute: 'IAB läuft aus? Investitionsgüter vergleichen | iab.investments' },
   description:
     'Ihr Investitionsabzugsbetrag läuft aus? In 30 Sekunden passende Wirtschaftsgüter finden: PV, Batteriespeicher, Tiny House. Kostenlos und unverbindlich.',
   alternates: { canonical: '/' },
 }
 
 const HERO_IMAGE = getCategory('batteriespeicher-iab')!.image!
+
+const HOW_STEPS: { t: string; d: string; tags: string[]; href?: string; cta?: string; icon: ReactNode }[] = [
+  {
+    t: 'Frist prüfen',
+    d: 'Frist-Check oder IAB-Rechner: Sie sehen, bis wann und wie viel Sie investieren müssen.',
+    tags: ['Sofort-Ergebnis'],
+    href: '/iab-rechner',
+    cta: 'Zum IAB-Rechner',
+    icon: (
+      <>
+        <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
+        <path d="M3 9.5h18M8 2.5v4M16 2.5v4M9 15l2 2 4-4" />
+      </>
+    ),
+  },
+  {
+    t: 'Unterlagen anfordern',
+    d: 'Ein kurzes Formular, kein Passwort. Projektdetails sehen Sie sofort, Kalkulation und Unterlagen folgen.',
+    tags: ['Kein Passwort'],
+    href: '/angebote',
+    cta: 'Projekte ansehen',
+    icon: (
+      <>
+        <path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
+        <path d="M14 2.5v5h5M9 13h6M9 17h4" />
+      </>
+    ),
+  },
+  {
+    t: 'Persönlicher Rückruf',
+    d: 'Wir melden uns und stellen den Kontakt zum passenden Anbieter her, kostenlos und unverbindlich.',
+    tags: ['Kostenlos', 'Unverbindlich'],
+    icon: (
+      <path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+    ),
+  },
+]
 
 export default async function Home() {
   const years = iabYears()
@@ -116,25 +154,63 @@ export default async function Home() {
 
 
       {/* How it works */}
-      <section className="border-y border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">So funktioniert&apos;s</h2>
-          <ol className="mt-8 grid gap-6 sm:grid-cols-3">
-            {[
-              ['Frist prüfen', 'Frist-Check oder IAB-Rechner: Sie sehen, bis wann und wie viel Sie investieren müssen.'],
-              ['Unterlagen anfordern', 'Ein kurzes Formular, kein Passwort. Projektdetails sehen Sie sofort, Kalkulation und Unterlagen folgen.'],
-              ['Persönlicher Rückruf', 'Wir melden uns und stellen den Kontakt zum passenden Anbieter her, kostenlos und unverbindlich.'],
-            ].map(([t, d], i) => (
-              <li key={t} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white">{i + 1}</span>
-                <p className="mt-3 font-semibold text-slate-900">{t}</p>
-                <p className="mt-1 text-sm text-slate-500">{d}</p>
+      <section className="relative overflow-hidden border-y border-slate-200 bg-linear-to-b from-white to-emerald-50/60">
+        {/* Soft background glow */}
+        <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-72 w-2xl -translate-x-1/2 rounded-full bg-emerald-200/30 blur-3xl" />
+
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">In drei Schritten</p>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">So funktioniert&apos;s</h2>
+              <p className="mt-2 text-slate-500">Von der Frist bis zum passenden Anbieter, ohne Konto und ohne Kosten.</p>
+            </div>
+            <Link href="/so-funktionierts" className="font-semibold text-emerald-700 hover:underline">
+              Mehr zum Ablauf, zu Kosten und Datenschutz →
+            </Link>
+          </div>
+
+          <ol className="relative mt-12 grid gap-5 md:grid-cols-3 md:gap-6">
+            {/* Connecting line between the step badges (desktop) */}
+            <div aria-hidden className="absolute left-[16.66%] right-[16.66%] top-7 hidden border-t-2 border-dashed border-emerald-300 md:block" />
+
+            {HOW_STEPS.map((s, i) => (
+              <li
+                key={s.t}
+                className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-6 pt-0 shadow-[0_1px_2px_rgba(15,23,42,.04)] transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_18px_40px_-20px_rgba(5,150,105,.35)] md:mt-7"
+              >
+                {/* Large watermark numeral */}
+                <span aria-hidden className="pointer-events-none absolute bottom-2 right-4 select-none text-[88px] font-black leading-none text-slate-100 transition-colors duration-300 group-hover:text-emerald-50">
+                  {i + 1}
+                </span>
+
+                <span className="relative z-10 -mt-7 flex h-14 w-14 items-center justify-center self-start rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 ring-4 ring-white transition-transform duration-300 group-hover:scale-105 md:self-center">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden>
+                    {s.icon}
+                  </svg>
+                </span>
+
+                <div className="relative mt-5 flex-1 md:text-center">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Schritt {i + 1}</p>
+                  <h3 className="mt-1 text-lg font-semibold text-slate-900">{s.t}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-500">{s.d}</p>
+                </div>
+
+                <div className="relative mt-5 flex flex-wrap items-center gap-2 md:justify-center">
+                  {s.tags.map((tag) => (
+                    <span key={tag} className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                {s.href && (
+                  <Link href={s.href} className="relative mt-4 text-sm font-semibold text-emerald-700 hover:underline md:text-center">
+                    {s.cta} →
+                  </Link>
+                )}
               </li>
             ))}
           </ol>
-          <Link href="/so-funktionierts" className="mt-6 inline-block font-semibold text-emerald-700 hover:underline">
-            Mehr zum Ablauf, zu Kosten und Datenschutz →
-          </Link>
         </div>
       </section>
 

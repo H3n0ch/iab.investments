@@ -6,6 +6,7 @@ import { createOffer, updateOffer } from '@/lib/actions/admin'
 import { CATEGORIES } from '@/lib/categories'
 import { COUNTRIES } from '@/lib/countries'
 import { getDatasheet } from '@/lib/datasheets'
+import { OFFER_STATUS, OFFER_STATUSES } from '@/lib/offer-status'
 import type { Offer } from '@/lib/supabase/types'
 
 // Create / edit an offer. The data sheet fields follow the chosen category (lib/datasheets.ts);
@@ -60,7 +61,21 @@ export function OfferForm({ offer }: { offer?: EditableOffer }) {
       />
       <input name="expected_yield" defaultValue={offer?.expected_yield ?? ''} placeholder='Ertrag öffentlich, z. B. "Erlöse aus EEG-Vergütung"' className={input} />
       <input name="availability" defaultValue={offer?.availability ?? ''} placeholder="Verfügbarkeit, z. B. Lieferung bis Dez." className={input} />
-      <input name="image_url" type="url" defaultValue={offer?.image_url ?? ''} placeholder="Bild-URL (optional)" className={input} />
+      <select name="status" defaultValue={offer?.status ?? 'aktiv'} className={input} aria-label="Projektstatus">
+        {OFFER_STATUSES.map((s) => (
+          <option key={s} value={s}>
+            Status: {OFFER_STATUS[s].label}
+          </option>
+        ))}
+      </select>
+      <input
+        name="image_url"
+        pattern="(https?://|/).+"
+        title="https://… oder ein Pfad wie /images/photovoltaik/photovoltaik4.jpg"
+        defaultValue={offer?.image_url ?? ''}
+        placeholder="Bild-URL oder /images/… (optional)"
+        className={input}
+      />
       <input name="provider_name" defaultValue={offer?.provider_name ?? ''} placeholder="Anbieter (intern, nie öffentlich)" className={`${input} sm:col-span-2`} />
       <textarea name="description" rows={2} defaultValue={offer?.description ?? ''} placeholder="Kurzbeschreibung (öffentlich)" className={`${input} sm:col-span-2`} />
       <textarea

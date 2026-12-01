@@ -1,9 +1,10 @@
 import type { GatedOfferData, PublicOffer } from '@/lib/supabase/types'
+import type { OfferStatus } from '@/lib/offer-status'
 
 // Placeholder offers so the listing can be previewed locally before Supabase is set up.
 // Only used in development (see lib/offers.ts) – never rendered in production.
 
-type Demo = { title: string; location: string; country?: string; min: number; yield?: string; availability: string; description: string; image?: string }
+type Demo = { title: string; location: string; country?: string; min: number; yield?: string; availability: string; description: string; image?: string; status?: OfferStatus }
 
 const DEMO: Record<string, Demo[]> = {
   'photovoltaik-iab': [
@@ -12,8 +13,8 @@ const DEMO: Record<string, Demo[]> = {
     { title: 'Solarpark-Anteil Bayern', location: 'Bayern', min: 50000, yield: 'ca. 6 % p.a. lt. Anbieter', availability: 'Q4', description: 'Direktinvestment in Module eines Parks mit Direktvermarktungsvertrag.', image: '/images/photovoltaik/photovoltaik3.jpg' },
   ],
   'batteriespeicher-iab': [
-    { title: 'Großspeicher-Einheit 250 kWh', location: 'Sachsen-Anhalt', min: 75000, yield: 'Erlöse aus Stromhandel', availability: 'Q4', description: 'Eigene Speichereinheit in einem netzgekoppelten Großspeicher.' },
-    { title: 'Gewerbespeicher für Ihren Betrieb', location: 'bundesweit', min: 60000, availability: 'Installation in 6–8 Wochen', description: 'Speicher zur Lastspitzenkappung und Eigenverbrauchsoptimierung, inkl. Analyse.' },
+    { title: 'Großspeicher-Einheit 250 kWh', location: 'Sachsen-Anhalt', min: 75000, yield: 'Erlöse aus Stromhandel', availability: 'Q4', description: 'Eigene Speichereinheit in einem netzgekoppelten Großspeicher.', image: '/images/batteriespeicher/batteriespeicher13.jpg' },
+    { title: 'Gewerbespeicher für Ihren Betrieb', location: 'bundesweit', min: 60000, availability: 'Installation in 6–8 Wochen', description: 'Speicher zur Lastspitzenkappung und Eigenverbrauchsoptimierung, inkl. Analyse.', image: '/images/batteriespeicher/batteriespeicher2.jpg' },
   ],
   'tiny-house-iab': [
     { title: 'Tiny House im Ferienpark Ostsee', location: 'Mecklenburg-Vorpommern', min: 65000, yield: 'ca. 6 % p.a. lt. Betreiber', availability: '3 von 8 frei', description: 'Mobiles Tiny House auf Trailer, Vermietung über den Parkbetreiber.', image: '/images/tinyhouses/tinyhouse4.jpg' },
@@ -55,6 +56,7 @@ function toOffer(slug: string, d: Demo, i: number): PublicOffer & GatedOfferData
     min_investment_cents: d.min * 100,
     expected_yield: d.yield ?? null,
     availability: d.availability,
+    status: d.status ?? 'aktiv',
     image_url: d.image ?? null,
     gallery: galleryFor(slug, d.image),
     public_facts: [],

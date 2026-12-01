@@ -43,3 +43,6 @@ next-env.d.ts
 
 # Reference copy of TinyMarket (not part of this app)
 /tinyMarket
+
+# Original-Bildmaterial (nicht anonymisiert) – nie deployen
+/_bild-originale/

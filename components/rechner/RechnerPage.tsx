@@ -1,16 +1,21 @@
 import Link from 'next/link'
 import { Faq } from '@/components/Faq'
 import { GuideCards } from '@/components/GuideCards'
+import { IabRechner } from '@/components/IabRechner'
+import { InquiryModal } from '@/components/InquiryModal'
 import { LeadForm } from '@/components/LeadForm'
-import { IabRechnerHero } from '@/components/rechner/IabRechnerHero'
+import { ErsparnisHero } from '@/components/rechner/ErsparnisHero'
 import { CalcHero } from '@/components/seo/CalcHero'
-import { TeilinvestitionRechner } from '@/components/TeilinvestitionRechner'
 import { CATEGORIES, type Category } from '@/lib/categories'
 import type { FaqItem } from '@/lib/faq'
+import { getAllOffers } from '@/lib/offers'
 import { computeCalc, eur, pct } from '@/lib/rechner'
 import { guidesBySlug } from '@/lib/wissen'
 
-// Shared by /iab-rechner and /iab-rechner/[kategorie] (same calculator, preselected investment good)
+// Shared by /iab-rechner and /iab-rechner/[kategorie] (same calculator, preselected investment good).
+// Search intent: tax saving when FORMING an IAB. The cost of letting it lapse (Fristcheck, Zinsen, Teilinvestition)
+// belongs to /iab-aufloesen – keep the two pages apart so they don't compete for the same queries.
+// Layout: quick calculator in the hero (fast answer, one CTA), the detailed IabRechner below as „Detailanalyse“ (#detail).
 
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL ?? 'https://iab.investments'
 
@@ -61,6 +66,8 @@ const AUDIENCES = [
 ]
 
 export async function RechnerPage({ category }: { category?: Category }) {
+  // Offers for the result step („Passende Angebote für Ihre … IAB“)
+  const offers = await getAllOffers()
   const subject = category ? `für ${category.name}` : ''
   // Worked example for „investitionsabzugsbetrag beispiel“
   const ex = computeCalc({ zvE: 120000, joint: false, investment: 100000, year: 2026, church: 0, businesses: 1, profit: 120000, iab: 50000, category: '' })
@@ -81,23 +88,27 @@ export async function RechnerPage({ category }: { category?: Category }) {
       <CalcHero
         breadcrumb={
           <>
-            <Link href="/" className="hover:text-slate-900">Start</Link> /{' '}
+            <Link href="/" className="hover:text-white">Start</Link> /{' '}
             {category ? (
               <>
-                <Link href="/iab-rechner" className="hover:text-slate-900">IAB-Rechner</Link> / {category.name}
+                <Link href="/iab-rechner" className="hover:text-white">IAB-Rechner</Link> / {category.name}
               </>
             ) : (
               'IAB-Rechner'
             )}
           </>
         }
-        tone="light"
+        bgImage={{ src: category?.image?.src ?? '/images/anfrage.jpg', position: category?.image?.position ?? 'center 65%' }}
         kicker="Investitionsabzugsbetrag (IAB)"
         title={<>{category ? `IAB-Rechner ${category.name}` : 'IAB-Rechner 2026'}: Steuerersparnis live berechnen</>}
         intro={
-          <p className="max-w-2xl text-base leading-relaxed text-slate-700 sm:text-lg">
+          <p className="max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
             Mit dem IAB ziehen Sie bis zu 50 % einer geplanten Investition schon heute vom Gewinn ab. Die Steuer sinkt jetzt, investiert wird
-            innerhalb von drei Jahren. Bleibt die Investition aus, wird der Abzug gestrichen und die Steuer mit Zinsen nachgefordert.
+            innerhalb von drei Jahren. Schon einen IAB gebildet und die Frist wird knapp?{' '}
+            <Link href="/iab-aufloesen" className="font-medium text-emerald-300 underline underline-offset-2 hover:text-white">
+              Kosten der Auflösung berechnen
+            </Link>
+            .
           </p>
         }
         facts={[
@@ -106,18 +117,18 @@ export async function RechnerPage({ category }: { category?: Category }) {
           { value: '3 Jahre', label: 'Zeit zum Investieren', source: '§ 7g Abs. 3 EStG' },
         ]}
       >
-        <IabRechnerHero />
+        <ErsparnisHero />
       </CalcHero>
 
-      {/* Partial investment: how much of the IAB a smaller investment still rescues */}
-      <section id="teilinvestition" className="scroll-mt-28 bg-white">
-        <div className="mx-auto max-w-4xl px-4 py-12">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Teilweise investieren: Wie viel IAB bleibt?</h2>
-          <p className="mb-6 mt-2 max-w-2xl leading-relaxed text-slate-600">
-            Der IAB muss nicht ganz oder gar nicht genutzt werden. Jeder investierte Euro deckt 50 Cent des Abzugs; gestrichen wird nur der Teil,
-            der danach offen bleibt.
+      {/* Detailed calculator: depth for power users and unique, server-rendered content (curve, multi-year, Rechenweg) */}
+      <section id="detail" className="scroll-mt-20 border-b border-slate-200 bg-slate-50">
+        <div className="mx-auto max-w-6xl px-4 py-12">
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Detailanalyse: Grenzsteuersatz, Mehrjahres-Vergleich, Rechenweg</h2>
+          <p className="mb-8 mt-2 max-w-3xl text-slate-600">
+            Einkommen, Investition und IAB eingeben und sehen, wie viel jeder weitere Euro bringt und ob sich die Verteilung auf mehrere Jahre
+            lohnt. Tarif nach § 32a EStG für 2023 bis 2026, mit Solidaritätszuschlag und Kirchensteuer. Alle Beträge netto.
           </p>
-          <TeilinvestitionRechner />
+          <IabRechner initialCategory={category?.slug} offers={offers} />
         </div>
       </section>
 
@@ -160,7 +171,8 @@ export async function RechnerPage({ category }: { category?: Category }) {
             </li>
             <li>
               <strong>Frist:</strong> Hätte sie nicht bis 31.12.2029 investiert, würde der IAB 2026 rückgängig gemacht, mit Nachzahlung und Zinsen.
-              Was das kostet, zeigt der <Link href="/iab-aufloesen" className="font-medium text-emerald-700 underline underline-offset-2">IAB-Auflösen-Rechner</Link>.
+              Was das kostet und wie viel eine kleinere Investition noch rettet, zeigt der{' '}
+              <Link href="/iab-aufloesen" className="font-medium text-emerald-700 underline underline-offset-2">IAB-Auflösen-Rechner</Link>.
             </li>
           </ol>
           <p className="mt-3 text-sm text-slate-500">
@@ -168,7 +180,7 @@ export async function RechnerPage({ category }: { category?: Category }) {
           </p>
         </section>
 
-        <section id="anfrage" className="scroll-mt-20 rounded-2xl border-2 border-emerald-500 bg-white p-5 shadow-sm sm:p-6">
+        <section id="unterlagen" className="scroll-mt-20 rounded-2xl border-2 border-emerald-500 bg-white p-5 shadow-sm sm:p-6">
           <h2 className="text-lg font-bold text-slate-900">Passende Projekte für Ihren IAB: Unterlagen & Kalkulation anfordern</h2>
           <p className="mb-4 mt-1 text-sm text-slate-500">Kostenlos und unverbindlich. Wir melden uns persönlich.</p>
           <LeadForm
@@ -271,6 +283,16 @@ export async function RechnerPage({ category }: { category?: Category }) {
           )}
         />
       </section>
+
+      <InquiryModal
+        title="Unterlagen & Kalkulation anfordern"
+        form={{
+          preselected: category && !category.comingSoon ? [category.slug] : [],
+          options: CATEGORIES.filter((c) => !c.comingSoon).map((c) => c.slug),
+          source: 'rechner',
+          submitLabel: 'Unterlagen & Kalkulation anfordern',
+        }}
+      />
     </>
   )
 }

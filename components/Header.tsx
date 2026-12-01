@@ -18,7 +18,6 @@ export function Logo({ dark = false }: { dark?: boolean }) {
 }
 
 const NAV = [
-  { href: '/', label: 'Startseite' },
   { href: '/angebote', label: 'Projekte' },
   { href: '/iab-rechner', label: 'IAB-Rechner' },
   { href: '/ratgeber', label: 'Wissen' },

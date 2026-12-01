@@ -276,7 +276,7 @@ export const MORE_ARTICLES: Article[] = [
       {
         h: 'Teilweise Rückgängigmachung',
         p: [
-          'Haben Sie weniger investiert als geplant, wird nur der nicht gedeckte Teil rückgängig gemacht. Gedeckt sind höchstens **50 % der tatsächlichen Anschaffungskosten**. Ein IAB von 50.000 € mit einer Investition von 60.000 € netto ist zu 30.000 € gedeckt, 20.000 € werden rückgängig gemacht. Den Teilinvestitions-Rechner finden Sie im [IAB-Rechner](/iab-rechner#teilinvestition).',
+          'Haben Sie weniger investiert als geplant, wird nur der nicht gedeckte Teil rückgängig gemacht. Gedeckt sind höchstens **50 % der tatsächlichen Anschaffungskosten**. Ein IAB von 50.000 € mit einer Investition von 60.000 € netto ist zu 30.000 € gedeckt, 20.000 € werden rückgängig gemacht. Den Teilinvestitions-Rechner finden Sie im [IAB auflösen](/iab-aufloesen#teilinvestition).',
           'Investitionen in mehrere Wirtschaftsgüter dürfen zusammengezählt werden. Der IAB ist nicht an das ursprünglich geplante Wirtschaftsgut gebunden.',
         ],
       },

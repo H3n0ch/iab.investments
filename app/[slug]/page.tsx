@@ -9,6 +9,7 @@ import { LeadForm } from '@/components/LeadForm'
 import { OfferList } from '@/components/OfferList'
 import { CATEGORIES, formatEuro, GOALS, getCategory } from '@/lib/categories'
 import { getOffersForCategory } from '@/lib/offers'
+import { formatDeadline, fristPath, iabYears } from '@/lib/iab'
 import { articlesForCategory, guidesBySlug } from '@/lib/wissen'
 
 export const revalidate = 300
@@ -22,8 +23,11 @@ export async function generateMetadata({ params }: PageProps<'/[slug]'>): Promis
   const { slug } = await params
   const c = getCategory(slug)
   if (!c) return {}
+  // Without real offers the page is thin – keep it out of the index until the first offer is published
+  const hasOffers = (await getOffersForCategory(slug)).length > 0
   return {
     title: c.seoTitle,
+    ...(!hasOffers && { robots: { index: false, follow: true } }),
     description: c.seoDescription,
     alternates: { canonical: `/${c.slug}` },
     openGraph: { title: c.seoTitle, description: c.seoDescription },
@@ -36,6 +40,8 @@ export default async function CategoryPage({ params }: PageProps<'/[slug]'>) {
   if (!c) notFound()
 
   const offers = await getOffersForCategory(slug)
+  // Oldest open vintage = the deadline that runs out next
+  const fristYear = iabYears()[0]
   // Articles about this category first, padded with the basics
   const knowledge = [...articlesForCategory(c.slug), ...guidesBySlug(['investitionsabzugsbetrag', 'bewegliche-wirtschaftsgueter', 'iab-frist'])]
     .filter((g, i, all) => all.findIndex((x) => x.slug === g.slug) === i)
@@ -50,7 +56,7 @@ export default async function CategoryPage({ params }: PageProps<'/[slug]'>) {
           <>
             <Image
               src={c.image.src}
-              alt=""
+              alt={c.image.alt}
               fill
               loading="eager"
               sizes="100vw"
@@ -70,6 +76,12 @@ export default async function CategoryPage({ params }: PageProps<'/[slug]'>) {
             {c.name} mit IAB
           </h1>
           <p className="mt-3 max-w-2xl text-slate-300">{c.short}</p>
+          <p className="mt-2 max-w-2xl text-sm text-slate-300">
+            IAB aus {fristYear} gebildet? Die Investition muss bis {formatDeadline(fristYear)} erfolgen.{' '}
+            <Link href={fristPath(fristYear)} className="font-semibold text-emerald-300 underline underline-offset-2 hover:text-white">
+              Mehr zur Frist
+            </Link>
+          </p>
           <dl className="mt-5 flex flex-wrap gap-2">
             {[
               ['Einstieg', `ab ${formatEuro(c.minInvestment)} netto`],

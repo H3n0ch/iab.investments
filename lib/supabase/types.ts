@@ -1,3 +1,5 @@
+import type { OfferStatus } from '@/lib/offer-status'
+
 export const LEAD_STATUSES = [
   'neu',
   'kontaktiert',
@@ -19,6 +21,8 @@ export type Offer = {
   min_investment_cents: number | null
   expected_yield: string | null
   availability: string | null
+  /** planung | aktiv | ausverkauft (lib/offer-status.ts) */
+  status: OfferStatus
   image_url: string | null
   provider_name: string | null
   is_published: boolean

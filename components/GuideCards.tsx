@@ -22,9 +22,6 @@ export function GuideCards({ guides, columns = 3 }: { guides: GuideLink[]; colum
                   className="object-cover transition duration-500 group-hover:scale-105"
                 />
               )}
-              <span className="absolute bottom-3 left-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-xl shadow-md" aria-hidden>
-                {g.icon}
-              </span>
             </div>
             <div className="flex flex-1 flex-col p-5">
               <span className="font-semibold text-slate-900 group-hover:text-emerald-800">{g.title}</span>

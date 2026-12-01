@@ -51,7 +51,7 @@ export const CATEGORIES: Category[] = [
     goals: ['rendite', 'eigennutzung', 'steuer'],
     gradient: 'from-emerald-300 via-teal-300 to-cyan-300',
     image: { src: '/images/categories/batteriespeicher-iab.webp', alt: 'Batteriegroßspeicher mit mehreren Speichercontainern', position: 'center 75%', source: 'vom Betreiber eingefügt – Quelle/Lizenz ergänzen' },
-    seoTitle: 'Investitionsabzugsbetrag für Batteriespeicher: Speicher mit IAB nutzen',
+    seoTitle: 'Batteriespeicher-Investment mit IAB',
     seoDescription:
       'Investitionsabzugsbetrag für Batteriespeicher: Gewerbespeicher oder Großspeicher-Module als Investitionsgut für Ihren IAB. Passende Anbieter finden, kostenlos und unverbindlich.',
     intro:
@@ -101,7 +101,7 @@ export const CATEGORIES: Category[] = [
     goals: ['rendite', 'steuer'],
     gradient: 'from-amber-300 via-orange-300 to-rose-300',
     image: { src: '/images/categories/photovoltaik-iab.jpg', alt: 'Solarpark auf einer Wiese zwischen Feldern', position: 'center', source: 'https://unsplash.com/photos/IwY-27ceRCA' },
-    seoTitle: 'Photovoltaik mit IAB: PV-Direktinvestment als Investitionsgut',
+    seoTitle: 'Photovoltaik mit IAB: PV-Direktinvestment',
     seoDescription:
       'IAB läuft aus? Mit einem PV-Direktinvestment erwerben Sie eigene Solarmodule als bewegliches Wirtschaftsgut. Angebote vergleichen, kostenlos und unverbindlich.',
     intro:
@@ -146,7 +146,7 @@ export const CATEGORIES: Category[] = [
     goals: ['rendite', 'eigennutzung'],
     gradient: 'from-lime-300 via-emerald-300 to-teal-400',
     image: { src: '/images/categories/tiny-house-iab.webp', alt: 'Mobiles Tiny House auf Anhänger bei Sonnenuntergang', position: 'center 60%', source: 'vom Betreiber eingefügt – Quelle/Lizenz ergänzen' },
-    seoTitle: 'Tiny House mit IAB: mobiles Tiny House als Investitionsgut',
+    seoTitle: 'Tiny House mit IAB: mobil investieren',
     seoDescription:
       'Mobile Tiny Houses auf Trailer als bewegliches Wirtschaftsgut für Ihren IAB. Vermietungsmodelle mit Betreiber vergleichen, kostenlos und unverbindlich.',
     intro:
@@ -181,13 +181,6 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'ladeinfrastruktur-iab',
-    comingSoon: true,
-    sampleProject: {
-      title: 'Zwei Ladepunkte für Firmenflotte und Kunden',
-      location: 'Musterbeispiel',
-      text: 'Zwei AC-Ladepunkte mit 22 kW am eigenen Betriebsstandort, inklusive Installation und Abrechnungssystem. Kurze Lieferzeit, auch für kleinere IAB-Beträge geeignet.',
-      facts: [['Investition', 'ca. 12.000 € netto'], ['Möglicher IAB', 'bis 6.000 €'], ['Lieferung', 'oft in 4–6 Wochen'], ['Nutzung', 'Flotte / Kunden']],
-    },
     name: 'Ladeinfrastruktur',
     short: 'Wallboxen und Schnellladesäulen für Flotte, Kunden oder öffentliches Laden',
     icon: '⚡',
@@ -198,7 +191,7 @@ export const CATEGORIES: Category[] = [
     goals: ['eigennutzung', 'rendite', 'steuer'],
     gradient: 'from-sky-300 via-blue-300 to-indigo-300',
     image: { src: '/images/categories/ladeinfrastruktur-iab-2.jpg', alt: 'Schnellladepark mit E-Autos an Ladesäulen', position: 'center', source: 'vom Betreiber eingefügt – Quelle/Lizenz ergänzen' },
-    seoTitle: 'Ladeinfrastruktur mit IAB: Wallbox & Ladesäule als Investitionsgut',
+    seoTitle: 'Ladesäule & Wallbox mit IAB (§ 7g)',
     seoDescription:
       'Wallboxen und Ladesäulen über den IAB finanzieren: für die eigene Flotte oder öffentliches Laden. Anbieter vergleichen, kostenlos und unverbindlich.',
     intro:
@@ -225,13 +218,6 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'mietcontainer-iab',
-    comingSoon: true,
-    sampleProject: {
-      title: 'Paket aus fünf Bürocontainern im Vermietpool',
-      location: 'Musterbeispiel',
-      text: 'Sie kaufen fünf Bürocontainer, ein Containervermieter nimmt sie in seinen Vermietpool auf und vermietet sie an Baustellen und Industrie. Leerstand und Wartung regelt der Vertrag.',
-      facts: [['Investition', 'ca. 45.000 € netto'], ['Möglicher IAB', 'bis 22.500 €'], ['Vermietung', 'über Betreiber-Pool'], ['Nutzungsdauer', 'oft 15 Jahre+']],
-    },
     name: 'Container & Modulräume',
     short: 'Büro-, Lager- und Sanitärcontainer zur Vermietung über Betreiber',
     icon: '📦',
@@ -242,7 +228,7 @@ export const CATEGORIES: Category[] = [
     goals: ['rendite', 'eigennutzung', 'steuer'],
     gradient: 'from-slate-300 via-zinc-300 to-stone-400',
     image: { src: '/images/categories/mietcontainer-iab-2.webp', alt: 'Zweistöckige Modulanlage aus Bürocontainern', position: 'center 55%', source: 'vom Betreiber eingefügt – Quelle/Lizenz ergänzen' },
-    seoTitle: 'Container mit IAB: Mietcontainer & Modulräume als Investitionsgut',
+    seoTitle: 'Container mit IAB: Mietcontainer kaufen',
     seoDescription:
       'Container und Modulräume als bewegliches Wirtschaftsgut für Ihren IAB. Vermietmodelle mit Betreiber vergleichen, kostenlos und unverbindlich.',
     intro:
@@ -269,13 +255,6 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'werbeflaechen-iab',
-    comingSoon: true,
-    sampleProject: {
-      title: 'LED-Screen an einem frequenzstarken Standort',
-      location: 'Musterbeispiel',
-      text: 'Ein Outdoor-LED-Screen, den ein Vermarkter aufstellt, betreibt und an Werbekunden vermarktet. Sie sind an den Werbeerlösen beteiligt.',
-      facts: [['Investition', 'ca. 40.000 € netto'], ['Möglicher IAB', 'bis 20.000 €'], ['Vermarktung', 'durch Betreiber'], ['Erlöse', 'abhängig von Auslastung']],
-    },
     name: 'Digitale Werbeflächen',
     short: 'LED-Screens an frequenzstarken Standorten mit Vermarktung durch Betreiber',
     icon: '📺',
@@ -286,7 +265,7 @@ export const CATEGORIES: Category[] = [
     goals: ['rendite'],
     gradient: 'from-fuchsia-300 via-violet-300 to-indigo-400',
     image: { src: '/images/categories/werbeflaechen-iab.jpg', alt: 'Digitale Werbefläche an einer Straße', position: 'center 35%', source: 'vom Betreiber eingefügt – Quelle/Lizenz ergänzen' },
-    seoTitle: 'Digitale Werbeflächen mit IAB: LED-Screens als Investitionsgut',
+    seoTitle: 'LED-Werbeflächen mit IAB finanzieren',
     seoDescription:
       'Digitale Werbeflächen (LED-Screens) als Investitionsgut für Ihren IAB. Betreibermodelle vergleichen, kostenlos und unverbindlich.',
     intro:

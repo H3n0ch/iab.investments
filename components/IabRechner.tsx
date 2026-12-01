@@ -9,6 +9,7 @@ import { daysUntilDeadline, formatDeadline, iabYears, investTimings, LEGAL_FORMS
 import type { MarketOffer } from '@/lib/supabase/types'
 import { calcHint, computeCalc, eur, eur2, pct, type CalcParams } from '@/lib/rechner'
 import { savingsCurve, TAX_YEARS, type TaxYear } from '@/lib/tax'
+import { track } from '@/lib/track'
 import { SavingsChart } from './rechner/SavingsChart'
 
 const input =
@@ -38,6 +39,13 @@ export function IabRechner({ initialCategory, offers = [] }: { initialCategory?:
   const [iab, setIab] = useState<number | null>(null) // null = follow the maximum
   const [category, setCategory] = useState(initialCategory ?? 'photovoltaik-iab')
   const [usageOk, setUsageOk] = useState(true)
+  // First interaction = funnel step „Rechner genutzt“ (fires once, like the hero calculator of /iab-aufloesen)
+  const used = useRef(false)
+  const touch = () => {
+    if (used.current) return
+    used.current = true
+    track('Rechner genutzt', { rechner: 'iab-rechner-detail' })
+  }
 
   const params: CalcParams = { zvE, joint, year, church, investment, businesses, profit: profitTouched ? profit : zvE, iab, category }
   const r = computeCalc(params)
@@ -63,7 +71,11 @@ export function IabRechner({ initialCategory, offers = [] }: { initialCategory?:
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,400px)_1fr]">
       {/* ── Inputs ─────────────────────────── */}
-      <div className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-2xl shadow-slate-950/30 sm:p-6 lg:sticky lg:top-20">
+      <div
+        onChangeCapture={touch}
+        onClickCapture={(e) => { if ((e.target as HTMLElement).closest('button')) touch() }}
+        className="space-y-5 self-start rounded-2xl bg-white p-5 shadow-2xl shadow-slate-950/30 sm:p-6 lg:sticky lg:top-20"
+      >
         <label className="block">
           <span className={label}>Zu versteuerndes Einkommen ohne IAB (€)</span>
           <input inputMode="numeric" value={show(zvE)} onChange={(e) => setZvE(euroIn(e.target.value))} className={input} />
@@ -175,7 +187,7 @@ export function IabRechner({ initialCategory, offers = [] }: { initialCategory?:
         )}
 
         {/* Hero figure */}
-        <div className="rounded-2xl bg-white/5 p-5 ring-1 ring-white/10 sm:p-6">
+        <div className="rounded-2xl bg-linear-to-br from-hero to-hero-2 p-5 shadow-lg ring-2 ring-emerald-500 ring-offset-2 ring-offset-slate-50 sm:p-6">
           <p className="text-sm text-slate-300">Steuerersparnis im Jahr {year}</p>
           <p className="mt-1 text-5xl font-extrabold tracking-tight text-emerald-400 tabular-nums">{eur(r.saving)}</p>
           <p className="mt-2 text-sm text-slate-300">

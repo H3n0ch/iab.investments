@@ -93,6 +93,10 @@ export function fristPath(year: number): string {
   return (FRIST_PAGE_YEARS as readonly number[]).includes(year) ? `/iab-${year}-frist` : '/iab-aufloesen'
 }
 
+/** Availability texts that mean the offer can still be delivered before the current IAB deadline */
+export const FAST_DELIVERY_RE = /sofort|woche|bis dez|lieferbar/i
+export const isFastDelivery = (availability: string | null | undefined): boolean => Boolean(availability && FAST_DELIVERY_RE.test(availability))
+
 export function iabDeadline(year: number): Date {
   return new Date(Date.UTC(year + 3, 11, 31))
 }

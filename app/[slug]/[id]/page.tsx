@@ -13,6 +13,7 @@ import { UnlockBox } from '@/components/offer/UnlockBox'
 import { getCurrentUser } from '@/lib/auth'
 import { formatEuro, getCategory, GOALS } from '@/lib/categories'
 import { getGatedOffer, getOfferFactLabels, getPublicOffer, recordOfferView, useDemo } from '@/lib/offers'
+import { OFFER_STATUS, statusOf } from '@/lib/offer-status'
 import type { GatedOfferData, OfferFact } from '@/lib/supabase/types'
 import { UNLOCK_COOKIE } from '@/lib/unlock'
 
@@ -66,6 +67,9 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
   // Data sheet facts (with key) always count; free-form facts that repeat a public column are dropped
   const gatedFacts = (unlocked ? (gated?.facts ?? []) : factLabels).filter((f) => f.key || !isPublic(f.label))
   const abroad = offer.country !== 'DE'
+  const status = statusOf(offer.status)
+  const inquiryLabel =
+    status === 'ausverkauft' ? 'Ähnliche Projekte anfragen' : status === 'planung' ? 'Projekt vormerken & Unterlagen anfordern' : 'Unterlagen & Kalkulation anfordern'
 
   const fallback = c.image ? (
     <>
@@ -101,10 +105,15 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
         {/* ── Sidebar ───────────────────────────── */}
         <aside className="order-2 w-full space-y-4 lg:order-1 lg:w-72 lg:shrink-0">
           <div className="rounded-xl border border-slate-200 bg-white p-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Einstieg</p>
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Einstieg</p>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide ${OFFER_STATUS[status].badge}`}>
+                {OFFER_STATUS[status].label}
+              </span>
+            </div>
             <p className="text-2xl font-bold text-[#003580]">{price ? `ab ${price} netto` : 'auf Anfrage'}</p>
             {offer.expected_yield && <p className="mt-1 text-sm font-bold text-emerald-600">{offer.expected_yield}</p>}
-            {offer.availability && (
+            {offer.availability && status !== 'ausverkauft' && (
               <p className="mt-3 inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">{offer.availability}</p>
             )}
           </div>
@@ -128,6 +137,28 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
         {/* ── Main ──────────────────────────────── */}
         <div className="order-1 min-w-0 flex-1 lg:order-2">
           <OfferGallery images={images} title={offer.title} location={offer.location} fallback={fallback} />
+
+          {status !== 'aktiv' && (
+            <div
+              className={`mb-6 rounded-xl border px-4 py-3 text-sm leading-relaxed ${
+                status === 'ausverkauft' ? 'border-slate-300 bg-slate-50 text-slate-700' : 'border-amber-300 bg-amber-50 text-amber-900'
+              }`}
+            >
+              {status === 'ausverkauft' ? (
+                <>
+                  <strong>Dieses Projekt ist ausverkauft.</strong> Es bleibt als Referenz online. Fragen Sie unverbindlich an, dann melden wir uns
+                  mit vergleichbaren Projekten.{' '}
+                  <a href="#anfrage" className="font-semibold text-emerald-700 underline underline-offset-2">Ähnliche Projekte anfragen</a>
+                </>
+              ) : (
+                <>
+                  <strong>Dieses Projekt ist in Planung</strong> und noch nicht investierbar. Merken Sie sich unverbindlich vor, dann erhalten Sie
+                  die Unterlagen, sobald der Anbieter das Projekt freigibt.{' '}
+                  <a href="#anfrage" className="font-semibold text-amber-900 underline underline-offset-2">Jetzt vormerken</a>
+                </>
+              )}
+            </div>
+          )}
 
           <div id="unlock-section-mobile" className="mb-6 block rounded-xl transition-all duration-300 lg:hidden">
             <UnlockBox unlocked={unlocked} returnPath={path} documents={gated?.documents ?? []} lockedFacts={gatedFacts.map((f) => f.label)} />
@@ -181,23 +212,6 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
             unlocked={unlocked}
           />
 
-          {/* The provider is never named on the page – the personal introduction is what the lead buys from us */}
-          <Section title="Anbieter">
-            <div className="flex items-center gap-3 px-4 py-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl">🤝</div>
-              <div className="min-w-0">
-                <p className="text-sm font-semibold text-slate-900">Persönliche Vorstellung beim Anbieter</p>
-                <p className="mt-0.5 text-xs text-slate-500">
-                  Wir sprechen kurz mit Ihnen, klären Budget und Frist und stellen Sie dann dem Anbieter vor. Betreiber und genauen Standort
-                  erfahren Sie im persönlichen Gespräch.
-                </p>
-                {!unlocked && (
-                  <LockButton label={<span className="mt-1 inline-block text-xs font-semibold text-emerald-700">Jetzt Unterlagen anfordern →</span>} />
-                )}
-              </div>
-            </div>
-          </Section>
-
           {(c.riskNote || abroad) && (
             <div className="mb-6 space-y-2 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
               {c.riskNote && <p>{c.riskNote}</p>}
@@ -223,12 +237,12 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
       </div>
       {/* Inquiry as a modal – opened by every link to #anfrage (sidebar, locked values, sticky CTA) */}
       <InquiryModal
-        title="Unterlagen & Kalkulation anfordern"
+        title={inquiryLabel}
         form={{
           preselected: [c.slug],
           source: 'angebot',
           offer: { id: offer.id, title: offer.title, categorySlug: c.slug, categoryName: c.name },
-          submitLabel: 'Unterlagen & Kalkulation anfordern',
+          submitLabel: inquiryLabel,
           defaults: {
             name: user?.profile?.full_name,
             email: user?.email,

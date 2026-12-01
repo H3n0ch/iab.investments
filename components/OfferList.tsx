@@ -8,6 +8,8 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { CATEGORIES, formatEuro, type Category } from '@/lib/categories'
 import { cardFacts } from '@/lib/datasheets'
+import { isFastDelivery } from '@/lib/iab'
+import { OFFER_STATUS, statusOf } from '@/lib/offer-status'
 import type { PublicOffer } from '@/lib/supabase/types'
 import { Flag } from './Flag'
 
@@ -31,10 +33,15 @@ function applySortAndFilter(offers: PublicOffer[], sort: Sort, maxEuro: number):
     ? offers.filter((o) => o.min_investment_cents == null || o.min_investment_cents <= maxEuro * 100)
     : offers
   const min = (o: PublicOffer) => o.min_investment_cents ?? Number.MAX_SAFE_INTEGER
-  const copy = [...filtered]
-  if (sort === 'price_asc') return copy.sort((a, b) => min(a) - min(b))
-  if (sort === 'price_desc') return copy.sort((a, b) => (b.min_investment_cents ?? 0) - (a.min_investment_cents ?? 0))
-  return copy.sort((a, b) => b.created_at.localeCompare(a.created_at))
+  const byChosen = (a: PublicOffer, b: PublicOffer) =>
+    sort === 'price_asc'
+      ? min(a) - min(b)
+      : sort === 'price_desc'
+        ? (b.min_investment_cents ?? 0) - (a.min_investment_cents ?? 0)
+        : b.created_at.localeCompare(a.created_at)
+  // Investable projects first, then planned ones, sold-out ones last
+  const rank = (o: PublicOffer) => OFFER_STATUS[statusOf(o.status)].sort
+  return [...filtered].sort((a, b) => rank(a) - rank(b) || byChosen(a, b))
 }
 
 type Props = {
@@ -176,7 +183,11 @@ export function OfferList({ category: c, offers }: Props) {
             {shown.map((o) => (
               <OfferCard key={o.id} offer={o} category={c} />
             ))}
-            <p className="text-xs text-slate-400">Ertragsangaben stammen von den Anbietern und sind nicht garantiert.</p>
+            <p className="text-xs leading-relaxed text-slate-400">
+              Ertragsangaben stammen von den Anbietern und sind nicht garantiert. So sortieren wir: standardmäßig nach Aktualität
+              (neueste zuerst), wahlweise nach Einstiegsbetrag, dabei aktive Projekte vor geplanten und ausverkauften. Es gibt keine bezahlten Platzierungen. Anbieter vergüten uns für
+              Anfragen, das beeinflusst die Reihenfolge nicht.
+            </p>
           </div>
         ) : (
           emptyState
@@ -233,45 +244,91 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
   const facts = cardFacts(c.slug, o.public_facts ?? [])
   const excerpt = o.description ? o.description.slice(0, 160).trimEnd() + (o.description.length > 160 ? '…' : '') : null
 
-  // Hover overlay: only what the card body does not already show
+  // IAB effect on the entry ticket – the main buying argument, always visible
   const minEuro = o.min_investment_cents != null ? o.min_investment_cents / 100 : null
-  const shownKeys = new Set(facts.map((f) => f.key))
-  const hoverFacts: [string, string][] = [
-    ...(minEuro != null
-      ? ([
-          ['IAB vorab (50 %)', `bis ${formatEuro(minEuro / 2)}`],
-          ['Steuerwirkung bei 42 %', `ca. ${formatEuro(Math.round((minEuro / 2) * 0.42))}`],
-        ] as [string, string][])
-      : []),
-    ...(o.public_facts ?? []).filter((f) => !shownKeys.has(f.key)).map((f) => [f.label, f.value] as [string, string]),
-    ...(c.cardFacts ?? []),
-  ].slice(0, 5)
+  const iabUpfront = minEuro != null ? minEuro / 2 : null
+  const taxEffect = iabUpfront != null ? Math.round(iabUpfront * 0.42) : null
   const photoCount = (o.image_url ? 1 : 0) + (o.gallery?.length ?? 0)
+  const status = statusOf(o.status)
+  const soldOut = status === 'ausverkauft'
+  const cta = soldOut ? 'Ähnliche Projekte anfragen' : status === 'planung' ? 'Projekt vormerken' : 'Projekt ansehen'
 
   const priceBlock = (compact: boolean) => (
-    <div className={compact ? 'flex flex-wrap items-baseline gap-x-4 gap-y-1' : 'flex flex-col items-end gap-1'}>
-      <div className="flex items-baseline gap-1.5">
-        <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>ab</span>
-        <span className={`font-extrabold text-[#003580] ${compact ? 'text-xl' : 'text-2xl'}`}>{price ?? 'auf Anfrage'}</span>
-        {price && <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>netto</span>}
+    <div className={compact ? 'flex flex-col gap-1' : 'flex flex-col items-end gap-1'}>
+      <div className={compact ? 'flex flex-wrap items-baseline gap-x-4 gap-y-1' : 'flex flex-col items-end gap-1'}>
+        <div className="flex items-baseline gap-1.5">
+          <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>ab</span>
+          <span className={`font-bold text-slate-900 ${compact ? 'text-xl' : 'text-2xl'}`}>{price ?? 'auf Anfrage'}</span>
+          {price && <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>netto</span>}
+        </div>
+        {o.expected_yield && (
+          <span className={`font-semibold text-emerald-700 ${compact ? 'text-sm' : 'text-right text-sm'}`}>{o.expected_yield}</span>
+        )}
       </div>
-      {o.expected_yield && (
-        <span className={`font-bold text-emerald-600 ${compact ? 'text-sm' : 'text-right text-sm'}`}>{o.expected_yield}</span>
-      )}
+      {iabUpfront != null && taxEffect != null && (compact ? (
+        <p className="text-xs leading-snug text-slate-500">
+          IAB vorab bis <span className="font-semibold text-slate-700">{formatEuro(iabUpfront)}</span> · ca.{' '}
+          <span className="font-semibold text-slate-700">{formatEuro(taxEffect)}</span> Steuer bei 42 %
+        </p>
+      ) : (
+        iabBar(iabUpfront, taxEffect)
+      ))}
     </div>
+  )
+
+  // Desktop: the IAB effect as a bar. Full track = entry ticket, light = IAB deduction (50 %),
+  // dark = tax effect at 42 %. Labelled as an upfront effect, not a saving – the IAB only brings tax forward.
+  const iabBar = (upfront: number, tax: number) => (
+    <div className="mt-2 w-full">
+      <div className="relative h-2 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden>
+        <span className="animate-bar-grow absolute inset-y-0 left-0 w-1/2 origin-left rounded-full bg-emerald-200" />
+        <span className="animate-bar-grow-late absolute inset-y-0 left-0 w-[21%] origin-left rounded-full bg-emerald-600" />
+      </div>
+      <dl className="mt-2 space-y-1 text-xs leading-snug">
+        <div className="flex items-center justify-between gap-2">
+          <dt className="flex items-center gap-1.5 text-slate-500">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-200" />
+            IAB vorab
+          </dt>
+          <dd className="font-semibold text-slate-700">{formatEuro(upfront)}</dd>
+        </div>
+        <div className="flex items-center justify-between gap-2">
+          <dt className="flex items-center gap-1.5 text-slate-500">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
+            Steuer vorab*
+          </dt>
+          <dd className="font-semibold text-emerald-700">ca. {formatEuro(tax)}</dd>
+        </div>
+      </dl>
+      <p className="mt-1 text-right text-[10px] text-slate-400">*bei 42 % Steuersatz</p>
+    </div>
+  )
+
+  const iabBadge = (small: boolean) => (
+    <span
+      title="Für den Investitionsabzugsbetrag geeignet (bewegliches Wirtschaftsgut)"
+      className={`flex shrink-0 items-center gap-1 rounded-md border border-slate-200 bg-white ${small ? 'px-1.5 py-0.5' : 'px-2 py-1'}`}
+    >
+      <span className="text-xs font-semibold text-slate-700">IAB-fähig</span>
+      <span className={`flex items-center justify-center rounded-full bg-emerald-600 font-bold text-white ${small ? 'h-3.5 w-3.5 text-[10px]' : 'h-4 w-4 text-xs'}`}>✓</span>
+    </span>
   )
 
   return (
     <Link
       href={`/${c.slug}/${o.id}`}
-      className="group block overflow-hidden rounded-xl border border-slate-200 bg-white ring-emerald-500 transition duration-200 hover:border-emerald-500 hover:shadow-xl hover:ring-1 focus-within:border-emerald-500 focus-within:ring-1"
+      className="group block overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
     >
       <div className="flex flex-col sm:flex-row">
         {/* ── Image ─────────────────────────────── */}
         <div className={`relative h-56 w-full shrink-0 overflow-hidden bg-linear-to-br sm:h-auto sm:min-h-60 sm:w-80 lg:w-96 ${c.gradient}`}>
           {o.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element -- arbitrary provider URLs
-            <img src={o.image_url} alt={o.title} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+            <img
+              src={o.image_url}
+              alt={o.title}
+              className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${soldOut ? 'grayscale' : ''}`}
+            />
           ) : c.image ? (
             <Image
               src={c.image.src}
@@ -283,29 +340,22 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
             />
           ) : null}
 
-          {/* Overlay like the homepage category cards: soft gradient, details on hover */}
-          <span className="absolute inset-0 bg-linear-to-b from-slate-950/10 via-transparent to-slate-950/60" />
-          <span className="absolute inset-0 bg-slate-950/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" />
-
-          {/* Extra details – top of the image, on hover / focus */}
-          <dl className="absolute inset-x-0 top-0 divide-y divide-white/15 border-b border-white/15 p-4 pt-3 text-[13px] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-            {hoverFacts.map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-4 py-1.5">
-                <dt className="text-white/60">{k}</dt>
-                <dd className="text-right font-medium text-white/95">{v}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* Soft gradient for badge legibility – facts live in the card body, not on the photo */}
+          <span className="absolute inset-0 bg-linear-to-b from-slate-950/10 via-transparent to-slate-950/50" />
 
           <span className="absolute bottom-3 left-3 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
             {c.name}
           </span>
 
           {photoCount > 1 && (
-            <span className="absolute left-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0">
+            <span className="absolute left-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
               {photoCount} Fotos
             </span>
           )}
+
+          <span className={`absolute right-3 top-3 rounded-full px-2.5 py-1 text-xs font-bold uppercase tracking-wide shadow-sm ${OFFER_STATUS[status].badge}`}>
+            {OFFER_STATUS[status].label}
+          </span>
 
           {!o.image_url && c.image?.credit && (
             <span className="absolute right-1.5 top-1 text-[8px] text-white/70">{c.image.credit}</span>
@@ -319,20 +369,24 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
               <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
                 <Flag code={o.country} /> {o.location ?? 'Standort auf Anfrage'}
               </p>
-              <span className="flex shrink-0 items-center gap-1 rounded-md border border-violet-200 bg-violet-50 px-1.5 py-0.5 sm:hidden">
-                <span className="text-xs font-semibold text-violet-700">IAB</span>
-                <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-violet-600 text-[10px] font-bold text-white">✓</span>
-              </span>
+              <span className="sm:hidden">{iabBadge(true)}</span>
             </div>
 
-            <h3 className="line-clamp-2 text-lg font-bold leading-tight text-[#003580] group-hover:underline sm:text-xl">{o.title}</h3>
+            <h3 className="line-clamp-2 text-lg font-semibold leading-tight text-slate-900 transition-colors group-hover:text-emerald-700 sm:text-xl">{o.title}</h3>
 
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="rounded-sm bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 sm:text-sm">Verfügbar</span>
-              {o.availability && (
+              {soldOut ? (
+                <span className="rounded-sm bg-slate-200 px-2 py-0.5 text-xs font-semibold text-slate-600 sm:text-sm">Nicht mehr verfügbar</span>
+              ) : status === 'planung' ? (
+                <span className="rounded-sm bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 sm:text-sm">Vormerkung möglich</span>
+              ) : isFastDelivery(o.availability) ? (
+                <span className="rounded-sm bg-emerald-600 px-2 py-0.5 text-xs font-semibold text-white sm:text-sm">Bis zur IAB-Frist lieferbar</span>
+              ) : (
+                <span className="rounded-sm bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 sm:text-sm">Verfügbar</span>
+              )}
+              {o.availability && !soldOut && (
                 <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-600 sm:text-sm">{o.availability}</span>
               )}
-              <span className="rounded border border-teal-200 bg-teal-50 px-2 py-0.5 text-xs font-medium text-teal-700 sm:text-sm">Bewegliches WG</span>
             </div>
 
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-700 sm:text-sm">
@@ -353,30 +407,29 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
           {/* Mobile: price + CTA */}
           <div className="mt-3 sm:hidden">
             <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5">{priceBlock(true)}</div>
-            <span className="mt-2 block w-full rounded-lg bg-emerald-600 px-3 py-2.5 text-center text-sm font-bold text-white shadow-sm transition-colors group-hover:bg-emerald-500">
-              Details ansehen →
+            <span className="mt-2 block w-full rounded-md bg-emerald-600 px-3 py-2.5 text-center text-sm font-medium text-white transition-colors group-hover:bg-emerald-500">
+              {cta}
             </span>
           </div>
 
           {/* Provider row – name is shared only after the inquiry */}
           <div className="mt-3 flex items-center gap-3 border-t border-slate-100 pt-3 sm:mt-auto">
-            <div className="h-11 w-11 shrink-0 rounded-xl border border-slate-200 bg-slate-100" />
+            <div aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xl">
+              {c.icon}
+            </div>
             <div className="min-w-0 flex-1">
-              <p className="select-none truncate text-sm font-semibold text-slate-300 blur-sm">Anbieter GmbH &amp; Co. KG</p>
-              <p className="mt-0.5 text-xs text-slate-400">Anbieter und Unterlagen mit Ihrer Anfrage</p>
+              <p className="truncate text-sm font-semibold text-slate-700">Geprüfter Anbieter</p>
+              <p className="mt-0.5 text-xs text-slate-400">Name und Unterlagen erhalten Sie mit Ihrer Anfrage</p>
             </div>
           </div>
         </div>
 
         {/* ── Right: badges + price + CTA (desktop) ─── */}
         <div className="hidden w-44 shrink-0 flex-col items-end justify-between border-l border-slate-100 px-4 py-4 sm:flex lg:w-52 lg:px-5">
-          <span title="Für den Investitionsabzugsbetrag geeignet (bewegliches Wirtschaftsgut)" className="flex items-center gap-1 rounded-lg border border-violet-200 bg-violet-50 px-2 py-1">
-            <span className="text-xs font-semibold text-violet-700">IAB</span>
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-violet-600 text-xs font-bold text-white">✓</span>
-          </span>
+          {iabBadge(false)}
           <div className="mt-3 w-full">{priceBlock(false)}</div>
-          <span className="mt-4 block w-full rounded-lg bg-emerald-600 px-3 py-2.5 text-center text-sm font-bold text-white shadow-sm transition-colors group-hover:bg-emerald-500">
-            Details →
+          <span className="mt-4 block w-full rounded-md bg-emerald-600 px-3 py-2.5 text-center text-sm font-medium text-white transition-colors group-hover:bg-emerald-500">
+            {cta}
           </span>
         </div>
       </div>

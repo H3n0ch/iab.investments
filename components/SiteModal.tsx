@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -22,6 +23,11 @@ export function openModal(kind: ModalKind, offer?: OfferUnlock) {
 
 // Old and shareable links that open the register modal on page load
 const REGISTER_HASHES = ['#check', '#registrieren']
+
+/** Same photo as the inquiry modal – Jakub Żerdzicki, Unsplash License – https://unsplash.com/photos/8wLZi9OhsWU */
+const HEADER_IMAGE = { src: '/images/anfrage.jpg', position: 'center 72%' }
+
+const CONTACT_POINTS = ['Passende Kategorie für Ihren IAB', 'Direkter Kontakt zu Anbietern', 'Kostenlos und unverbindlich']
 
 const BENEFITS = ['Alle Kennzahlen und Unterlagen', 'Vollständige Angebotsbeschreibungen', 'Angebote mit einem Klick anfragen']
 
@@ -64,19 +70,27 @@ export function SiteModal() {
       aria-labelledby="site-modal-title"
       // Click on the backdrop (outside the content box) closes the modal
       onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92dvh] w-full max-w-full overflow-y-auto rounded-t-2xl bg-white p-0 shadow-2xl sm:inset-0 sm:m-auto sm:h-fit sm:max-w-md sm:rounded-2xl"
+      className="fixed inset-x-0 bottom-0 top-auto m-0 max-h-[92dvh] w-full max-w-full overflow-y-auto rounded-t-2xl bg-white p-0 shadow-2xl backdrop:bg-slate-900/60 sm:inset-0 sm:m-auto sm:h-fit sm:max-w-lg sm:rounded-2xl"
     >
-      <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-6">
-        <div className="mb-4 flex items-start justify-between gap-4">
-          <div>
-            <p id="site-modal-title" className="text-lg font-bold text-slate-900">
+      {/* Header in the hero style of the pages (same as the inquiry modal): navy, photo on the right half fading into it */}
+      <div className="relative overflow-hidden bg-hero px-5 py-5 sm:px-6 sm:py-7">
+        <div aria-hidden className="absolute inset-y-0 right-0 left-0 sm:left-1/2">
+          <Image src={HEADER_IMAGE.src} alt="" fill sizes="(min-width: 640px) 256px, 100vw" className="object-cover" style={{ objectPosition: HEADER_IMAGE.position }} />
+          <div className="absolute inset-0 bg-hero/85 sm:bg-transparent sm:bg-linear-to-r sm:from-hero sm:via-hero/50 sm:to-hero/10" />
+        </div>
+        <div className="relative flex items-start justify-between gap-4">
+          <div className="max-w-xs">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-300">
+              {isRegister ? 'Kostenlos · in 30 Sekunden' : 'Persönlicher Kontakt'}
+            </p>
+            <p id="site-modal-title" className="mt-1 text-lg font-bold leading-snug text-white sm:text-xl">
               {!isRegister ? 'Fragen? Wir helfen Ihnen weiter' : offer ? 'Dieses Angebot freischalten' : 'Kostenlos registrieren'}
             </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">
               {!isRegister
-                ? 'Wir helfen bei der Suche nach der passenden Kategorie und stellen den Kontakt zu Anbietern her. Keine Anlage- oder Steuerberatung.'
+                ? 'Wir finden mit Ihnen die passende Kategorie und stellen den Kontakt zu Anbietern her.'
                 : offer
-                  ? 'Kostenlos und in 30 Sekunden. Danach sehen Sie alle Details direkt auf dieser Seite.'
+                  ? 'Danach sehen Sie alle Details direkt auf dieser Seite.'
                   : 'Schalten Sie alle Details zu den Investitionsgütern frei.'}
             </p>
           </div>
@@ -84,12 +98,14 @@ export function SiteModal() {
             type="button"
             onClick={close}
             aria-label="Schließen"
-            className="-mr-1 -mt-1 rounded-lg p-1.5 text-xl leading-none text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="-mr-1 -mt-1 rounded-lg bg-hero/40 p-1.5 text-xl leading-none text-white/80 hover:bg-white/15 hover:text-white"
           >
             ✕
           </button>
         </div>
+      </div>
 
+      <div className="p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-6 sm:pb-6 sm:pt-5">
         {isRegister ? (
           <>
             {offer ? (
@@ -143,7 +159,18 @@ export function SiteModal() {
             </p>
           </>
         ) : (
-          <ContactForm key={openCount} />
+          <>
+            <ul className="mb-4 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-medium text-slate-600">
+              {CONTACT_POINTS.map((p) => (
+                <li key={p} className="flex items-center gap-1.5">
+                  <span className="flex h-4 w-4 items-center justify-center rounded-full bg-emerald-100 text-[10px] text-emerald-700">✓</span>
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <ContactForm key={openCount} />
+            <p className="mt-3 text-center text-[11px] text-slate-400">Keine Anlage- oder Steuerberatung.</p>
+          </>
         )}
       </div>
     </dialog>

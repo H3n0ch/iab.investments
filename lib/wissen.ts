@@ -195,7 +195,7 @@ export const ARTICLES: Article[] = [
         p: [
           'Eine Unternehmerin hat für 2024 einen IAB von **50.000 €** gebildet, bei einem zu versteuernden Einkommen von 120.000 €. Bis zum Fristende am 31.12.2027 investiert sie nur **60.000 € netto**.',
           'Gedeckt ist damit ein IAB von 30.000 €, denn angerechnet wird höchstens die Hälfte der Investition. Nur die übrigen **20.000 €** werden im Jahr 2024 rückgängig gemacht. Die Nachzahlung beträgt rund **9.010 €**, dazu kommen bei einem Bescheid Mitte 2028 rund **340 €** Zinsen. Hätte sie gar nicht investiert, wäre der gesamte IAB von 50.000 € betroffen.',
-          'Wie viel eines IAB sich mit einer kleineren Investition retten lässt, zeigt der Teilinvestitions-Rechner im [IAB-Rechner](/iab-rechner#teilinvestition).',
+          'Wie viel eines IAB sich mit einer kleineren Investition retten lässt, zeigt der Teilinvestitions-Rechner im [IAB auflösen](/iab-aufloesen#teilinvestition).',
         ],
       },
       {
@@ -1530,7 +1530,7 @@ const GUIDE_IMAGES: Record<string, string> = {
   'iab-direktinvestment-betreibermodell': '/images/categories/batteriespeicher-iab.webp',
   'iab-rechtsform-gmbh-freiberufler': '/images/categories/werbeflaechen-iab.jpg',
   'iab-checkliste-jahresende': '/images/categories/tiny-house-iab.webp',
-  'iab-frist': '/images/categories/wohnmobil-iab-2.jpg',
+  'iab-frist': '/images/categories/photovoltaik-iab.jpg',
   'iab-faq': '/images/photovoltaik/photovoltaik1.jpg',
   'photovoltaik-investment': '/images/categories/photovoltaik-iab.jpg',
   'batteriespeicher-investment': '/images/categories/batteriespeicher-iab.webp',
@@ -1541,7 +1541,7 @@ const GUIDE_IMAGES: Record<string, string> = {
   'solarpark-anteile-kaufen': '/images/photovoltaik/photovoltaik3.jpg',
   'iab-pkw': '/images/categories/ladeinfrastruktur-iab-2.jpg',
   'iab-buchen': '/images/categories/werbeflaechen-iab.jpg',
-  'iab-rueckgaengigmachung': '/images/categories/wohnmobil-iab-2.jpg',
+  'iab-rueckgaengigmachung': '/images/tinyhouses/tinyhouse4.jpg',
   'iab-und-sonderabschreibung': '/images/categories/batteriespeicher-iab.webp',
   sonderabschreibung: '/images/categories/mietcontainer-iab-2.webp',
   'afa-rechner': '/images/anfrage.jpg',
