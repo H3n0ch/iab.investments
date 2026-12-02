@@ -4,6 +4,7 @@ import { formatEuro, getCategory } from '@/lib/categories'
 import { cardFacts, datasheetFields } from '@/lib/datasheets'
 import { getMarketSnapshot, getPreviewOffers } from '@/lib/offers'
 import { UnlockButton } from './UnlockButton'
+import { offerPath } from '@/lib/offer-ref'
 
 // Project preview in the middle of a guide page (template element 5): 2–3 real projects with blurred key figures.
 // It is the call to action in the text – the market figures sit in one line above instead of extra tiles.
@@ -42,7 +43,7 @@ export async function ProjectPreview({ slugs, title = 'Aktuelle Projekte für Ih
           const image = o.image_url ?? c.image?.src
           return (
             <article key={o.id} className="flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white">
-              <Link href={`/${c.slug}/${o.id}`} className={`relative block h-36 bg-linear-to-br ${c.gradient}`}>
+              <Link href={offerPath(c.slug, o)} className={`relative block h-36 bg-linear-to-br ${c.gradient}`}>
                 {image &&
                   (o.image_url ? (
                     // eslint-disable-next-line @next/next/no-img-element -- arbitrary provider URLs
@@ -53,7 +54,7 @@ export async function ProjectPreview({ slugs, title = 'Aktuelle Projekte für Ih
                 <span className="absolute bottom-2 left-2 rounded-full bg-black/60 px-2.5 py-0.5 text-xs font-medium text-white">{c.name}</span>
               </Link>
               <div className="flex flex-1 flex-col p-4">
-                <Link href={`/${c.slug}/${o.id}`} className="font-bold leading-snug text-slate-900 hover:underline">
+                <Link href={offerPath(c.slug, o)} className="font-bold leading-snug text-slate-900 hover:underline">
                   {o.title}
                 </Link>
                 <p className="mt-0.5 text-xs text-slate-500">

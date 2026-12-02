@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { signOut } from '@/lib/actions/auth'
 import { createClient } from '@/lib/supabase/client'
-import { openInquiryAnywhere } from './InquiryModal'
+import { formatDeadline, fristPath, iabYears } from '@/lib/iab'
 
 const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY)
 
@@ -41,35 +41,40 @@ export function AuthNav() {
   const redirect = pathname && !['/login', '/registrieren'].includes(pathname) ? `?redirectTo=${encodeURIComponent(pathname)}` : ''
   return (
     <>
-      <Link href={`/login${redirect}`} aria-label="Anmelden" className={`${pill} w-11 justify-center px-0 sm:w-auto sm:px-5 lg:w-12 lg:px-0 xl:w-auto xl:px-5`}>
-        <UserIcon />
-        {/* lg: icon only, the nav pill and „Unterlagen anfordern“ need the room */}
-        <span className="hidden sm:inline lg:hidden xl:inline">Anmelden</span>
-      </Link>
-      <button
-        type="button"
-        onClick={() => openInquiryAnywhere()}
-        // Phones: in the header's menu instead, the bar is too narrow
-        className={`${register} hidden sm:flex`}
+      {/* No account is needed to inquire – the login only serves returning visitors, so it is named after what they find */}
+      <Link
+        href={`/login${redirect}`}
+        aria-label="Meine Anfragen"
+        title="Meine Anfragen"
+        className={`${pill} w-11 justify-center px-0 lg:w-12 2xl:w-auto 2xl:px-5`}
       >
+        <UserIcon />
+        <span className="hidden 2xl:inline">Meine Anfragen</span>
+      </Link>
+      {/* The one main action across the site: the deadline check. Phones: in the header's menu instead. */}
+      <Link href={fristCheckHref()} className={`${register} hidden sm:flex`}>
         <HeaderCtaContent />
-      </button>
+      </Link>
     </>
   )
 }
 
-// Outlined pill like "Anmelden", with a check (= free, no risk); without display so callers pick flex/hidden.
-// Opens the inquiry „Unterlagen & Kalkulation anfordern“ – page 1 shows the deadline right away.
+/** Deadline check of the oldest running IAB vintage – the site's main action */
+export const fristCheckHref = () => fristPath(iabYears()[0])
+export const fristCheckTitle = () => `Frist-Check: IAB ${iabYears()[0]} läuft am ${formatDeadline(iabYears()[0])} ab`
+
+// Solid emerald pill: the one primary button in the header. Without display so callers pick flex/hidden.
 export const register =
-  'h-11 items-center gap-2 whitespace-nowrap rounded-full px-5 lg:px-4 xl:px-5 text-[15px] font-semibold text-white ring-[1.5px] ring-white/50 transition-colors hover:bg-white/10 lg:h-12'
+  'h-11 items-center gap-2 whitespace-nowrap rounded-full bg-emerald-600 px-5 lg:px-4 xl:px-5 text-[15px] font-semibold text-white shadow-lg shadow-emerald-950/20 transition-colors hover:bg-emerald-500 lg:h-12'
 
 export function HeaderCtaContent() {
   return (
     <>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0 lg:hidden xl:block" aria-hidden>
-        <path d="M5 12.5l4.5 4.5L19 7.5" />
+        <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
+        <path d="M3 9.5h18M8 2.5v4M16 2.5v4M9 15l2 2 4-4" />
       </svg>
-      Unterlagen anfordern
+      Frist-Check starten
     </>
   )
 }

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { CATEGORIES, GOALS, type Goal } from '@/lib/categories'
+import type { CategoryEntry } from '@/lib/offer-ref'
 import { CategoryCard } from './CategoryCard'
 
 const BUDGETS = [
@@ -15,12 +16,14 @@ const chip = (on: boolean) =>
     on ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-300 bg-white text-slate-600 hover:border-slate-400'
   }`
 
-export function CategoryGrid() {
+/** `entries`: entry ticket and live offers per category from the real projects (lib/offer-ref.ts → categoryEntries) */
+export function CategoryGrid({ entries }: { entries?: Record<string, CategoryEntry> }) {
   const [goal, setGoal] = useState<Goal | null>(null)
   const [budget, setBudget] = useState(0)
 
+  const minOf = (slug: string, fallback: number) => entries?.[slug]?.minEntry ?? fallback
   const shown = CATEGORIES.filter(
-    (c) => (!goal || c.goals.includes(goal)) && (!budget || c.minInvestment <= budget)
+    (c) => (!goal || c.goals.includes(goal)) && (!budget || minOf(c.slug, c.minInvestment) <= budget)
   )
 
   return (
@@ -50,7 +53,7 @@ export function CategoryGrid() {
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((c) => (
-            <CategoryCard key={c.slug} category={c} />
+            <CategoryCard key={c.slug} category={c} entry={entries ? (entries[c.slug] ?? { minEntry: null, live: 0 }) : undefined} />
           ))}
         </div>
       )}

@@ -33,7 +33,7 @@ function Layers({ slugs, active }: { slugs: string[]; active: string }) {
           <Image
             key={slug}
             src={img.src}
-            alt=""
+            alt={CATEGORIES.find((c) => c.slug === slug)?.image?.alt ?? ""}
             fill
             loading="eager"
             sizes="(min-width: 768px) 50vw, 100vw"

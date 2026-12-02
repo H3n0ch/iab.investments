@@ -141,6 +141,29 @@ const tinyHouse: DatasheetSection[] = [
   },
 ]
 
+/**
+ * „Auf einen Blick“: rough, public figures for every category, shown above the description before any inquiry.
+ * Ranges, not exact values – the calculation and the documents stay gated. Without a value the page falls back to
+ * the category's typical values (lib/categories.ts → `typical`) or names the row as part of the inquiry.
+ */
+export const OVERVIEW: DatasheetSection = {
+  title: 'Auf einen Blick',
+  fields: [
+    { key: 'anbieter_profil', label: 'Anbieter', level: 'public', placeholder: 'Betreiber seit 2019, über 40 MWh in Betrieb, Sitz in NRW' },
+    { key: 'rendite_spanne', label: 'Rendite-Spanne (lt. Anbieter)', level: 'public', placeholder: 'ca. 6–9 % p.a.' },
+    { key: 'laufzeit', label: 'Laufzeit', level: 'public', placeholder: '20 Jahre Betreibervertrag' },
+    { key: 'betrieb', label: 'Betrieb durch', level: 'public', placeholder: 'Betreiber übernimmt Wartung, Versicherung, Vermarktung' },
+    { key: 'kosten', label: 'Laufende Kosten', level: 'public', placeholder: 'ca. 8 € je kWh p.a. für Betrieb und Vermarktung' },
+  ],
+}
+
+export const OVERVIEW_KEYS = new Set(OVERVIEW.fields.map((f) => f.key))
+
+/** Value of a public overview field of an offer, or null */
+export function overviewValue(publicFacts: OfferFact[] | null | undefined, key: string): string | null {
+  return publicFacts?.find((f) => f.key === key)?.value?.trim() || null
+}
+
 const SHEETS: Record<string, DatasheetSection[]> = {
   'photovoltaik-iab': pv,
   'batteriespeicher-iab': speicher,
@@ -152,8 +175,9 @@ export function getDatasheet(categorySlug: string): DatasheetSection[] | null {
   return SHEETS[categorySlug] ?? null
 }
 
+/** All fields of a category including the overview – for the admin form, saving and the gating rules */
 export function datasheetFields(categorySlug: string): DatasheetField[] {
-  return (SHEETS[categorySlug] ?? []).flatMap((s) => s.fields)
+  return [OVERVIEW, ...(SHEETS[categorySlug] ?? [])].flatMap((s) => s.fields)
 }
 
 /** Admin form → { public_facts, facts } for the offers table. Fields are posted as `ds_<key>`. */
@@ -187,6 +211,29 @@ export function entrySize(publicFacts: OfferFact[]): string | null {
   const v = publicFacts.find((f) => f.key === 'paket')?.value
   const m = v?.replace(/\(.*?\)/g, '').match(/(\d[\d.,]*)\s*(kWh|MWh|kWp|MWp)\b/i)
   return m ? `${m[1]} ${m[2]}` : null
+}
+
+/** "4.955 kWp" / "1,5 MWh" → amount in k-units (kWp / kWh) plus the unit family, or null */
+function parseQuantity(v: string | undefined): { amount: number; family: 'p' | 'h' } | null {
+  const m = v?.replace(/\(.*?\)/g, '').match(/(\d[\d.,]*)\s*(k|M)W(p|h)\b/i)
+  if (!m) return null
+  const amount = Number(m[1].replace(/\./g, '').replace(',', '.')) * (m[2].toUpperCase() === 'M' ? 1000 : 1)
+  return Number.isFinite(amount) && amount > 0 ? { amount, family: m[3].toLowerCase() as 'p' | 'h' } : null
+}
+
+/**
+ * Smallest package vs. the whole system, e.g. 100 kWp of a 4.955 kWp park – makes the entry ticket tangible
+ * on the card. Null when either figure is missing or the units don't match.
+ */
+export function packageShare(publicFacts: OfferFact[]): { pkg: string; total: string; share: number } | null {
+  const pkgRaw = publicFacts.find((f) => f.key === 'paket')?.value
+  const totalFact = publicFacts.find((f) => f.key === 'kapazitaet') ?? publicFacts.find((f) => f.key === 'leistung')
+  const pkg = parseQuantity(pkgRaw)
+  const total = parseQuantity(totalFact?.value)
+  if (!pkg || !total || pkg.family !== total.family || pkg.amount > total.amount) return null
+  const pkgLabel = entrySize(publicFacts)
+  const totalLabel = totalFact!.value.replace(/\(.*?\)/g, '').replace(/^ca\.\s*/i, '').trim()
+  return pkgLabel ? { pkg: pkgLabel, total: totalLabel, share: pkg.amount / total.amount } : null
 }
 
 /** Entry ticket is an estimate when the price per kWp or the package size is marked "(Schätzwert)" */

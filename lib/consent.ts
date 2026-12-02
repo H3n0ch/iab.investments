@@ -5,9 +5,6 @@ export const CONSENT_VERSION = '2026-10-v5'
 export const CONSENT_PRIVACY_TEXT =
   'Ich habe die Datenschutzerklärung gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage einverstanden.'
 
-/** Shown next to every inquiry form – how the site is paid */
-export const FEE_NOTE = 'Für Sie kostenlos und unverbindlich. iab.investments wird von den Anbietern vergütet.'
-
 const SHARED_DATA = 'Name, E-Mail, Telefon, Firma, Rechtsform, IAB-Betrag, Frist, Budget, Zeitpunkt'
 
 /** General inquiry (category pages, deadline check, guides): selected providers of the chosen categories */

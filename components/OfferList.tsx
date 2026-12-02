@@ -7,8 +7,10 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { CATEGORIES, formatEuro, type Category } from '@/lib/categories'
-import { cardFacts, entrySize, isEstimate } from '@/lib/datasheets'
+import { countryName } from '@/lib/countries'
+import { cardFacts, entrySize, isEstimate, overviewValue, packageShare } from '@/lib/datasheets'
 import { isFastDelivery } from '@/lib/iab'
+import { offerPath } from '@/lib/offer-ref'
 import { OFFER_STATUS, statusOf } from '@/lib/offer-status'
 import type { PublicOffer } from '@/lib/supabase/types'
 import { Flag } from './Flag'
@@ -241,10 +243,9 @@ function ComingSoonState({ category: c }: { category: Category }) {
 
 export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; category: Category }) {
   const price = o.min_investment_cents != null ? formatEuro(o.min_investment_cents / 100) : null
-  // Prices marked "(Schätzwert)" in the data sheet are estimates – the entry ticket is then shown as "ab ca. … · Schätzwert".
+  // Prices marked "(Schätzwert)" in the data sheet are estimates – the entry ticket is then shown as "ab ca. …".
   // Without an entry ticket the price per kWp takes the price slot.
   const kwpFact = (o.public_facts ?? []).find((f) => f.key === 'preis_kwp')?.value ?? null
-  const kwpEstimate = Boolean(kwpFact && /schätz/i.test(kwpFact))
   const estimate = isEstimate(o.public_facts ?? [])
   const size = price ? entrySize(o.public_facts ?? []) : null
   const kwpRaw = price ? null : kwpFact
@@ -253,11 +254,10 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
   const facts = cardFacts(c.slug, o.public_facts ?? []).filter((f) => !(kwpPrice && f.key === 'preis_kwp'))
   const excerpt = o.description ? o.description.slice(0, 160).trimEnd() + (o.description.length > 160 ? '…' : '') : null
 
-  // IAB effect on the entry ticket – the main buying argument, always visible
-  const minEuro = o.min_investment_cents != null ? o.min_investment_cents / 100 : null
-  const iabUpfront = minEuro != null ? minEuro / 2 : null
-  const taxEffect = iabUpfront != null ? Math.round(iabUpfront * 0.42) : null
+  // Smallest package vs. the whole system – about the asset, no tax figures on the card
+  const share = packageShare(o.public_facts ?? [])
   const photoCount = (o.image_url ? 1 : 0) + (o.gallery?.length ?? 0)
+  const providerProfile = overviewValue(o.public_facts, 'anbieter_profil')
   const status = statusOf(o.status)
   const soldOut = status === 'ausverkauft'
   const cta = soldOut ? 'Ähnliche Projekte anfragen' : status === 'planung' ? 'Projekt vormerken' : 'Projekt ansehen'
@@ -271,7 +271,7 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
               <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>ca.</span>
               <span className={`font-bold text-slate-900 ${compact ? 'text-xl' : 'text-2xl'}`}>{kwpPrice}</span>
             </div>
-            <span className="text-xs text-slate-400">je kWp netto{kwpEstimate ? ' · Schätzwert' : ''}</span>
+            <span className="text-xs text-slate-400">je kWp netto</span>
           </div>
         ) : (
           <div className={compact ? 'flex flex-col' : 'flex flex-col items-end'}>
@@ -283,52 +283,51 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
             {price && size && (
               <span className="text-xs text-slate-500">
                 für <span className="font-semibold text-slate-700">{size}</span>
-                {estimate ? ' · Schätzwert' : ''}
               </span>
             )}
-            {price && !size && estimate && <span className="text-xs text-slate-400">Schätzwert, Konditionen im Gespräch</span>}
           </div>
         )}
         {o.expected_yield && (
           <span className={`font-semibold text-emerald-700 ${compact ? 'text-sm' : 'text-right text-sm'}`}>{o.expected_yield}</span>
         )}
       </div>
-      {iabUpfront != null && taxEffect != null && (compact ? (
+      {share && (compact ? (
         <p className="text-xs leading-snug text-slate-500">
-          IAB vorab bis <span className="font-semibold text-slate-700">{formatEuro(iabUpfront)}</span> · ca.{' '}
-          <span className="font-semibold text-slate-700">{formatEuro(taxEffect)}</span> Steuer bei 42 %
+          Paket <span className="font-semibold text-slate-700">{share.pkg}</span> von{' '}
+          <span className="font-semibold text-slate-700">{share.total}</span> Gesamtanlage
         </p>
       ) : (
-        iabBar(iabUpfront, taxEffect)
+        shareBar(share)
       ))}
     </div>
   )
 
-  // Desktop: the IAB effect as a bar. Full track = entry ticket, light = IAB deduction (50 %),
-  // dark = tax effect at 42 %. Labelled as an upfront effect, not a saving – the IAB only brings tax forward.
-  const iabBar = (upfront: number, tax: number) => (
+  // Desktop: the entry package as a share of the whole system. Full track = total size, green = smallest package.
+  const shareBar = ({ pkg, total, share: frac }: { pkg: string; total: string; share: number }) => (
     <div className="mt-2 w-full">
       <div className="relative h-2 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden>
-        <span className="animate-bar-grow absolute inset-y-0 left-0 w-1/2 origin-left rounded-full bg-emerald-200" />
-        <span className="animate-bar-grow-late absolute inset-y-0 left-0 w-[21%] origin-left rounded-full bg-emerald-600" />
+        <span className="animate-bar-grow absolute inset-0 origin-left rounded-full bg-emerald-100" />
+        <span
+          className="animate-bar-grow-late absolute inset-y-0 left-0 origin-left rounded-full bg-emerald-600"
+          style={{ width: `${Math.max(frac * 100, 4)}%` }}
+        />
       </div>
       <dl className="mt-2 space-y-1 text-xs leading-snug">
         <div className="flex items-center justify-between gap-2">
           <dt className="flex items-center gap-1.5 text-slate-500">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-200" />
-            IAB vorab
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
+            Kleinstes Paket
           </dt>
-          <dd className="font-semibold text-slate-700">{formatEuro(upfront)}</dd>
+          <dd className="font-semibold text-emerald-700">{pkg}</dd>
         </div>
         <div className="flex items-center justify-between gap-2">
           <dt className="flex items-center gap-1.5 text-slate-500">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
-            Steuer vorab*
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-100" />
+            Gesamtanlage
           </dt>
-          <dd className="font-semibold text-emerald-700">ca. {formatEuro(tax)}</dd>
+          <dd className="font-semibold text-slate-700">{total}</dd>
         </div>
       </dl>
-      <p className="mt-1 text-right text-[10px] text-slate-400">*bei 42 % Steuersatz</p>
     </div>
   )
 
@@ -344,7 +343,7 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
 
   return (
     <Link
-      href={`/${c.slug}/${o.id}`}
+      href={offerPath(c.slug, o)}
       className="group block overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
     >
       <div className="flex flex-col sm:flex-row">
@@ -395,7 +394,7 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
           <div className="space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
-                <Flag code={o.country} /> {o.location ?? 'Standort auf Anfrage'}
+                <Flag code={o.country} /> {o.location ?? countryName(o.country)}
               </p>
               <span className="sm:hidden">{iabBadge(true)}</span>
             </div>
@@ -440,11 +439,13 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
             </span>
           </div>
 
-          {/* Provider row – name is shared only after the inquiry */}
+          {/* Provider row – concrete profile (track record, size, region) without the name; the name follows in the call */}
           <div className="mt-3 flex items-center gap-3 border-t border-slate-100 pt-3 sm:mt-auto">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-slate-700">Geprüfter Anbieter</p>
-              <p className="mt-0.5 text-xs text-slate-400">Name und Unterlagen erhalten Sie mit Ihrer Anfrage</p>
+              <p className="text-sm font-semibold text-slate-700">{providerProfile ?? 'Anbieter geprüft nach 7 Kriterien'}</p>
+              <p className="mt-0.5 text-xs text-slate-400">
+                {providerProfile ? 'Geprüft nach 7 Kriterien · ' : ''}Firmenname nennen wir Ihnen im persönlichen Gespräch
+              </p>
             </div>
           </div>
         </div>

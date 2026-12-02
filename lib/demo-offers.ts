@@ -1,5 +1,6 @@
 import type { GatedOfferData, PublicOffer } from '@/lib/supabase/types'
 import type { OfferStatus } from '@/lib/offer-status'
+import { offerKey, parseOfferParam } from '@/lib/offer-ref'
 
 // Placeholder offers so the listing can be previewed locally before Supabase is set up.
 // Only used in development (see lib/offers.ts) – never rendered in production.
@@ -46,8 +47,8 @@ function galleryFor(slug: string, own: string | undefined): string[] {
 function toOffer(slug: string, d: Demo, i: number): PublicOffer & GatedOfferData {
   const catIdx = SLUGS.indexOf(slug)
   return {
-    // Stable, unique per category + position
-    id: `00000000-0000-4000-8000-${String(catIdx * 100 + i).padStart(12, '0')}`,
+    // Stable, unique per category + position – in the first block, which the speaking URLs use as key
+    id: `${String(catIdx * 100 + i).padStart(8, '0')}-0000-4000-8000-000000000000`,
     category_id: slug,
     title: d.title,
     description: d.description,
@@ -77,8 +78,13 @@ export function getDemoOffers(slug: string): PublicOffer[] {
   return (DEMO[slug] ?? []).map((d, i) => toOffer(slug, d, i))
 }
 
-export function getDemoOffer(slug: string, id: string): (PublicOffer & GatedOfferData) | null {
-  const i = (DEMO[slug] ?? []).findIndex((d, idx) => toOffer(slug, d, idx).id === id)
+export function getDemoOffer(slug: string, ref: string): (PublicOffer & GatedOfferData) | null {
+  const parsed = parseOfferParam(ref)
+  if (!parsed) return null
+  const i = (DEMO[slug] ?? []).findIndex((d, idx) => {
+    const id = toOffer(slug, d, idx).id
+    return 'uuid' in parsed ? id === parsed.uuid : offerKey(id) === parsed.key
+  })
   return i === -1 ? null : toOffer(slug, DEMO[slug][i], i)
 }
 

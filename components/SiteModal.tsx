@@ -75,7 +75,7 @@ export function SiteModal() {
       {/* Header in the hero style of the pages (same as the inquiry modal): navy, photo on the right half fading into it */}
       <div className="relative overflow-hidden bg-hero px-5 py-5 sm:px-6 sm:py-7">
         <div aria-hidden className="absolute inset-y-0 right-0 left-0 sm:left-1/2">
-          <Image src={HEADER_IMAGE.src} alt="" fill sizes="(min-width: 640px) 256px, 100vw" className="object-cover" style={{ objectPosition: HEADER_IMAGE.position }} />
+          <Image src={HEADER_IMAGE.src} alt="Unterlagen und Notizen auf einem Schreibtisch" fill sizes="(min-width: 640px) 256px, 100vw" className="object-cover" style={{ objectPosition: HEADER_IMAGE.position }} />
           <div className="absolute inset-0 bg-hero/85 sm:bg-transparent sm:bg-linear-to-r sm:from-hero sm:via-hero/50 sm:to-hero/10" />
         </div>
         <div className="relative flex items-start justify-between gap-4">
@@ -113,7 +113,7 @@ export function SiteModal() {
                 <div className="flex items-center gap-3 p-3">
                   {offer.image && (
                     // eslint-disable-next-line @next/next/no-img-element -- local or provider URLs, tiny thumbnail
-                    <img src={offer.image} alt="" className="h-14 w-20 shrink-0 rounded-lg object-cover" />
+                    <img src={offer.image} alt={offer.title} className="h-14 w-20 shrink-0 rounded-lg object-cover" />
                   )}
                   <div className="min-w-0">
                     <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-700">Sie schalten frei</p>

@@ -6,8 +6,9 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
-import { AuthNav, HeaderCtaContent, register } from './AuthNav'
-import { openInquiryAnywhere } from './InquiryModal'
+import { CONTACT } from '@/lib/site'
+import { AuthNav, fristCheckHref, HeaderCtaContent, register } from './AuthNav'
+import { PhoneLink } from './TrustBlock'
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
@@ -92,6 +93,8 @@ export function Header() {
 
         {!landing && (
         <div className="flex shrink-0 items-center gap-2">
+          {/* Being able to call builds trust, even if few do – shown once a number is set in lib/site.ts */}
+          <PhoneLink className="hidden h-12 items-center gap-2 whitespace-nowrap px-2 text-[15px] font-semibold text-white hover:text-emerald-300 xl:flex" />
           <AuthNav />
           <button
             type="button"
@@ -125,16 +128,12 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <button
-            type="button"
-            onClick={() => {
-              setMenu(false)
-              openInquiryAnywhere()
-            }}
-            className={`${register} mx-auto mt-3 flex w-full max-w-7xl justify-center sm:hidden`}
-          >
+          <Link href={fristCheckHref()} className={`${register} mx-auto mt-3 flex w-full max-w-7xl justify-center sm:hidden`}>
             <HeaderCtaContent />
-          </button>
+          </Link>
+          {CONTACT.phone && (
+            <PhoneLink className="mx-auto mt-2 flex w-full max-w-7xl items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-base font-semibold text-white ring-1 ring-white/30 hover:bg-white/5 xl:hidden" />
+          )}
         </nav>
       )}
     </header>

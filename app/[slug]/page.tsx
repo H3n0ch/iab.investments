@@ -40,6 +40,9 @@ export default async function CategoryPage({ params }: PageProps<'/[slug]'>) {
   if (!c) notFound()
 
   const offers = await getOffersForCategory(slug)
+  // Entry ticket from the live projects, so the header matches the list below (sold-out ones don't count)
+  const liveEntries = offers.filter((o) => o.status !== 'ausverkauft' && o.min_investment_cents != null).map((o) => o.min_investment_cents! / 100)
+  const minEntry = liveEntries.length ? Math.min(...liveEntries) : c.minInvestment
   // Oldest open vintage = the deadline that runs out next
   const fristYear = iabYears()[0]
   // Articles about this category first, padded with the basics
@@ -84,7 +87,7 @@ export default async function CategoryPage({ params }: PageProps<'/[slug]'>) {
           </p>
           <dl className="mt-5 flex flex-wrap gap-2">
             {[
-              ['Einstieg', `ab ${formatEuro(c.minInvestment)} netto`],
+              ['Einstieg', `ab ${formatEuro(minEntry)} netto`],
               ['Aufwand', c.effort],
               ['Geeignet für', c.goals.map((g) => GOALS.find((x) => x.value === g)!.label).join(', ')],
             ].map(([k, v]) => (

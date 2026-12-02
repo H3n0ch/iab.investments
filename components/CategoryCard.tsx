@@ -1,9 +1,16 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { formatEuro, type Category } from '@/lib/categories'
+import type { CategoryEntry } from '@/lib/offer-ref'
 
-export function CategoryCard({ category: c }: { category: Category }) {
-  const status = c.comingSoon ? 'Bald verfügbar' : c.popular ? 'Gefragt' : null
+/**
+ * `entry` (optional): numbers from the real projects. With it, „ab …“ is the lowest entry ticket of the live projects,
+ * and a category without live projects shows „Bald verfügbar“ – clicking „Projekte ansehen“ must never lead nowhere.
+ */
+export function CategoryCard({ category: c, entry }: { category: Category; entry?: CategoryEntry }) {
+  const soon = c.comingSoon || entry?.live === 0
+  const min = entry?.minEntry ?? c.minInvestment
+  const status = soon ? 'Bald verfügbar' : c.popular ? 'Gefragt' : null
 
   return (
     <Link
@@ -34,8 +41,8 @@ export function CategoryCard({ category: c }: { category: Category }) {
         {/* Details – on hover / focus */}
         <dl className="mt-4 divide-y divide-white/15 border-y border-white/15 text-[13px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
           {[
-            ['Einstieg', `ab ${formatEuro(c.minInvestment)} netto`],
-            ['IAB vorab (50 %)', `bis ${formatEuro(c.minInvestment / 2)} absetzbar`],
+            ['Einstieg', `ab ${formatEuro(min)} netto`],
+            ['IAB vorab (50 %)', `bis ${formatEuro(min / 2)} absetzbar`],
             ['Ertrag', c.yieldProfile],
             ...(c.cardFacts ?? []),
           ].map(([k, v]) => (
@@ -49,10 +56,11 @@ export function CategoryCard({ category: c }: { category: Category }) {
         {/* Footer */}
         <div className="mt-auto">
           <p className="mb-3 text-sm text-white/85 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0">
-            ab {formatEuro(c.minInvestment)} netto
+            {soon ? `typisch ab ${formatEuro(min)} netto` : `ab ${formatEuro(min)} netto`}
+            {!soon && entry && entry.live > 0 && <span className="text-white/60"> · {entry.live} {entry.live === 1 ? 'Projekt' : 'Projekte'}</span>}
           </p>
           <span className="block rounded-md bg-white px-3 py-2 text-center text-sm font-medium text-slate-900 transition-colors group-hover:bg-emerald-600 group-hover:text-white">
-            {c.comingSoon ? 'Jetzt vormerken' : 'Projekte ansehen'}
+            {soon ? 'Vormerken' : 'Projekte ansehen'}
           </span>
         </div>
       </div>

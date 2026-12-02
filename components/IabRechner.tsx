@@ -11,6 +11,7 @@ import { calcHint, computeCalc, eur, eur2, pct, type CalcParams } from '@/lib/re
 import { savingsCurve, TAX_YEARS, type TaxYear } from '@/lib/tax'
 import { track } from '@/lib/track'
 import { SavingsChart } from './rechner/SavingsChart'
+import { offerPath } from '@/lib/offer-ref'
 
 const input =
   'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 outline-none focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
@@ -375,7 +376,7 @@ function MatchingOffers({ offers, category, investment, iab }: { offers: MarketO
         <ul className="mt-4 grid gap-3 sm:grid-cols-3">
           {matches.map((o) => {
             const oc = getCategory(o.category_slug)
-            const href = `/${o.category_slug}/${o.id}`
+            const href = offerPath(o.category_slug, o)
             return (
               <li key={o.id} className="flex flex-col overflow-hidden rounded-xl border border-slate-200">
                 <Link href={href} className="block flex-1 p-3 hover:bg-slate-50">

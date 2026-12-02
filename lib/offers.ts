@@ -6,6 +6,7 @@ import { personalKeys } from '@/lib/datasheets'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { CATEGORIES } from '@/lib/categories'
 import { isFastDelivery } from '@/lib/iab'
+import { parseOfferParam } from '@/lib/offer-ref'
 
 /** Categories on the site – offers of removed categories (e.g. Wohnmobile) stay in the DB but never show */
 const SITE_SLUGS = CATEGORIES.map((c) => c.slug)
@@ -47,18 +48,21 @@ export async function getAllOffers(): Promise<MarketOffer[]> {
   }))
 }
 
-/** Public part of a single published offer (no account needed). */
-export async function getPublicOffer(slug: string, id: string): Promise<PublicOffer | null> {
-  if (useDemo) return getDemoOffer(slug, id)
-  if (!isSupabaseConfigured || !SITE_SLUGS.includes(slug) || !/^[0-9a-f-]{36}$/i.test(id)) return null
-  const supabase = createPublicClient()
-  const { data } = await supabase
+/** Public part of a single published offer (no account needed). `ref` is the URL segment: speaking slug or old UUID. */
+export async function getPublicOffer(slug: string, ref: string): Promise<PublicOffer | null> {
+  if (useDemo) return getDemoOffer(slug, ref)
+  const parsed = parseOfferParam(ref)
+  if (!isSupabaseConfigured || !SITE_SLUGS.includes(slug) || !parsed) return null
+  let query = createPublicClient()
     .from('offers')
     .select(`${PUBLIC_COLUMNS}, categories!inner(slug)`)
-    .eq('id', id)
     .eq('is_published', true)
     .eq('categories.slug', slug)
-    .maybeSingle()
+  // The key is the first UUID block – a range over the uuid column finds it without a text cast
+  query = 'uuid' in parsed
+    ? query.eq('id', parsed.uuid)
+    : query.gte('id', `${parsed.key}-0000-0000-0000-000000000000`).lte('id', `${parsed.key}-ffff-ffff-ffff-ffffffffffff`)
+  const { data } = await query.order('created_at', { ascending: true }).limit(1).maybeSingle()
   if (!data) return null
   const offer = { ...(data as unknown as PublicOffer & { categories?: unknown }) }
   delete offer.categories
@@ -207,8 +211,8 @@ export async function getPreviewOffers({ slugs, limit = 3 }: { slugs: string[]; 
 }
 
 /** Published offers for the sitemap */
-export async function getPublishedOfferPaths(): Promise<{ slug: string; id: string }[]> {
+export async function getPublishedOfferPaths(): Promise<{ slug: string; id: string; title: string }[]> {
   if (!isSupabaseConfigured) return []
-  const { data } = await createPublicClient().from('offers').select('id, categories!inner(slug)').eq('is_published', true).in('categories.slug', SITE_SLUGS)
-  return ((data ?? []) as unknown as { id: string; categories: { slug: string } }[]).map((r) => ({ slug: r.categories.slug, id: r.id }))
+  const { data } = await createPublicClient().from('offers').select('id, title, categories!inner(slug)').eq('is_published', true).in('categories.slug', SITE_SLUGS)
+  return ((data ?? []) as unknown as { id: string; title: string; categories: { slug: string } }[]).map((r) => ({ slug: r.categories.slug, id: r.id, title: r.title }))
 }

@@ -1,19 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CategoryGrid } from '@/components/CategoryGrid'
-import { DeadlineBanner } from '@/components/DeadlineBanner'
-import { GuideCards } from '@/components/GuideCards'
-import { Faq } from '@/components/Faq'
 import { OfferCard } from '@/components/OfferList'
 import { OfferSearch } from '@/components/OfferSearch'
-import { FristCta } from '@/components/FristCta'
-import { TrustBar } from '@/components/TrustBar'
-import { TrustBlock } from '@/components/TrustBlock'
-import { getCategory } from '@/lib/categories'
-import { HOME_FAQ } from '@/lib/faq'
-import { formatDeadline, iabYears } from '@/lib/iab'
+import { CATEGORIES, formatEuro, getCategory } from '@/lib/categories'
+import { daysUntilDeadline, formatDeadline, FRIST_PAGE_YEARS, fristPath, iabYears } from '@/lib/iab'
+import { categoryEntries } from '@/lib/offer-ref'
 import { getAllOffers } from '@/lib/offers'
-import { guidesBySlug } from '@/lib/wissen'
+import { ARTICLES, articlePath } from '@/lib/wissen'
 import { ldJson, organizationLd } from '@/lib/seo'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
@@ -28,15 +22,73 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 }
 
-const HERO_IMAGE = getCategory('batteriespeicher-iab')!.image!
+// Ground-mounted solar park next to a German village with church, fields and hills (supplied by the site owner)
+const HERO_IMAGE = {
+  src: '/images/photovoltaik/de-freiflaechensolar-.jpg',
+  alt: 'Freiflächen-Solarpark zwischen Feldern neben einem Dorf mit Kirche',
+  position: 'center 55%',
+}
 
-const HOW_STEPS: { t: string; d: string; tags: string[]; href?: string; cta?: string; icon: ReactNode }[] = [
+/*
+ * Portal structure (like the big marketplaces): the page shows choice instead of explaining.
+ * Hero = one promise, one proof line from the real data, the search. Then entry points per intent, tools,
+ * the investment goods as tiles, real projects, a block for professionals and a link directory.
+ * Explanations (process, deadline rules, FAQ) live on their own pages and are only linked from here.
+ */
+
+const svg = (children: ReactNode, className = 'h-7 w-7') => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden>
+    {children}
+  </svg>
+)
+
+// Line icons per investment good (the emoji in lib/categories.ts stays for other places)
+const CATEGORY_ICONS: Record<string, ReactNode> = {
+  'photovoltaik-iab': (
+    <>
+      <path d="M3 17l2.5-9h13L21 17z" />
+      <path d="M4.3 12.5h15.4M9 8l-1 9M15 8l1 9M12 17v4M8.5 21h7" />
+    </>
+  ),
+  'batteriespeicher-iab': (
+    <>
+      <rect x="6" y="4" width="12" height="17" rx="2" />
+      <path d="M10 2.5h4M12.5 9l-2 3.5h3l-2 3.5" />
+    </>
+  ),
+  'tiny-house-iab': (
+    <>
+      <path d="M3 11l9-7 9 7" />
+      <path d="M5 9.5V18h14V9.5M10 18v-4.5h4V18M3 21h18" />
+      <circle cx="7.5" cy="20" r="1" />
+      <circle cx="16.5" cy="20" r="1" />
+    </>
+  ),
+  'ladeinfrastruktur-iab': (
+    <>
+      <rect x="4" y="3" width="10" height="18" rx="2" />
+      <path d="M2.5 21h13M14 9h2.5a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-2-2M9.5 7.5l-2 3.5h3l-2 3.5" />
+    </>
+  ),
+  'mietcontainer-iab': (
+    <>
+      <rect x="2.5" y="6" width="19" height="12" rx="1" />
+      <path d="M6.5 9v6M10 9v6M14 9v6M17.5 9v6" />
+    </>
+  ),
+  'werbeflaechen-iab': (
+    <>
+      <rect x="3" y="3.5" width="18" height="12" rx="1.5" />
+      <path d="M12 15.5V21M8 21h8M7 7.5h6M7 10.5h10" />
+    </>
+  ),
+}
+
+const TOOLS: { t: string; d: string; href: string; icon: ReactNode }[] = [
   {
-    t: 'Frist prüfen',
-    d: 'Frist-Check oder IAB-Rechner: Sie sehen, bis wann und wie viel Sie investieren müssen.',
-    tags: ['Sofort-Ergebnis'],
-    href: '/iab-rechner',
-    cta: 'Zum IAB-Rechner',
+    t: 'Frist-Check',
+    d: 'In 30 Sekunden sehen, bis wann Sie investieren müssen',
+    href: '', // set at render time (current vintage)
     icon: (
       <>
         <rect x="3" y="4.5" width="18" height="16" rx="2.5" />
@@ -45,247 +97,339 @@ const HOW_STEPS: { t: string; d: string; tags: string[]; href?: string; cta?: st
     ),
   },
   {
-    t: 'Unterlagen anfordern',
-    d: 'Ein kurzes Formular, kein Passwort. Projektdetails sehen Sie sofort, Kalkulation und Unterlagen folgen.',
-    tags: ['Kein Passwort'],
-    href: '/angebote',
-    cta: 'Projekte ansehen',
+    t: 'IAB-Rechner',
+    d: 'Steuerersparnis und Investitionsbetrag berechnen',
+    href: '/iab-rechner',
     icon: (
       <>
-        <path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7.5z" />
-        <path d="M14 2.5v5h5M9 13h6M9 17h4" />
+        <rect x="5" y="2.5" width="14" height="19" rx="2" />
+        <path d="M8 6.5h8M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5" />
       </>
     ),
   },
   {
-    t: 'Persönlicher Rückruf',
-    d: 'Wir melden uns und stellen den Kontakt zum passenden Anbieter her, kostenlos und unverbindlich.',
-    tags: ['Kostenlos', 'Unverbindlich'],
+    t: 'IAB auflösen?',
+    d: 'Was passiert, wenn Sie nicht investieren, und die Alternativen',
+    href: '/iab-aufloesen',
     icon: (
-      <path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" />
+      <>
+        <path d="M12 3l9.5 17h-19z" />
+        <path d="M12 10v4.5M12 17.5h.01" />
+      </>
     ),
   },
 ]
 
+const CHECKS = ['Alle Preise netto', 'Geprüfte Anbieter', 'Kostenlos und unverbindlich']
+
+const pill =
+  'inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-200'
+
 export default async function Home() {
   const years = iabYears()
-  const latest = (await getAllOffers())
-    // Sold-out projects stay online as references, but are not "new"
+  const fristHref = fristPath(years[0])
+  const all = await getAllOffers()
+  const entries = categoryEntries(all)
+
+  // Proof line from the real projects, never hand-typed: number of investable projects, categories, lowest ticket
+  // Only categories whose tile is live – comingSoon ones show „Bald verfügbar“ and must not inflate the numbers
+  const liveEntries = Object.entries(entries)
+    .filter(([slug, e]) => e.live > 0 && !getCategory(slug)?.comingSoon)
+    .map(([, e]) => e)
+  const liveTotal = liveEntries.reduce((n, e) => n + e.live, 0)
+  const liveCats = liveEntries.length
+  const minTicket = liveEntries.reduce<number | null>(
+    (m, e) => (e.minEntry == null ? m : m == null ? e.minEntry : Math.min(m, e.minEntry)),
+    null
+  )
+
+  // Featured projects: one per category, so the section shows the range of options instead of three look-alikes.
+  // Within a category the most concrete one wins: investable, with a region, with own photos.
+  const score = (o: (typeof all)[number]) =>
+    (o.status === 'aktiv' ? 4 : 0) + (o.location ? 2 : 0) + Math.min(o.gallery?.length ?? 0, 3) * 0.5 + (o.image_url ? 0.5 : 0)
+  const featured = [...all]
+    // Sold-out projects stay online as references, but are not promoted
     .filter((o) => o.status !== 'ausverkauft')
+    .sort((a, b) => score(b) - score(a))
+    .filter((o, i, arr) => arr.findIndex((x) => x.category_slug === o.category_slug) === i)
     .map((o) => ({ offer: o, category: getCategory(o.category_slug) }))
     // Categories still under review are not promoted on the home page
     .filter((x): x is { offer: typeof x.offer; category: NonNullable<typeof x.category> } => Boolean(x.category && !x.category.comingSoon))
     .slice(0, 3)
 
+  const days = daysUntilDeadline(years[0])
+  const tools = TOOLS.map((t) => (t.href ? t : { ...t, href: fristHref }))
+
   return (
     <>
-      {/* Hero: full-height photos, header floating on top, slogan, glass subline, search */}
+      {/* Hero: photo, one promise, one proof line, the search – nothing else */}
       {/* No overflow-hidden on the section: the search dropdowns must be able to extend below the hero */}
-      <section className="hero-under-header relative z-10 flex min-h-svh flex-col bg-slate-800">
-        {/* One full-bleed photo, no colour filter – only a light neutral shade at the top (header) and behind the text */}
+      <section className="hero-under-header relative z-10 flex min-h-140 flex-col bg-slate-800 sm:min-h-[68svh]">
         <div aria-hidden className="absolute inset-0 overflow-hidden">
           <Image
             src={HERO_IMAGE.src}
-            alt=""
+            alt={HERO_IMAGE.alt}
             fill
             priority
             sizes="100vw"
             className="object-cover"
             style={{ objectPosition: HERO_IMAGE.position }}
           />
-          <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/10 to-black/25" />
+          <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/15 to-black/30" />
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-12 text-center">
-          <DeadlineBanner />
-          <h1 className="mt-6 text-balance text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-white [text-shadow:0_2px_6px_rgba(0,0,0,.35),0_10px_36px_rgba(0,0,0,.35)]">
+        <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 pb-12 pt-28 text-center">
+          <h1 className="text-balance text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-white [text-shadow:0_2px_6px_rgba(0,0,0,.35),0_10px_36px_rgba(0,0,0,.35)]">
             Investieren statt abführen.
           </h1>
-          {/* Exactly two lines from sm up: one sentence per line */}
-          <div className="mt-4 max-w-full text-balance rounded-[14px] bg-[rgb(9_24_38/0.42)] px-[18px] py-2.5 shadow-[0_10px_30px_-14px_rgba(0,0,0,.5)] ring-1 ring-white/15 backdrop-blur-[10px]">
-            <p className="text-[clamp(15px,1.15vw,17px)] font-medium leading-normal text-white sm:whitespace-nowrap">Ratgeber und geprüfte Projekte für Ihren Investitionsabzugsbetrag.</p>
-            <p className="mt-1 text-sm text-slate-300 sm:whitespace-nowrap">Von PV über Batteriespeicher bis zum Tiny House.</p>
+          <p className="mt-3 text-balance text-[clamp(16px,1.3vw,19px)] font-medium text-white [text-shadow:0_1px_6px_rgba(0,0,0,.5)]">
+            {liveTotal > 0
+              ? `${liveTotal} geprüfte ${liveTotal === 1 ? 'Projekt' : 'Projekte'} in ${liveCats} ${liveCats === 1 ? 'Kategorie' : 'Kategorien'} für Ihren IAB${minTicket != null ? `, ab ${formatEuro(minTicket)}` : ''}.`
+              : 'Geprüfte Projekte für Ihren Investitionsabzugsbetrag.'}
+          </p>
+          <OfferSearch className="mt-8 w-full text-left" />
+        </div>
+      </section>
+
+      {/* Entry points per intent – every visitor type gets its own door */}
+      <nav aria-label="Schnelleinstiege" className="border-b border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-4 sm:flex-wrap sm:justify-center">
+          <Link href={fristHref} className={pill}>
+            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">kostenlos</span>
+            Frist prüfen
+          </Link>
+          <Link href="/iab-rechner" className={pill}>IAB berechnen</Link>
+          <Link href="/angebote" className={pill}>Alle Projekte</Link>
+          <Link href="/iab-aufloesen" className={pill}>IAB auflösen</Link>
+          <Link href="/solarpark-flaeche-verpachten" className={pill}>Fläche verpachten</Link>
+          <Link href="/steuerberater" className={pill}>Für Steuerberater</Link>
+          <span aria-hidden className="mx-1 hidden w-px self-stretch bg-slate-200 sm:block" />
+          <Link href="/login" className={pill}>Meine Anfragen</Link>
+        </div>
+      </nav>
+
+      {/* Deadline strip – the one urgent message, in the place where portals put their campaign banner */}
+      {days > 0 && (
+        <Link href={fristHref} className="group block bg-slate-800 text-white">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-center gap-x-4 gap-y-1 px-4 py-4 text-center sm:flex-row">
+            <p className="text-[15px]">
+              IAB aus {years[0]} läuft am <strong className="text-amber-300">{formatDeadline(years[0])}</strong> aus, noch{' '}
+              <strong>{days} {days === 1 ? 'Tag' : 'Tage'}</strong>.
+            </p>
+            <span className="rounded-full bg-emerald-600 px-4 py-1.5 text-sm font-semibold transition-colors group-hover:bg-emerald-500">
+              Frist-Check starten →
+            </span>
           </div>
-          <OfferSearch className="mt-[clamp(28px,4vh,44px)] w-full text-left" />
-        </div>
+        </Link>
+      )}
 
-        <a
-          href="#kategorien"
-          aria-label="Weiter nach unten"
-          className="relative mx-auto mb-6 flex h-11 w-11 items-center justify-center rounded-full bg-slate-900/50 text-white ring-1 ring-white/30 backdrop-blur transition-colors hover:bg-slate-900/70"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-5 w-5" aria-hidden>
-            <path d="M6 9l6 6 6-6" />
-          </svg>
-        </a>
+      {/* Tools */}
+      <section className="mx-auto max-w-5xl px-4 pt-16">
+        <div className="text-center">
+          <h2 className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Wenn die Frist näher rückt</h2>
+          <p className="mt-2 text-slate-600">Die Werkzeuge, um Ihren IAB rechtzeitig und richtig zu nutzen.</p>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {tools.map((t) => (
+            <Link key={t.t} href={t.href} className="group rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-slate-400">
+              <span className="text-slate-700">{svg(t.icon)}</span>
+              <p className="mt-3 font-semibold text-slate-900 group-hover:text-emerald-700">{t.t}</p>
+              <p className="mt-0.5 text-[13px] text-slate-500">{t.d}</p>
+            </Link>
+          ))}
+        </div>
       </section>
 
-      <TrustBar />
+      {/* Investment goods as plain tiles (like "Haus / Wohnung / Grundstück") */}
+      <section id="kategorien" className="mx-auto max-w-5xl scroll-mt-20 px-4 pt-20">
+        <div className="text-center">
+          <span className="rounded bg-emerald-100 px-2 py-1 text-sm font-medium text-emerald-800">Bewegliche Wirtschaftsgüter</span>
+          <h2 className="mt-3 text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Jetzt Investitionsgut wählen</h2>
+        </div>
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          {CATEGORIES.map((c) => {
+            const e = entries[c.slug]
+            const soon = c.comingSoon || !e?.live
+            return (
+              <Link
+                key={c.slug}
+                href={`/${c.slug}`}
+                className="group flex flex-col items-center rounded-lg border border-slate-200 bg-white px-3 py-5 text-center transition-colors hover:border-slate-400"
+              >
+                <span className="text-slate-700 group-hover:text-emerald-700">{svg(CATEGORY_ICONS[c.slug] ?? <circle cx="12" cy="12" r="8" />, 'h-8 w-8')}</span>
+                <span className="mt-3 text-sm font-semibold leading-tight text-slate-900">{c.name}</span>
+                <span className="mt-1 text-xs text-slate-500">
+                  {soon ? 'Bald verfügbar' : `${e.live} ${e.live === 1 ? 'Projekt' : 'Projekte'}${e.minEntry != null ? ` · ab ${formatEuro(e.minEntry)}` : ''}`}
+                </span>
+              </Link>
+            )
+          })}
+        </div>
+        <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-slate-600">
+          {CHECKS.map((c) => (
+            <li key={c} className="flex items-center gap-2">
+              {svg(<path d="M5 12.5l4.5 4.5L19 7.5" />, 'h-4 w-4 text-slate-900')}
+              {c}
+            </li>
+          ))}
+        </ul>
+      </section>
 
-      {/* Current projects: one tile per category – no mixed offer list */}
-      <section id="kategorien" className="mx-auto max-w-6xl scroll-mt-14 px-4 py-14">
+      {/* Photo tiles per category with goal/budget filters (kept on purpose next to the icon tiles above) */}
+      <section id="projekte" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-20">
         <div className="mb-6">
-          <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Aktuelle Projekte</h2>
-          <p className="mt-2 text-slate-500">Wählen Sie ein Investitionsgut und sehen Sie reale Projekte unserer Anbieter. Alle Preise netto.</p>
+          <h2 className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Aktuelle Projekte auf dem Marktplatz</h2>
+          <p className="mt-1 text-slate-600">Wählen Sie ein Investitionsgut und sehen Sie reale Projekte unserer Anbieter. Alle Preise netto.</p>
         </div>
-        <CategoryGrid />
+        <CategoryGrid entries={entries} />
       </section>
 
-      {/* Newest offers with locked details – details come with the free inquiry */}
-      {latest.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 pb-14">
+      {/* Real projects – the inventory */}
+      {featured.length > 0 && (
+        <section className="mx-auto max-w-5xl px-4 pt-20">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Neueste Projekte</h2>
-              <p className="mt-2 text-slate-500">Frisch eingetroffen. Alle Preise netto.</p>
+              <h2 className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Ausgewählte Projekte</h2>
+              <p className="mt-1 text-slate-600">Je ein Projekt aus verschiedenen Kategorien. Alle Preise netto.</p>
             </div>
             <Link href="/angebote" className="font-semibold text-emerald-700 hover:underline">Alle Projekte →</Link>
           </div>
           <div className="space-y-4">
-            {latest.map(({ offer, category }) => (
+            {featured.map(({ offer, category }) => (
               <OfferCard key={offer.id} offer={offer} category={category} />
             ))}
           </div>
         </section>
       )}
 
-      <section className="mx-auto max-w-6xl space-y-6 px-4 pb-14">
-        <FristCta />
-        <TrustBlock />
-      </section>
-
-
-      {/* How it works */}
-      <section className="relative overflow-hidden border-y border-slate-200 bg-linear-to-b from-white to-emerald-50/60">
-        {/* Soft background glow */}
-        <div aria-hidden className="pointer-events-none absolute -top-32 left-1/2 h-72 w-2xl -translate-x-1/2 rounded-full bg-emerald-200/30 blur-3xl" />
-
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-20">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-700">In drei Schritten</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">So funktioniert&apos;s</h2>
-              <p className="mt-2 text-slate-500">Von der Frist bis zum passenden Anbieter, ohne Konto und ohne Kosten.</p>
-            </div>
-            <Link href="/so-funktionierts" className="font-semibold text-emerald-700 hover:underline">
-              Mehr zum Ablauf, zu Kosten und Datenschutz →
+      {/* Both sides of the market: landowners looking for solar developers, and IAB investors */}
+      <section className="mx-auto max-w-5xl px-4 pt-20">
+        <div className="grid items-center gap-8 rounded-lg bg-stone-50 p-6 sm:p-10 lg:grid-cols-[1fr_1.5fr]">
+          <div>
+            <h2 className="text-3xl font-light leading-tight tracking-tight text-slate-900">
+              Jede <strong className="font-bold">Fläche:</strong>
+              <br />
+              <span className="underline decoration-emerald-500 decoration-2 underline-offset-[6px]">zählt</span>
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+              Ohne Flächen keine Solarparks, ohne Investoren keine Finanzierung. Wir machen beide Seiten sichtbar: Eigentümer finden
+              Projektierer und Solarteure, Unternehmer finden Projekte für ihren IAB.
+              <strong className="mt-1 block text-slate-900">Flächen. Projekte. Investoren. An einem Ort.</strong>
+            </p>
+            <Link
+              href="/solarpark-flaeche-verpachten"
+              className="mt-5 inline-block rounded-full bg-slate-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-700"
+            >
+              Fläche kostenlos prüfen lassen
             </Link>
           </div>
-
-          <ol className="relative mt-12 grid gap-5 md:grid-cols-3 md:gap-10">
-            {/* Connecting line between the cards at mid-height (desktop); the opaque cards hide it, so it only shows in the gaps */}
-            <div aria-hidden className="absolute left-[16.66%] right-[16.66%] top-[calc(50%+0.875rem)] hidden border-t-2 border-dashed border-emerald-300 md:block" />
-
-            {HOW_STEPS.map((s, i) => (
-              <li
-                key={s.t}
-                className="group relative flex flex-col rounded-2xl border border-slate-200 bg-white p-6 pt-0 shadow-[0_1px_2px_rgba(15,23,42,.04)] transition duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-[0_18px_40px_-20px_rgba(5,150,105,.35)] md:mt-7"
+          <div className="grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                tag: 'Flächen-Netzwerk',
+                t: 'Sie haben Acker, Grünland oder Brache? Wir stellen Ihre Fläche Solarpark-Projektierern vor.',
+                href: '/solarpark-flaeche-verpachten',
+                img: '/images/photovoltaik/photovoltaik1.jpg',
+                pos: 'center',
+              },
+              {
+                tag: 'Für Investoren',
+                t: 'Sie haben einen IAB? Investieren Sie in Solarparks, die auf solchen Flächen entstehen.',
+                href: '/photovoltaik-iab',
+                img: '/images/anfrage.jpg',
+                pos: 'center 70%',
+              },
+            ].map((b) => (
+              <Link
+                key={b.href}
+                href={b.href}
+                className="group relative flex aspect-4/5 flex-col justify-between overflow-hidden rounded-2xl bg-slate-800 p-4 text-white shadow-[0_18px_40px_-18px_rgba(15,23,42,.6)] transition-transform hover:-translate-y-0.5 sm:aspect-auto sm:min-h-64"
               >
-                {/* Large watermark numeral */}
-                <span aria-hidden className="pointer-events-none absolute bottom-2 right-4 select-none text-[88px] font-black leading-none text-slate-100 transition-colors duration-300 group-hover:text-emerald-50">
-                  {i + 1}
+                <Image src={b.img} alt="" fill sizes="(min-width: 640px) 300px, 100vw" className="object-cover" style={{ objectPosition: b.pos }} />
+                <span aria-hidden className="absolute inset-0 bg-linear-to-b from-slate-950/30 via-slate-950/20 to-slate-950/85" />
+                <span className="relative self-start rounded-full bg-white/85 px-3 py-1 text-xs font-semibold text-slate-900">{b.tag}</span>
+                <span className="relative flex items-end justify-between gap-3 text-sm font-medium leading-snug">
+                  {b.t}
+                  {svg(<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />, 'h-5 w-5 shrink-0')}
                 </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-                <span className="relative z-10 -mt-7 flex h-14 w-14 items-center justify-center self-start rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/30 ring-4 ring-white transition-transform duration-300 group-hover:scale-105 md:self-center">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6" aria-hidden>
-                    {s.icon}
-                  </svg>
-                </span>
-
-                <div className="relative mt-5 flex-1 md:text-center">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Schritt {i + 1}</p>
-                  <h3 className="mt-1 text-lg font-semibold text-slate-900">{s.t}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-500">{s.d}</p>
-                </div>
-
-                <div className="relative mt-5 flex flex-wrap items-center gap-2 md:justify-center">
-                  {s.tags.map((tag) => (
-                    <span key={tag} className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                {s.href && (
-                  <Link href={s.href} className="relative mt-4 text-sm font-semibold text-emerald-700 hover:underline md:text-center">
-                    {s.cta} →
-                  </Link>
-                )}
+      {/* Link directory – shows the breadth of the portal, and every page is one click from home */}
+      <section aria-label="Alle Themen" className="mx-auto max-w-5xl px-4 pt-20 text-sm">
+        <details open className="group/d">
+          <summary className="cursor-pointer list-none font-semibold text-slate-900">
+            Investitionsgüter und Rechner <span className="inline-block transition-transform group-open/d:rotate-180">⌄</span>
+          </summary>
+          <div className="mt-4 grid gap-6 sm:grid-cols-3 lg:grid-cols-4">
+            <LinkCol title="Projekte" links={[...CATEGORIES.map((c) => ({ href: `/${c.slug}`, label: c.name })), { href: '/angebote', label: 'Alle Projekte' }]} />
+            <LinkCol
+              title="Rechner"
+              links={[
+                { href: '/iab-rechner', label: 'IAB-Rechner' },
+                ...CATEGORIES.map((c) => ({ href: `/iab-rechner/${c.slug.replace(/-iab$/, '')}`, label: `IAB-Rechner ${c.name}` })),
+                { href: '/afa-rechner', label: 'AfA-Rechner' },
+              ]}
+            />
+            <LinkCol
+              title="IAB-Frist"
+              links={[
+                ...FRIST_PAGE_YEARS.map((y) => ({ href: fristPath(y), label: `IAB ${y}: Frist bis ${formatDeadline(y)}` })),
+                { href: '/ratgeber/iab-frist', label: 'IAB-Frist erklärt' },
+                { href: '/iab-aufloesen', label: 'IAB auflösen' },
+              ]}
+            />
+            <LinkCol
+              title="Service"
+              links={[
+                { href: '/so-funktionierts', label: "So funktioniert's" },
+                { href: '/ratgeber/iab-faq', label: 'Häufige Fragen' },
+                { href: '/solarpark-flaeche-verpachten', label: 'Fläche verpachten' },
+                { href: '/steuerberater', label: 'Für Steuerberater' },
+                { href: '/anbieter', label: 'Für Anbieter' },
+                { href: '/ueber-uns', label: 'Über uns' },
+              ]}
+            />
+          </div>
+        </details>
+        <details className="group/d mt-8">
+          <summary className="cursor-pointer list-none font-semibold text-slate-900">
+            IAB-Ratgeber <span className="inline-block transition-transform group-open/d:rotate-180">⌄</span>
+          </summary>
+          <ul className="mt-4 grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
+            {ARTICLES.map((a) => (
+              <li key={a.slug}>
+                <Link href={articlePath(a)} className="text-slate-600 hover:text-emerald-700 hover:underline">{a.title}</Link>
               </li>
             ))}
-          </ol>
-        </div>
+            <li>
+              <Link href="/ratgeber" className="font-semibold text-emerald-700 hover:underline">Alle Ratgeber →</Link>
+            </li>
+          </ul>
+        </details>
       </section>
 
-      {/* Deadline explainer */}
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <div className="grid gap-8 rounded-3xl bg-slate-800 p-6 text-white sm:p-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight">Die IAB-Frist kurz erklärt</h2>
-            <p className="mt-3 text-slate-300">
-              Ein Investitionsabzugsbetrag muss bis zum Ende des dritten auf seine Bildung folgenden Wirtschaftsjahres
-              investiert werden. Sonst wird er rückwirkend aufgelöst, und es fallen Nachzahlungszinsen an.
-            </p>
-            <Link href="/ratgeber/iab-frist" className="mt-5 inline-block font-semibold text-emerald-400 hover:underline">
-              Zum Ratgeber →
-            </Link>
-          </div>
-          <table className="w-full self-center text-sm">
-            <thead>
-              <tr className="text-left text-slate-400">
-                <th className="pb-2 font-medium">IAB gebildet für</th>
-                <th className="pb-2 font-medium">Investieren bis</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/10">
-              {years.map((y, i) => (
-                <tr key={y}>
-                  <td className="py-2.5">Wirtschaftsjahr {y}</td>
-                  <td className={`py-2.5 font-semibold ${i === 0 ? 'text-amber-300' : ''}`}>{formatDeadline(y)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* Tax advisor partner programme */}
-      <section className="mx-auto max-w-6xl px-4 pb-14">
-        <div className="grid items-center gap-6 rounded-3xl border border-emerald-200 bg-emerald-50 p-6 sm:p-8 lg:grid-cols-[1fr_auto]">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Für Steuerberater</p>
-            <h2 className="mt-1 text-2xl font-bold tracking-tight text-slate-900">Ihre Mandanten fragen: „Was soll ich mit dem IAB kaufen?“</h2>
-            <p className="mt-2 max-w-2xl text-slate-600">
-              Geben Sie ihnen mit unserem kostenlosen Partnerprogramm einen Marktüberblick über bewegliche Wirtschaftsgüter. Die
-              steuerliche Beurteilung bleibt bei Ihnen, wir stellen nur den Kontakt zu Anbietern her.
-            </p>
-          </div>
-          <Link href="/steuerberater" className="justify-self-start rounded-lg bg-emerald-600 px-5 py-2.5 font-semibold text-white hover:bg-emerald-500">
-            Partner werden →
-          </Link>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-4 pb-14">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900">IAB-Wissen</h2>
-            <p className="mt-2 text-slate-500">Regeln, Fristen und Fallstricke verständlich erklärt.</p>
-          </div>
-          <Link href="/ratgeber" className="font-semibold text-emerald-700 hover:underline">Alle Ratgeber →</Link>
-        </div>
-        <GuideCards guides={guidesBySlug(['investitionsabzugsbetrag', 'sonderabschreibung-7g', 'iab-direktinvestment-betreibermodell'])} />
-      </section>
-
-      <section className="mx-auto max-w-3xl px-4 pb-6">
-        <h2 className="mb-6 text-2xl font-bold tracking-tight text-slate-900">Häufige Fragen</h2>
-        <Faq items={HOME_FAQ} />
-        <Link href="/ratgeber/iab-faq" className="mt-4 inline-block font-semibold text-emerald-700 hover:underline">
-          Alle Fragen zum IAB →
-        </Link>
-      </section>
       {organizationLd().map((d, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(d) }} />
       ))}
     </>
+  )
+}
+
+function LinkCol({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+  return (
+    <div>
+      <p className="font-medium text-emerald-700">{title}</p>
+      <ul className="mt-1.5 space-y-1">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href} className="text-slate-600 hover:text-slate-900 hover:underline">{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }

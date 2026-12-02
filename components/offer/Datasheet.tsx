@@ -1,4 +1,4 @@
-import { getDatasheet } from '@/lib/datasheets'
+import { getDatasheet, OVERVIEW_KEYS } from '@/lib/datasheets'
 import type { OfferFact } from '@/lib/supabase/types'
 import { LockButton } from './LockButton'
 
@@ -23,7 +23,8 @@ export function Datasheet({
   unlocked: boolean
 }) {
   const sheet = getDatasheet(categorySlug) ?? []
-  const used = new Set<string>()
+  // Overview fields have their own box above the description (app/[slug]/[id]/page.tsx)
+  const used = new Set<string>(OVERVIEW_KEYS)
   const sections: { title: string; rows: Row[] }[] = [
     { title: 'Eckdaten', rows: basics.map(([label, value]) => ({ label, value, locked: false })) },
   ]

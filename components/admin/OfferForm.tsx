@@ -5,7 +5,7 @@ import { useState } from 'react'
 import { createOffer, updateOffer } from '@/lib/actions/admin'
 import { CATEGORIES } from '@/lib/categories'
 import { COUNTRIES } from '@/lib/countries'
-import { getDatasheet } from '@/lib/datasheets'
+import { getDatasheet, OVERVIEW } from '@/lib/datasheets'
 import { OFFER_STATUS, OFFER_STATUSES } from '@/lib/offer-status'
 import type { Offer } from '@/lib/supabase/types'
 
@@ -22,7 +22,7 @@ export function OfferForm({ offer }: { offer?: EditableOffer }) {
   const all = [...(offer?.public_facts ?? []), ...(offer?.facts ?? [])]
   const valueOf = (key: string) => all.find((f) => f.key === key)?.value ?? ''
   // Free-form facts (no data sheet key) stay editable as text
-  const freeFacts = (offer?.facts ?? []).filter((f) => !f.key || !sheet?.some((s) => s.fields.some((x) => x.key === f.key)))
+  const freeFacts = (offer?.facts ?? []).filter((f) => !f.key || ![OVERVIEW, ...(sheet ?? [])].some((s) => s.fields.some((x) => x.key === f.key)))
   const action = offer ? updateOffer.bind(null, offer.id) : createOffer
 
   return (
@@ -85,6 +85,20 @@ export function OfferForm({ offer }: { offer?: EditableOffer }) {
         placeholder="Weitere Bild-URLs für die Galerie (eine pro Zeile, öffentlich)"
         className={`${input} sm:col-span-2`}
       />
+
+      {/* Overview: same rough public figures for every category, shown above the description */}
+      <fieldset className="grid gap-3 rounded-xl border border-emerald-200 bg-emerald-50/40 p-3 sm:col-span-2 sm:grid-cols-2">
+        <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-emerald-700">Auf einen Blick · öffentlich, nur Spannen</legend>
+        {OVERVIEW.fields.map((f) => (
+          <label key={`${category}-${f.key}`} className={`block ${f.key === 'anbieter_profil' ? 'sm:col-span-2' : ''}`}>
+            <span className="mb-1 block text-xs font-medium text-slate-600">{f.label}</span>
+            <input name={`ds_${f.key}`} defaultValue={valueOf(f.key)} placeholder={f.placeholder} className={input} />
+          </label>
+        ))}
+        <p className="text-[11px] leading-snug text-slate-500 sm:col-span-2">
+          Kein Firmenname im Anbieterprofil. Leer gelassene Felder zeigen die typischen Werte der Kategorie oder „mit Ihrer Anfrage“.
+        </p>
+      </fieldset>
 
       {sheet ? (
         sheet.map((s) => (

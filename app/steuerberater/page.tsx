@@ -45,7 +45,7 @@ export default function SteuerberaterPage() {
     <>
       <section className="hero-under-header relative overflow-hidden bg-linear-to-br from-hero to-hero-2">
         <div aria-hidden className="absolute inset-0">
-          <Image src="/images/photovoltaik/photovoltaik1.jpg" alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: 'center 55%' }} />
+          <Image src="/images/Partner-Partnerprogramm-Header1370x400px.jpg" alt="Steuerberater im Gespräch mit Mandanten" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '70% center' }} />
           {/* Mobile: even navy veil. md+: solid behind the text, opening up to the right */}
           <div className="absolute inset-0 bg-hero/85 md:bg-transparent md:bg-linear-to-r md:from-hero md:via-hero/85 md:to-hero/40" />
         </div>

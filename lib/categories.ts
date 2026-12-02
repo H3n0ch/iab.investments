@@ -22,6 +22,11 @@ export type Category = {
   comingSoon?: boolean
   /** Realistic example for comingSoon categories – always labelled „Beispiel“, never presented as a real offer */
   sampleProject?: { title: string; location: string; text: string; facts: [string, string][] }
+  /**
+   * Typical values for the „Auf einen Blick“ box on offer pages when the offer has no own value. Only statements the
+   * site already makes in its FAQ and tiles – shown with the tag „typisch“, never as the offer's own figure.
+   */
+  typical?: { rendite?: string; laufzeit?: string; betrieb?: string; kosten?: string }
   /** Prominent risk note on the category page */
   riskNote?: string
   seoTitle: string
@@ -40,6 +45,7 @@ export const GOALS: { value: Goal; label: string; hint: string }[] = [
 export const CATEGORIES: Category[] = [
   {
     slug: 'batteriespeicher-iab',
+    typical: { laufzeit: 'Lebensdauer meist 10–15 Jahre (6.000+ Zyklen)', betrieb: 'Vermarkter übernimmt Stromhandel und Netzdienstleistungen' },
     popular: true,
     name: 'Batteriespeicher',
     short: 'Großspeicher-Anteile oder Gewerbespeicher für den eigenen Betrieb',
@@ -90,6 +96,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'photovoltaik-iab',
+    typical: { laufzeit: 'Nutzungsdauer 20 Jahre lt. AfA-Tabelle', betrieb: 'In der Regel übernimmt der Anbieter Betrieb, Versicherung und Vermarktung' },
     popular: true,
     name: 'PV-Direktinvestment',
     short: 'Eigene Module in einem professionell betriebenen Solarpark',
@@ -136,6 +143,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'tiny-house-iab',
+    typical: { rendite: 'häufig 4–7 % p.a. lt. Anbietern', betrieb: 'Betreiber übernimmt Vermietung, Reinigung und Instandhaltung', kosten: 'Provision des Betreibers, Höhe laut Betreibervertrag' },
     name: 'Mobile Tiny Houses',
     short: 'Tiny Houses auf Rädern zur Vermietung an Feriengäste oder Arbeitskräfte',
     icon: '🏡',
@@ -181,6 +189,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'ladeinfrastruktur-iab',
+    typical: { betrieb: 'Eigennutzung oder Betrieb und Abrechnung durch einen Dienstleister' },
     name: 'Ladeinfrastruktur',
     short: 'Wallboxen und Schnellladesäulen für Flotte, Kunden oder öffentliches Laden',
     icon: '⚡',
@@ -218,6 +227,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'mietcontainer-iab',
+    typical: { laufzeit: 'Nutzungsdauer oft 15 Jahre und länger', betrieb: 'Vermieter nimmt die Container in seinen Vermietpool auf', kosten: 'Verwaltungsgebühr des Vermieters' },
     name: 'Container & Modulräume',
     short: 'Büro-, Lager- und Sanitärcontainer zur Vermietung über Betreiber',
     icon: '📦',
@@ -255,6 +265,7 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'werbeflaechen-iab',
+    typical: { betrieb: 'Vermarkter verkauft die Werbezeiten, oft programmatisch' },
     name: 'Digitale Werbeflächen',
     short: 'LED-Screens an frequenzstarken Standorten mit Vermarktung durch Betreiber',
     icon: '📺',

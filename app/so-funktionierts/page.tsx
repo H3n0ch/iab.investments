@@ -45,7 +45,7 @@ export default function SoFunktioniertsPage() {
     <>
       <section className="hero-under-header relative overflow-hidden bg-linear-to-br from-hero to-hero-2">
         <div aria-hidden className="absolute inset-0">
-          <Image src="/images/anfrage.jpg" alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: 'center 65%' }} />
+          <Image src="/images/anfrage.jpg" alt="Unterlagen und Notizen auf einem Schreibtisch" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: 'center 65%' }} />
           {/* Mobile: even navy veil. md+: solid behind the text, opening up to the right */}
           <div className="absolute inset-0 bg-hero/85 md:bg-transparent md:bg-linear-to-r md:from-hero md:via-hero/85 md:to-hero/40" />
         </div>

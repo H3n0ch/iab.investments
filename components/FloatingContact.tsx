@@ -7,8 +7,8 @@ import { openModal } from './SiteModal'
 
 // Other audiences (admin, providers, tax advisors) or pages that are forms themselves
 const HIDDEN_PREFIXES = ['/admin', '/login', '/registrieren', '/passwort', '/anbieter', '/steuerberater', '/anfrage']
-/** Offer detail page: /<kategorie>/<uuid> */
-const OFFER_PAGE = /^\/[a-z0-9-]+\/[0-9a-f-]{36}$/
+/** Offer detail page: /<kategorie>/<title-slug>-<8 hex key> (old links: /<kategorie>/<uuid>) */
+const OFFER_PAGE = /^\/[a-z0-9-]+-iab\/(?:[a-z0-9-]+-)?[0-9a-f]{8}(?:-[0-9a-f-]{27})?$/
 
 type Target = { path: string; kind: 'projekte' | 'anfrage'; inView: boolean }
 
@@ -68,7 +68,7 @@ export function FloatingContact() {
     <button
       type="button"
       onClick={() => openModal('contact')}
-      aria-label="Fragen? Kontakt aufnehmen"
+      aria-label="Fragen? Kontakt aufnehmen, Antwort innerhalb von 24 Stunden"
       className="group animate-fade-up print:hidden fixed bottom-4 right-4 z-30 flex items-center gap-3 rounded-full bg-hero p-1.5 text-white shadow-xl shadow-slate-900/30 ring-1 ring-white/10 transition-all hover:-translate-y-0.5 hover:bg-hero-2 sm:bottom-6 sm:right-6 sm:pr-5"
     >
       <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-600 transition-colors group-hover:bg-emerald-500">
@@ -77,11 +77,10 @@ export function FloatingContact() {
           <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z" />
           <path d="M8.5 10.5h7M8.5 13.5h4.5" />
         </svg>
-        <span aria-hidden className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-hero bg-emerald-300" />
       </span>
       <span className="hidden text-left leading-tight sm:block">
-        <span className="block text-[11px] font-medium uppercase tracking-wide text-emerald-300">Fragen?</span>
-        <span className="block text-sm font-bold">Wir helfen Ihnen weiter</span>
+        <span className="block text-sm font-bold">Fragen? Schreiben Sie uns</span>
+        <span className="block text-[11px] font-medium text-emerald-300">Antwort innerhalb von 24 h</span>
       </span>
     </button>
   )

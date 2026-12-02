@@ -26,7 +26,7 @@ export function CalcHero({
   /** light: friendly green-tinted background; the header then stays solid (no .hero-under-header) */
   tone?: 'dark' | 'light'
   /** Optional background photo (dark tone only), laid under a navy overlay */
-  bgImage?: { src: string; position?: string }
+  bgImage?: { src: string; alt?: string; position?: string }
 }) {
   const light = tone === 'light'
   return (
@@ -41,7 +41,7 @@ export function CalcHero({
         <div aria-hidden className="absolute inset-0">
           <Image
             src={bgImage.src}
-            alt=""
+            alt={bgImage.alt ?? ''}
             fill
             priority
             sizes="100vw"

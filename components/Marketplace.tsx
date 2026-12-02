@@ -71,6 +71,8 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
     window.history.replaceState(null, '', `?${params}`)
   }
 
+  // Only offer a country filter when there really is a choice – a list with just Germany is a needless click
+  const multiCountry = new Set(offers.map((o) => o.country ?? DEFAULT_COUNTRY)).size > 1
   const c = CATEGORIES.find((x) => x.slug === cat)!
   const ofCat = offers.filter((o) => o.category_slug === cat)
   const inSelectedLand = ofCat.filter((o) => !land || (o.country ?? 'DE') === land)
@@ -118,10 +120,12 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
           </div>
         </div>
 
-        <div className="px-3">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Land</p>
-          <CountrySelect value={land} onChange={setLand} buttonClassName="rounded-lg border border-slate-300 bg-white px-3 py-2" />
-        </div>
+        {multiCountry && (
+          <div className="px-3">
+            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Land</p>
+            <CountrySelect value={land} onChange={setLand} buttonClassName="rounded-lg border border-slate-300 bg-white px-3 py-2" />
+          </div>
+        )}
 
         <div className="px-3">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">Max. Einstieg (netto)</p>
@@ -169,7 +173,9 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <CountrySelect value={land} onChange={setLand} className="w-44 lg:hidden" buttonClassName="rounded-lg border border-slate-300 bg-white px-3 py-1.5" />
+            {multiCountry && (
+              <CountrySelect value={land} onChange={setLand} className="w-44 lg:hidden" buttonClassName="rounded-lg border border-slate-300 bg-white px-3 py-1.5" />
+            )}
             <select value={maxEuro} onChange={(e) => setMaxEuro(Number(e.target.value))} className={`${selectCls} lg:hidden`} aria-label="Max. Einstieg">
               {budgetOptions.map((b) => (
                 <option key={b.value} value={b.value}>

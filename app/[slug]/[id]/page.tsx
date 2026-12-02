@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { cookies } from 'next/headers'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { countryName } from '@/lib/countries'
 import { DeadlineBanner } from '@/components/DeadlineBanner'
 import { LockButton } from '@/components/offer/LockButton'
@@ -10,10 +10,12 @@ import { OfferGallery } from '@/components/offer/OfferGallery'
 import { InquiryModal } from '@/components/InquiryModal'
 import { Datasheet } from '@/components/offer/Datasheet'
 import { UnlockBox } from '@/components/offer/UnlockBox'
+import { ContactPerson } from '@/components/TrustBlock'
 import { getCurrentUser } from '@/lib/auth'
 import { formatEuro, getCategory, GOALS } from '@/lib/categories'
-import { entrySize, isEstimate } from '@/lib/datasheets'
-import { getGatedOffer, getOfferFactLabels, getPublicOffer, recordOfferView, useDemo } from '@/lib/offers'
+import { entrySize, isEstimate, overviewValue } from '@/lib/datasheets'
+import { getGatedOffer, getMarketSnapshot, getOfferFactLabels, getPublicOffer, recordOfferView, useDemo } from '@/lib/offers'
+import { offerCode, offerPath } from '@/lib/offer-ref'
 import { OFFER_STATUS, statusOf } from '@/lib/offer-status'
 import type { GatedOfferData, OfferFact } from '@/lib/supabase/types'
 import { UNLOCK_COOKIE } from '@/lib/unlock'
@@ -28,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<'/[slug]/[id]'>): P
   if (!c || !offer) return {}
   const title = `${offer.title} – ${c.name} mit IAB`
   const description = offer.description ?? c.seoDescription
-  return { title, description, alternates: { canonical: `/${slug}/${id}` }, openGraph: { title, description } }
+  return { title, description, alternates: { canonical: offerPath(slug, offer) }, openGraph: { title, description } }
 }
 
 export default async function OfferDetailPage({ params, searchParams }: PageProps<'/[slug]/[id]'>) {
@@ -37,6 +39,9 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
   const c = getCategory(slug)
   const offer = c ? await getPublicOffer(slug, id) : null
   if (!c || !offer) notFound()
+  // Old UUID links and renamed titles → the current speaking URL
+  const path = offerPath(slug, offer)
+  if (`/${slug}/${id}` !== path) permanentRedirect(useDemo && sp.vorschau ? `${path}?vorschau=${sp.vorschau}` : path)
 
   const user = await getCurrentUser()
   // Local preview without Supabase: ?vorschau=freigeschaltet shows the unlocked view (dev only)
@@ -45,13 +50,13 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
   const inquired = (await cookies()).get(UNLOCK_COOKIE)?.value === '1'
   const unlocked = Boolean(user) || demoUnlocked || inquired
 
-  const [gated, factLabels] = await Promise.all([
-    unlocked ? getGatedOffer(slug, id) : Promise.resolve<GatedOfferData | null>(null),
-    unlocked ? Promise.resolve<OfferFact[]>([]) : getOfferFactLabels(slug, id),
+  const [gated, factLabels, snapshot] = await Promise.all([
+    unlocked ? getGatedOffer(slug, offer.id) : Promise.resolve<GatedOfferData | null>(null),
+    unlocked ? Promise.resolve<OfferFact[]>([]) : getOfferFactLabels(slug, offer.id),
+    getMarketSnapshot().catch(() => []),
   ])
   if (user) await recordOfferView(user.id, offer.id).catch(() => {})
 
-  const path = `/${slug}/${id}`
   const images = [offer.image_url, ...(offer.gallery ?? [])].filter((x): x is string => Boolean(x))
   const price = offer.min_investment_cents != null ? formatEuro(offer.min_investment_cents / 100) : null
   // Entry ticket counts as an estimate when the data sheet price or package is marked "(Schätzwert)"
@@ -74,6 +79,39 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
   const status = statusOf(offer.status)
   const inquiryLabel =
     status === 'ausverkauft' ? 'Ähnliche Projekte anfragen' : status === 'planung' ? 'Projekt vormerken & Unterlagen anfordern' : 'Unterlagen & Kalkulation anfordern'
+
+  // „Auf einen Blick“: rough figures before the inquiry. Own value of the offer first, then the range across this
+  // category's offers (aggregate of 2+ offers), then the category's typical value – each labelled with its source.
+  const pf = offer.public_facts ?? []
+  const yieldRange = snapshot.find((x) => x.slug === slug)?.yieldRange
+  const pct = (n: number) => n.toLocaleString('de-DE', { maximumFractionDigits: 1 })
+  type Glance = { label: string; value: string | null; source?: string }
+  const glance: Glance[] = [
+    { label: 'Einstieg', value: price ? `ab ${estimate ? 'ca. ' : ''}${price} netto${size ? ` für ${size}` : ''}` : null },
+    overviewValue(pf, 'rendite_spanne')
+      ? { label: 'Rendite (lt. Anbieter)', value: overviewValue(pf, 'rendite_spanne') }
+      : offer.expected_yield && /\d/.test(offer.expected_yield)
+        ? { label: 'Rendite (lt. Anbieter)', value: offer.expected_yield }
+        : yieldRange
+          ? { label: 'Rendite (lt. Anbietern)', value: `${pct(yieldRange[0])}–${pct(yieldRange[1])} %`, source: `Spanne aller ${c.name}-Projekte` }
+          : c.typical?.rendite
+            ? { label: 'Rendite (lt. Anbietern)', value: c.typical.rendite, source: 'typisch für die Kategorie' }
+            : { label: 'Rendite (lt. Anbieter)', value: null },
+    overviewValue(pf, 'laufzeit')
+      ? { label: 'Laufzeit', value: overviewValue(pf, 'laufzeit') }
+      : { label: 'Laufzeit', value: c.typical?.laufzeit ?? null, source: c.typical?.laufzeit ? 'typisch für die Kategorie' : undefined },
+    overviewValue(pf, 'betrieb')
+      ? { label: 'Betrieb durch', value: overviewValue(pf, 'betrieb') }
+      : { label: 'Betrieb durch', value: c.typical?.betrieb ?? null, source: c.typical?.betrieb ? 'typisch für die Kategorie' : undefined },
+    overviewValue(pf, 'kosten')
+      ? { label: 'Laufende Kosten', value: overviewValue(pf, 'kosten') }
+      : { label: 'Laufende Kosten', value: c.typical?.kosten ?? null, source: c.typical?.kosten ? 'typisch für die Kategorie' : undefined },
+    {
+      label: 'Anbieter',
+      value: overviewValue(pf, 'anbieter_profil') ?? 'Geprüft nach unseren 7 Kriterien',
+      source: 'Firmenname im persönlichen Gespräch',
+    },
+  ]
 
   const fallback = c.image ? (
     <>
@@ -121,7 +159,6 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
                 für <span className="font-semibold text-slate-800">{size}</span>
               </p>
             )}
-            {price && estimate && <p className="mt-0.5 text-xs text-slate-400">Schätzwert, die genauen Konditionen erhalten Sie im Gespräch</p>}
             {offer.expected_yield && <p className="mt-1 text-sm font-bold text-emerald-600">{offer.expected_yield}</p>}
             {offer.availability && status !== 'ausverkauft' && (
               <p className="mt-3 inline-block rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">{offer.availability}</p>
@@ -132,15 +169,18 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
             <UnlockBox unlocked={unlocked} returnPath={path} documents={gated?.documents ?? []} lockedFacts={gatedFacts.map((f) => f.label)} />
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
-            <p className="text-xs text-slate-400">Angebots-ID</p>
-            <p className="mt-0.5 break-all font-mono text-xs text-slate-600">{offer.id.slice(0, 13)}…</p>
+          <div className="rounded-xl border border-slate-200 bg-white p-4">
+            <ContactPerson />
+            <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">
+              Angebots-ID <span className="font-mono font-semibold text-slate-700">{offerCode(c.slug, offer.id)}</span>
+              <span className="text-slate-400"> · bei Rückfragen einfach nennen</span>
+            </p>
           </div>
 
           <div className="space-y-1.5 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-500">
             <p><span className="text-emerald-500">✓</span> Kostenlos & unverbindlich</p>
             <p><span className="text-emerald-500">✓</span> Bewegliches Wirtschaftsgut (§ 7g EStG)</p>
-            <p><span className="text-emerald-500">✓</span> Anbieter meldet sich direkt bei Ihnen</p>
+            <p><span className="text-emerald-500">✓</span> Persönlicher Ansprechpartner zum Projekt</p>
           </div>
         </aside>
 
@@ -174,6 +214,29 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
             <UnlockBox unlocked={unlocked} returnPath={path} documents={gated?.documents ?? []} lockedFacts={gatedFacts.map((f) => f.label)} />
           </div>
 
+          {/* At a glance – rough, public figures; exact calculation and documents stay gated */}
+          <section className="mb-6 rounded-xl border border-emerald-200 bg-emerald-50/50 p-4 sm:p-5" aria-labelledby="glance-title">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="glance-title" className="text-base font-bold text-slate-900">Auf einen Blick</h2>
+              <p className="text-xs text-slate-500">Exakte Kalkulation und Unterlagen mit Ihrer Anfrage</p>
+            </div>
+            <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+              {glance.map((g) => (
+                <div key={g.label}>
+                  <dt className="text-xs text-slate-500">{g.label}</dt>
+                  <dd className="mt-0.5 text-sm font-semibold text-slate-900">
+                    {g.value ?? (
+                      <a href="#anfrage" className="font-medium text-emerald-700 hover:underline">
+                        in der Kalkulation des Anbieters
+                      </a>
+                    )}
+                    {g.value && g.source && <span className="ml-1.5 text-xs font-normal text-slate-500">({g.source})</span>}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
           {/* Specs bar */}
           <div className="mb-6 grid grid-cols-2 gap-3 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-4">
             {[
@@ -198,7 +261,7 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
                 <div className="relative">
                   <div aria-hidden className="select-none space-y-2 blur-sm">
                     <p>Kalkulation des Anbieters mit Betreibermodell, Vertragsdetails und Ablauf der Investition.</p>
-                    <p>Laufzeit, Kosten und Konditionen sowie die Unterlagen des Anbieters zum Angebot.</p>
+                    <p>Exakte Konditionen, Vertragsentwurf und die Unterlagen des Anbieters zum Angebot.</p>
                   </div>
                   <div className="absolute inset-0 flex items-center justify-center">
                     <LockButton
