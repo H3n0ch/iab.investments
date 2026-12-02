@@ -58,10 +58,10 @@ export default async function AngebotePage() {
             Projekte und Investitionsgüter für Ihren Investitionsabzugsbetrag. Alle Preise netto. Wählen Sie ein Investitionsgut, filtern Sie nach Land und Budget und fordern Sie kostenlos Unterlagen an.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-sm">
-            <Link href="/iab-rechner" className="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-500">
+            <Link href="/iab-rechner" className="rounded-lg bg-emerald-600 px-4 py-3 font-semibold sm:py-2 text-white hover:bg-emerald-500">
               Budget mit dem IAB-Rechner ermitteln
             </Link>
-            <Link href="/so-funktionierts" className="rounded-lg px-4 py-2 font-semibold text-slate-200 ring-1 ring-white/20 hover:bg-white/10">
+            <Link href="/so-funktionierts" className="rounded-lg px-4 py-3 font-semibold sm:py-2 text-slate-200 ring-1 ring-white/20 hover:bg-white/10">
               So funktioniert&apos;s
             </Link>
           </div>

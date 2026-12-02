@@ -4,8 +4,8 @@
 // registration, inquiries forwarded to the provider. Exactly one category is shown at a time – never a mixed list.
 
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
-import { CATEGORIES, formatEuro } from '@/lib/categories'
+import { useEffect, useRef, useState } from 'react'
+import { CATEGORIES, formatEuro, type Category } from '@/lib/categories'
 import { countryName, DEFAULT_COUNTRY, isCountryCode } from '@/lib/countries'
 import { createClient } from '@/lib/supabase/client'
 import type { MarketOffer } from '@/lib/supabase/types'
@@ -30,8 +30,9 @@ const BUDGETS = [
 
 const configured = Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY)
 
+// Mobile tap targets ≥ 44px (min-h-11)
 const chip = (on: boolean) =>
-  `whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
+  `min-h-11 whitespace-nowrap rounded-full border px-4 py-2 text-[15px] font-medium transition-colors ${
     on ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-300 bg-white text-slate-600 hover:border-slate-400'
   }`
 
@@ -89,7 +90,9 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
   const budgetOptions = BUDGETS.some((b) => b.value === maxEuro)
     ? BUDGETS
     : [...BUDGETS, { value: maxEuro, label: `bis ${maxEuro.toLocaleString('de-DE')} €` }].sort((a, b) => a.value - b.value)
-  const selectCls = 'rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm outline-none focus:border-slate-900'
+  // Mobile: 44px high, 16px text (smaller text makes iOS zoom into the select)
+  const selectCls =
+    'min-h-11 flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base outline-none focus:border-slate-900 sm:min-h-0 sm:flex-none sm:py-1.5 sm:text-sm'
   const landLabel = fallback ? `in ${countryName(DEFAULT_COUNTRY)}` : land ? `in ${countryName(land)}` : 'in allen Ländern'
 
   return (
@@ -150,7 +153,7 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
 
       <div className="min-w-0 flex-1">
         {/* ── Category switch (mobile) ─────────────────── */}
-        <div className="-mx-4 mb-4 flex gap-1.5 overflow-x-auto px-4 pb-1 lg:hidden">
+        <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:hidden">
           {CATEGORIES.map((x) => (
             <button key={x.slug} type="button" onClick={() => switchTo(x.slug)} aria-pressed={x.slug === cat} className={chip(x.slug === cat)}>
               {x.name}
@@ -172,9 +175,14 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
               </Link>
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
             {multiCountry && (
-              <CountrySelect value={land} onChange={setLand} className="w-44 lg:hidden" buttonClassName="rounded-lg border border-slate-300 bg-white px-3 py-1.5" />
+              <CountrySelect
+                value={land}
+                onChange={setLand}
+                className="w-full sm:w-44 lg:hidden"
+                buttonClassName="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 sm:min-h-0 sm:py-1.5"
+              />
             )}
             <select value={maxEuro} onChange={(e) => setMaxEuro(Number(e.target.value))} className={`${selectCls} lg:hidden`} aria-label="Max. Einstieg">
               {budgetOptions.map((b) => (
@@ -198,7 +206,7 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
             <p className="text-sm text-emerald-900">
               <strong>Kennzahlen, Unterlagen und Details</strong> sehen Sie nach Ihrer kostenlosen Anfrage. Kein Passwort nötig.
             </p>
-            <a href="#anfrage" className="rounded-lg bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500">
+            <a href="#anfrage" className="w-full rounded-lg bg-emerald-600 px-4 py-3 text-center text-base font-semibold text-white hover:bg-emerald-500 sm:w-auto sm:py-1.5 sm:text-sm">
               Unterlagen anfordern
             </a>
           </div>
@@ -215,9 +223,7 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
 
         {shown.length > 0 ? (
           <div className="space-y-4">
-            {shown.map((o) => (
-              <OfferCard key={o.id} offer={o} category={c} />
-            ))}
+            <OfferCarousel key={`${cat}-${land}-${maxEuro}-${sort}`} offers={shown} category={c} />
             <p className="text-xs leading-relaxed text-slate-400">
               Alle Preise netto. Ertragsangaben stammen von den Anbietern und sind nicht garantiert. So sortieren wir: standardmäßig nach
               Aktualität (neueste zuerst), wahlweise nach Einstiegsbetrag. Es gibt keine bezahlten Platzierungen. Anbieter vergüten uns für
@@ -249,6 +255,64 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
           </div>
         )}
       </div>
+    </div>
+  )
+}
+
+/** Mobile: swipeable carousel (CSS scroll-snap, next card peeks in). From sm up: the normal vertical list. */
+function OfferCarousel({ offers, category }: { offers: MarketOffer[]; category: Category }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [index, setIndex] = useState(0)
+
+  // Slide width + gap-3 (12px)
+  const step = () => ((ref.current?.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0) + 12
+
+  const onScroll = () => {
+    const s = step()
+    if (ref.current && s > 12) setIndex(Math.min(offers.length - 1, Math.max(0, Math.round(ref.current.scrollLeft / s))))
+  }
+
+  const go = (i: number) => ref.current?.scrollTo({ left: i * step(), behavior: 'smooth' })
+
+  const arrow = 'flex h-11 w-11 items-center justify-center rounded-full border border-slate-300 bg-white text-lg text-slate-700 disabled:opacity-30'
+
+  return (
+    <div>
+      <div
+        ref={ref}
+        onScroll={onScroll}
+        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:block sm:space-y-4 sm:overflow-visible sm:px-0 sm:pb-0"
+        aria-roledescription="Karussell"
+      >
+        {offers.map((o, i) => (
+          <div key={o.id} className="w-[85vw] max-w-sm shrink-0 snap-start sm:w-auto sm:max-w-none" aria-label={`Projekt ${i + 1} von ${offers.length}`}>
+            <OfferCard offer={o} category={category} priority={i === 0} />
+          </div>
+        ))}
+      </div>
+
+      {offers.length > 1 && (
+        <div className="mt-3 flex items-center justify-between gap-3 sm:hidden">
+          <button type="button" onClick={() => go(index - 1)} disabled={index === 0} className={arrow} aria-label="Vorheriges Projekt">
+            ‹
+          </button>
+          <div className="flex flex-col items-center gap-1.5">
+            <span className="text-sm font-medium text-slate-600">
+              {index + 1} / {offers.length}
+            </span>
+            {offers.length <= 10 && (
+              <div className="flex gap-1.5" aria-hidden>
+                {offers.map((o, i) => (
+                  <span key={o.id} className={`h-1.5 rounded-full transition-all ${i === index ? 'w-4 bg-slate-800' : 'w-1.5 bg-slate-300'}`} />
+                ))}
+              </div>
+            )}
+          </div>
+          <button type="button" onClick={() => go(index + 1)} disabled={index === offers.length - 1} className={arrow} aria-label="Nächstes Projekt">
+            ›
+          </button>
+        </div>
+      )}
     </div>
   )
 }

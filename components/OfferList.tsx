@@ -144,7 +144,7 @@ export function OfferList({ category: c, offers }: Props) {
             <Link
               key={cat.slug}
               href={`/${cat.slug}`}
-              className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
+              className={`flex min-h-11 items-center whitespace-nowrap rounded-full px-4 py-2 text-[15px] font-medium transition-colors ${
                 cat.slug === c.slug ? 'bg-slate-800 text-white' : 'border border-slate-300 bg-white text-slate-600'
               }`}
             >
@@ -241,7 +241,10 @@ function ComingSoonState({ category: c }: { category: Category }) {
   )
 }
 
-export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; category: Category }) {
+// Mobile carousel slide ≈ 85vw, list image 320/384px from sm up
+const IMAGE_SIZES = '(min-width: 1024px) 384px, (min-width: 640px) 320px, 85vw'
+
+export function OfferCard({ offer: o, category: c, priority = false }: { offer: PublicOffer; category: Category; priority?: boolean }) {
   const price = o.min_investment_cents != null ? formatEuro(o.min_investment_cents / 100) : null
   // Prices marked "(Schätzwert)" in the data sheet are estimates – the entry ticket is then shown as "ab ca. …".
   // Without an entry ticket the price per kWp takes the price slot.
@@ -344,16 +347,28 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
   return (
     <Link
       href={offerPath(c.slug, o)}
-      className="group block overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+      className="group block h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:h-auto"
     >
-      <div className="flex flex-col sm:flex-row">
+      <div className="flex h-full flex-col sm:h-auto sm:flex-row">
         {/* ── Image ─────────────────────────────── */}
-        <div className={`relative h-56 w-full shrink-0 overflow-hidden bg-linear-to-br sm:h-auto sm:min-h-60 sm:w-80 lg:w-96 ${c.gradient}`}>
-          {o.image_url ? (
+        <div className={`relative h-48 w-full shrink-0 overflow-hidden bg-linear-to-br sm:h-auto sm:min-h-60 sm:w-80 lg:w-96 ${c.gradient}`}>
+          {o.image_url?.startsWith('/') ? (
+            // Own files: resized + converted by next/image (originals are up to 1 MB)
+            <Image
+              src={o.image_url}
+              alt={o.title}
+              fill
+              priority={priority}
+              sizes={IMAGE_SIZES}
+              className={`object-cover transition-transform duration-700 group-hover:scale-[1.03] ${soldOut ? 'grayscale' : ''}`}
+            />
+          ) : o.image_url ? (
             // eslint-disable-next-line @next/next/no-img-element -- arbitrary provider URLs
             <img
               src={o.image_url}
               alt={o.title}
+              loading={priority ? 'eager' : 'lazy'}
+              decoding="async"
               className={`absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${soldOut ? 'grayscale' : ''}`}
             />
           ) : c.image ? (
@@ -361,7 +376,8 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
               src={c.image.src}
               alt={c.image.alt}
               fill
-              sizes="(min-width: 1024px) 384px, (min-width: 640px) 320px, 100vw"
+              priority={priority}
+              sizes={IMAGE_SIZES}
               className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               style={{ objectPosition: c.image.position }}
             />
@@ -432,9 +448,10 @@ export function OfferCard({ offer: o, category: c }: { offer: PublicOffer; categ
           </div>
 
           {/* Mobile: price + CTA */}
-          <div className="mt-3 sm:hidden">
+          {/* mt-auto: in the carousel all slides share one height, so price + CTA line up at the bottom */}
+          <div className="mt-auto pt-3 sm:hidden">
             <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5">{priceBlock(true)}</div>
-            <span className="mt-2 block w-full rounded-md bg-emerald-600 px-3 py-2.5 text-center text-sm font-medium text-white transition-colors group-hover:bg-emerald-500">
+            <span className="mt-2 block w-full rounded-lg bg-emerald-600 px-3 py-3.5 text-center text-base font-semibold text-white transition-colors group-hover:bg-emerald-500">
               {cta}
             </span>
           </div>
