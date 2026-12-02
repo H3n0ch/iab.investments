@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { LeadForm } from '@/components/LeadForm'
-import { CATEGORIES, formatEuro } from '@/lib/categories'
 import { formatDeadline, iabYears } from '@/lib/iab'
 import { getSupabaseAdmin } from '@/lib/supabase/admin'
 import { isSupabaseConfigured } from '@/lib/supabase/server'
@@ -32,7 +31,6 @@ export default async function EmpfehlungPage({ params }: PageProps<'/empfehlung/
   // Unknown or deactivated code: the page still works, just without the partner attribution
   const partner = await getActivePartner(code)
   const years = iabYears()
-  const minEntry = Math.min(...CATEGORIES.map((c) => c.minInvestment))
 
   return (
     <>
@@ -46,8 +44,7 @@ export default async function EmpfehlungPage({ params }: PageProps<'/empfehlung/
           <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Ihr IAB läuft aus? Finden Sie das passende Investitionsgut.</h1>
           <p className="mt-4 text-lg text-slate-300">
             Für einen IAB aus dem Wirtschaftsjahr {years[0]} endet die Frist am {formatDeadline(years[0])}. Wählen Sie die
-            Investitionsgüter, die Sie interessieren, und passende Anbieter melden sich bei Ihnen. Kostenlos und unverbindlich, ab{' '}
-            {formatEuro(minEntry)} netto.
+            Investitionsgüter, die Sie interessieren, und passende Anbieter melden sich bei Ihnen. Kostenlos und unverbindlich.
           </p>
         </div>
       </section>

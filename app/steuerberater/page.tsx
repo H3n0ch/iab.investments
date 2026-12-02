@@ -3,7 +3,6 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Faq } from '@/components/Faq'
 import { PartnerForm } from '@/components/PartnerForm'
-import { CATEGORIES, formatEuro } from '@/lib/categories'
 import type { FaqItem } from '@/lib/faq'
 import { formatDeadline, iabYears } from '@/lib/iab'
 
@@ -39,7 +38,6 @@ const PARTNER_FAQ: FaqItem[] = [
 
 export default function SteuerberaterPage() {
   const years = iabYears()
-  const minEntry = Math.min(...CATEGORIES.map((c) => c.minInvestment))
 
   return (
     <>
@@ -78,7 +76,7 @@ export default function SteuerberaterPage() {
           <p className="mt-3">
             Als Steuerberater können und wollen Sie keine Produkte empfehlen. Gleichzeitig möchten Sie Ihren Mandanten helfen, die Frist
             zu halten. Genau hier setzt iab.investments an: Wir bieten einen neutralen Überblick über Kategorien beweglicher
-            Wirtschaftsgüter, von PV-Modulen über Batteriespeicher bis zu Containern und Tiny Houses, ab {formatEuro(minEntry)} netto.
+            Wirtschaftsgüter, von PV-Modulen über Batteriespeicher bis zu Containern und Tiny Houses.
           </p>
         </section>
 

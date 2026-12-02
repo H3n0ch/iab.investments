@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { CategoryGrid } from '@/components/CategoryGrid'
 import { OfferCard } from '@/components/OfferList'
 import { OfferSearch } from '@/components/OfferSearch'
-import { CATEGORIES, formatEuro, getCategory } from '@/lib/categories'
+import { CATEGORIES, getCategory } from '@/lib/categories'
 import { daysUntilDeadline, formatDeadline, FRIST_PAGE_YEARS, fristPath, iabYears } from '@/lib/iab'
 import { categoryEntries } from '@/lib/offer-ref'
 import { getAllOffers } from '@/lib/offers'
@@ -131,18 +131,6 @@ export default async function Home() {
   const all = await getAllOffers()
   const entries = categoryEntries(all)
 
-  // Proof line from the real projects, never hand-typed: number of investable projects, categories, lowest ticket
-  // Only categories whose tile is live – comingSoon ones show „Bald verfügbar“ and must not inflate the numbers
-  const liveEntries = Object.entries(entries)
-    .filter(([slug, e]) => e.live > 0 && !getCategory(slug)?.comingSoon)
-    .map(([, e]) => e)
-  const liveTotal = liveEntries.reduce((n, e) => n + e.live, 0)
-  const liveCats = liveEntries.length
-  const minTicket = liveEntries.reduce<number | null>(
-    (m, e) => (e.minEntry == null ? m : m == null ? e.minEntry : Math.min(m, e.minEntry)),
-    null
-  )
-
   // Featured projects: one per category, so the section shows the range of options instead of three look-alikes.
   // Within a category the most concrete one wins: investable, with a region, with own photos.
   const score = (o: (typeof all)[number]) =>
@@ -183,9 +171,7 @@ export default async function Home() {
             Investieren statt abführen.
           </h1>
           <p className="mt-3 text-balance text-[clamp(16px,1.3vw,19px)] font-medium text-white [text-shadow:0_1px_6px_rgba(0,0,0,.5)]">
-            {liveTotal > 0
-              ? `${liveTotal} geprüfte ${liveTotal === 1 ? 'Projekt' : 'Projekte'} in ${liveCats} ${liveCats === 1 ? 'Kategorie' : 'Kategorien'} für Ihren IAB${minTicket != null ? `, ab ${formatEuro(minTicket)}` : ''}.`
-              : 'Geprüfte Projekte für Ihren Investitionsabzugsbetrag.'}
+            Der Marktplatz für Ihren IAB: Anbieter vergleichen, passendes Investment finden.
           </p>
           <OfferSearch className="mt-8 w-full text-left" />
         </div>
@@ -259,7 +245,7 @@ export default async function Home() {
                 <span className="text-slate-700 group-hover:text-emerald-700">{svg(CATEGORY_ICONS[c.slug] ?? <circle cx="12" cy="12" r="8" />, 'h-8 w-8')}</span>
                 <span className="mt-3 text-sm font-semibold leading-tight text-slate-900">{c.name}</span>
                 <span className="mt-1 text-xs text-slate-500">
-                  {soon ? 'Bald verfügbar' : `${e.live} ${e.live === 1 ? 'Projekt' : 'Projekte'}${e.minEntry != null ? ` · ab ${formatEuro(e.minEntry)}` : ''}`}
+                  {soon ? 'Bald verfügbar' : `${e.live} ${e.live === 1 ? 'Projekt' : 'Projekte'}`}
                 </span>
               </Link>
             )

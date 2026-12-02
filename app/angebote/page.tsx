@@ -5,7 +5,7 @@ import { Faq } from '@/components/Faq'
 import { LeadForm } from '@/components/LeadForm'
 import { MarketHeroImage, MarketHeroImageFallback } from '@/components/MarketHeroImage'
 import { Marketplace } from '@/components/Marketplace'
-import { CATEGORIES, formatEuro } from '@/lib/categories'
+import { CATEGORIES } from '@/lib/categories'
 import type { FaqItem } from '@/lib/faq'
 import { getAllOffers } from '@/lib/offers'
 
@@ -39,7 +39,6 @@ const MARKET_FAQ: FaqItem[] = [
 
 export default async function AngebotePage() {
   const offers = await getAllOffers()
-  const minEntry = Math.min(...CATEGORIES.map((c) => c.minInvestment))
   // Same default as Marketplace: first category (demand order) that has offers
   const defaultSlug = (CATEGORIES.find((c) => offers.some((o) => o.category_slug === c.slug)) ?? CATEGORIES[0]).slug
 
@@ -56,7 +55,7 @@ export default async function AngebotePage() {
           </nav>
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Aktuelle Projekte für Ihren IAB</h1>
           <p className="mt-3 max-w-2xl text-slate-300">
-            Projekte und Investitionsgüter für Ihren Investitionsabzugsbetrag, ab {formatEuro(minEntry)} netto. Wählen Sie ein Investitionsgut, filtern Sie nach Land und Budget und fordern Sie kostenlos Unterlagen an.
+            Projekte und Investitionsgüter für Ihren Investitionsabzugsbetrag. Alle Preise netto. Wählen Sie ein Investitionsgut, filtern Sie nach Land und Budget und fordern Sie kostenlos Unterlagen an.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-sm">
             <Link href="/iab-rechner" className="rounded-lg bg-emerald-600 px-4 py-2 font-semibold text-white hover:bg-emerald-500">

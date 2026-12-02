@@ -39,7 +39,6 @@ const STEPS = [
 export default function SoFunktioniertsPage() {
   const years = iabYears()
   const platformFaq = IAB_FAQ.find((g) => g.group === 'iab.investments')?.items ?? []
-  const minEntry = Math.min(...CATEGORIES.map((c) => c.minInvestment))
 
   return (
     <>
@@ -84,7 +83,7 @@ export default function SoFunktioniertsPage() {
             Nicht jeder Betrieb hat dann eine passende Investition parat. Genau hier setzen wir an: Wir zeigen Ihnen, welche
             Investitionsgüter grundsätzlich für den IAB infrage kommen, und stellen den Kontakt zu Anbietern her, die liefern können.
             Unser Angebot richtet sich an Gewerbetreibende, Freiberufler, Land- und Forstwirte und Kapitalgesellschaften. Alle
-            Beträge auf unserer Seite sind Nettobeträge, die Einstiege beginnen bei {formatEuro(minEntry)} netto.
+            Beträge auf unserer Seite sind Nettobeträge.
           </p>
           <p className="mt-3">
             Wenn Sie sich zuerst mit den Regeln vertraut machen möchten, lesen Sie unseren Grundlagenartikel{' '}
