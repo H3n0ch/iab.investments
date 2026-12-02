@@ -151,7 +151,7 @@ export default async function Home() {
     <>
       {/* Hero: photo, one promise, one proof line, the search – nothing else */}
       {/* No overflow-hidden on the section: the search dropdowns must be able to extend below the hero */}
-      <section className="hero-under-header relative z-10 flex min-h-140 flex-col bg-slate-800 sm:min-h-[68svh]">
+      <section className="hero-under-header relative z-10 flex min-h-svh flex-col bg-slate-800">
         <div aria-hidden className="absolute inset-0 overflow-hidden">
           <Image
             src={HERO_IMAGE.src}
@@ -165,7 +165,7 @@ export default async function Home() {
           <div className="absolute inset-0 bg-linear-to-b from-black/45 via-black/15 to-black/30" />
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 pb-12 pt-28 text-center">
+        <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-4 pb-[34svh] pt-28 text-center">
           <h1 className="text-balance text-[clamp(32px,4.4vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-white [text-shadow:0_2px_6px_rgba(0,0,0,.35),0_10px_36px_rgba(0,0,0,.35)]">
             Investieren statt abführen.
           </h1>
@@ -176,8 +176,17 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Marketplace directly under the hero: photo tiles per category with goal/budget filters */}
+      <section id="projekte" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-14">
+        <div className="mb-6">
+          <h2 className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Aktuelle Projekte auf dem Marktplatz</h2>
+          <p className="mt-1 text-slate-600">Wählen Sie ein Investitionsgut und sehen Sie reale Projekte unserer Anbieter. Alle Preise netto.</p>
+        </div>
+        <CategoryGrid entries={entries} />
+      </section>
+
       {/* Entry points per intent – every visitor type gets its own door */}
-      <nav aria-label="Schnelleinstiege" className="border-b border-slate-200 bg-white">
+      <nav aria-label="Schnelleinstiege" className="mt-16 border-y border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-4 sm:flex-wrap sm:justify-center">
           <Link href={fristHref} className={pill}>
             <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">kostenlos</span>
@@ -258,15 +267,6 @@ export default async function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* Photo tiles per category with goal/budget filters (kept on purpose next to the icon tiles above) */}
-      <section id="projekte" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-20">
-        <div className="mb-6">
-          <h2 className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Aktuelle Projekte auf dem Marktplatz</h2>
-          <p className="mt-1 text-slate-600">Wählen Sie ein Investitionsgut und sehen Sie reale Projekte unserer Anbieter. Alle Preise netto.</p>
-        </div>
-        <CategoryGrid entries={entries} />
       </section>
 
       {/* Real projects – the inventory */}

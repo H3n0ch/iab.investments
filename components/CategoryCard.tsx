@@ -22,7 +22,7 @@ export function CategoryCard({ category: c, entry }: { category: Category; entry
           src={c.image.src}
           alt={c.image.alt}
           fill
-          sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+          sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
           className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
           style={{ objectPosition: c.image.position }}
         />
@@ -39,22 +39,25 @@ export function CategoryCard({ category: c, entry }: { category: Category; entry
         <p className="mt-1 line-clamp-2 text-sm text-white/75">{c.short}</p>
 
         {/* Details – on hover / focus */}
-        <dl className="mt-4 divide-y divide-white/15 border-y border-white/15 text-[13px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-          {[
-            ['Einstieg', `ab ${formatEuro(min)} netto`],
-            ['IAB vorab (50 %)', `bis ${formatEuro(min / 2)} absetzbar`],
-            ['Ertrag', c.yieldProfile],
-            ...(c.cardFacts ?? []),
-          ].map(([k, v]) => (
-            <div key={k} className="flex justify-between gap-4 py-1.5">
-              <dt className="text-white/60">{k}</dt>
-              <dd className="text-right font-medium text-white/95">{v}</dd>
-            </div>
-          ))}
-        </dl>
+        {/* flex-1 + min-h-0: in narrow cards the details get clipped instead of pushing the button out of the card */}
+        <div className="min-h-0 flex-1 overflow-hidden">
+          <dl className="mt-4 divide-y divide-white/15 border-y border-white/15 text-[13px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+            {[
+              ['Einstieg', `ab ${formatEuro(min)} netto`],
+              ['IAB vorab (50 %)', `bis ${formatEuro(min / 2)} absetzbar`],
+              ['Ertrag', c.yieldProfile],
+              ...(c.cardFacts ?? []),
+            ].map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-4 py-1.5">
+                <dt className="text-white/60">{k}</dt>
+                <dd className="text-right font-medium text-white/95">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
 
         {/* Footer */}
-        <div className="mt-auto">
+        <div className="shrink-0 pt-3">
           <p className="mb-3 text-sm text-white/85 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0">
             {soon ? `typisch ab ${formatEuro(min)} netto` : `ab ${formatEuro(min)} netto`}
             {!soon && entry && entry.live > 0 && <span className="text-white/60"> · {entry.live} {entry.live === 1 ? 'Projekt' : 'Projekte'}</span>}

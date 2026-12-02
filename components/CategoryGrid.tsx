@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+import Link from 'next/link'
 import { useState } from 'react'
 import { CATEGORIES, GOALS, type Goal } from '@/lib/categories'
 import type { CategoryEntry } from '@/lib/offer-ref'
@@ -51,13 +53,124 @@ export function CategoryGrid({ entries }: { entries?: Record<string, CategoryEnt
           Keine Kategorie passt zu diesen Filtern.
         </p>
       ) : (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {shown.map((c) => (
             <CategoryCard key={c.slug} category={c} entry={entries ? (entries[c.slug] ?? { minEntry: null, live: 0 }) : undefined} />
+          ))}
+          {SUPPLY_CARDS.map((card) => (
+            <SupplyCard key={card.href} {...card} />
           ))}
         </div>
       )}
 
     </>
+  )
+}
+
+type Tone = 'emerald' | 'navy'
+
+const TONES: Record<Tone, { bg: string; overlay: string; eyebrow: string; check: string; button: string }> = {
+  emerald: {
+    bg: 'bg-emerald-950',
+    overlay: 'from-emerald-950/90 via-emerald-950/55 to-emerald-950/95',
+    eyebrow: 'text-emerald-300',
+    check: 'text-emerald-300',
+    button: 'bg-emerald-500 text-emerald-950',
+  },
+  navy: {
+    bg: 'bg-slate-900',
+    overlay: 'from-slate-950/90 via-slate-900/60 to-slate-950/95',
+    eyebrow: 'text-sky-300',
+    check: 'text-sky-300',
+    button: 'bg-sky-400 text-slate-950',
+  },
+}
+
+type SupplyCardProps = {
+  href: string
+  tone: Tone
+  image: { src: string; position: string }
+  eyebrow: string
+  title: string
+  text: string
+  facts: [string, string][]
+  cta: string
+}
+
+/** Supply-side tiles at the end of the grid: the other side of the marketplace (figures from the linked pages) */
+const SUPPLY_CARDS: SupplyCardProps[] = [
+  {
+    href: '/solarpark-flaeche-verpachten',
+    tone: 'emerald',
+    image: { src: '/images/photovoltaik/photovoltaik10.webp', position: '60% 70%' },
+    eyebrow: 'Für Flächenbesitzer',
+    title: 'Fläche verpachten',
+    text: 'Hier könnte Ihr Solarpark entstehen. Wir stellen Ihre Fläche geprüften Projektierern vor.',
+    facts: [
+      ['1.500–3.500 €', 'Pacht pro Hektar und Jahr'],
+      ['20–30 Jahre', 'feste Einnahmen'],
+      ['Kostenlos', 'und unverbindlich prüfen'],
+    ],
+    cta: 'Fläche anbieten',
+  },
+  {
+    href: '/anbieter',
+    tone: 'navy',
+    image: { src: '/images/categories/batteriespeicher-iab.webp', position: 'center 75%' },
+    eyebrow: 'Für Anbieter',
+    title: 'Projekt einstellen',
+    text: 'Sie bieten PV, Speicher, Tiny Houses oder andere Wirtschaftsgüter an? Erreichen Sie Unternehmer mit IAB-Budget.',
+    facts: [
+      ['Qualifizierte Anfragen', 'mit Frist und Budget'],
+      ['Kostenlos', 'gelistet, Vergütung nur pro Anfrage'],
+      ['Geprüft', 'transparente Darstellung'],
+    ],
+    cta: 'Anbieter werden',
+  },
+]
+
+function SupplyCard({ href, tone, image, eyebrow, title, text, facts, cta }: SupplyCardProps) {
+  const t = TONES[tone]
+  return (
+    <Link
+      href={href}
+      className={`group relative block aspect-3/4 overflow-hidden rounded-xl ${t.bg} ring-1 ring-black/10 transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600`}
+    >
+      <Image
+        src={image.src}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"
+        className="object-cover opacity-60 transition-transform duration-700 group-hover:scale-[1.03]"
+        style={{ objectPosition: image.position }}
+      />
+      <span className={`absolute inset-0 bg-linear-to-b ${t.overlay}`} />
+
+      <div className="absolute inset-0 flex flex-col p-5 text-white">
+        <p className={`text-[11px] font-medium uppercase tracking-wider ${t.eyebrow}`}>{eyebrow}</p>
+        <h3 className="mt-1.5 text-xl font-semibold leading-tight">{title}</h3>
+        <p className="mt-1 text-sm text-white/80">{text}</p>
+
+        <ul className="mt-4 min-h-0 flex-1 space-y-2 overflow-hidden text-[13px]">
+          {facts.map(([k, v]) => (
+            <li key={k} className="flex items-baseline gap-2">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className={`h-3.5 w-3.5 shrink-0 translate-y-0.5 ${t.check}`} aria-hidden>
+                <path d="M5 12.5l4.5 4.5L19 7.5" />
+              </svg>
+              <span>
+                <strong className="font-semibold">{k}</strong> <span className="text-white/70">{v}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="shrink-0 pt-3">
+          <span className={`flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold transition-colors group-hover:bg-white ${t.button}`}>
+            {cta}
+            <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
+          </span>
+        </div>
+      </div>
+    </Link>
   )
 }

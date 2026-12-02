@@ -163,6 +163,8 @@ export function Footer() {
             <li aria-hidden className="text-slate-600">|</li>
             <li><Link href="/datenschutz" className={small}>Datenschutz</Link></li>
             <li aria-hidden className="text-slate-600">|</li>
+            <li><Link href="/agb" className={small}>AGB</Link></li>
+            <li aria-hidden className="text-slate-600">|</li>
             <li><CookieSettingsButton className={small} /></li>
           </ul>
           {/* Stars only with real reviews from an external platform – see RATING in lib/site.ts */}
