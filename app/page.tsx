@@ -4,10 +4,9 @@ import { CategoryGrid } from '@/components/CategoryGrid'
 import { OfferCard } from '@/components/OfferList'
 import { OfferSearch } from '@/components/OfferSearch'
 import { CATEGORIES, getCategory } from '@/lib/categories'
-import { daysUntilDeadline, formatDeadline, FRIST_PAGE_YEARS, fristPath, iabYears } from '@/lib/iab'
+import { daysUntilDeadline, formatDeadline, fristPath, iabYears } from '@/lib/iab'
 import { categoryEntries } from '@/lib/offer-ref'
 import { getAllOffers } from '@/lib/offers'
-import { ARTICLES, articlePath } from '@/lib/wissen'
 import { ldJson, organizationLd } from '@/lib/seo'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
@@ -344,60 +343,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Link directory – shows the breadth of the portal, and every page is one click from home */}
-      <section aria-label="Alle Themen" className="mx-auto max-w-5xl px-4 pt-20 text-sm">
-        <details open className="group/d">
-          <summary className="cursor-pointer list-none font-semibold text-slate-900">
-            Investitionsgüter und Rechner <span className="inline-block transition-transform group-open/d:rotate-180">⌄</span>
-          </summary>
-          <div className="mt-4 grid gap-6 sm:grid-cols-3 lg:grid-cols-4">
-            <LinkCol title="Projekte" links={[...CATEGORIES.map((c) => ({ href: `/${c.slug}`, label: c.name })), { href: '/angebote', label: 'Alle Projekte' }]} />
-            <LinkCol
-              title="Rechner"
-              links={[
-                { href: '/iab-rechner', label: 'IAB-Rechner' },
-                ...CATEGORIES.map((c) => ({ href: `/iab-rechner/${c.slug.replace(/-iab$/, '')}`, label: `IAB-Rechner ${c.name}` })),
-                { href: '/afa-rechner', label: 'AfA-Rechner' },
-              ]}
-            />
-            <LinkCol
-              title="IAB-Frist"
-              links={[
-                ...FRIST_PAGE_YEARS.map((y) => ({ href: fristPath(y), label: `IAB ${y}: Frist bis ${formatDeadline(y)}` })),
-                { href: '/ratgeber/iab-frist', label: 'IAB-Frist erklärt' },
-                { href: '/iab-aufloesen', label: 'IAB auflösen' },
-              ]}
-            />
-            <LinkCol
-              title="Service"
-              links={[
-                { href: '/so-funktionierts', label: "So funktioniert's" },
-                { href: '/ratgeber/iab-faq', label: 'Häufige Fragen' },
-                { href: '/solarpark-flaeche-verpachten', label: 'Fläche verpachten' },
-                { href: '/steuerberater', label: 'Für Steuerberater' },
-                { href: '/anbieter', label: 'Für Anbieter' },
-                { href: '/ueber-uns', label: 'Über uns' },
-              ]}
-            />
-          </div>
-        </details>
-        <details className="group/d mt-8">
-          <summary className="cursor-pointer list-none font-semibold text-slate-900">
-            IAB-Ratgeber <span className="inline-block transition-transform group-open/d:rotate-180">⌄</span>
-          </summary>
-          <ul className="mt-4 grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-3">
-            {ARTICLES.map((a) => (
-              <li key={a.slug}>
-                <Link href={articlePath(a)} className="text-slate-600 hover:text-emerald-700 hover:underline">{a.title}</Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/ratgeber" className="font-semibold text-emerald-700 hover:underline">Alle Ratgeber →</Link>
-            </li>
-          </ul>
-        </details>
-      </section>
-
       {organizationLd().map((d, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(d) }} />
       ))}
@@ -405,17 +350,3 @@ export default async function Home() {
   )
 }
 
-function LinkCol({ title, links }: { title: string; links: { href: string; label: string }[] }) {
-  return (
-    <div>
-      <p className="font-medium text-emerald-700">{title}</p>
-      <ul className="mt-1.5 space-y-1">
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} className="text-slate-600 hover:text-slate-900 hover:underline">{l.label}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
-}

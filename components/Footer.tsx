@@ -116,6 +116,7 @@ export function Footer() {
           <p className={heading}>Service</p>
           <ul className={list}>
             <li><Link href="/iab-rechner" className={item}>IAB-Rechner</Link></li>
+            <li><Link href="/afa-rechner" className={item}>AfA-Rechner</Link></li>
             <li><Link href="/iab-aufloesen" className={item}>IAB auflösen</Link></li>
             <li><Link href="/so-funktionierts" className={item}>So funktioniert&apos;s</Link></li>
             <li><Link href="/ueber-uns" className={item}>Über uns</Link></li>

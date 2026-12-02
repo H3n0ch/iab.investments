@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Faq } from '@/components/Faq'
 import { FlaechenForm } from '@/components/FlaechenForm'
@@ -39,8 +40,13 @@ const FAQ: FaqItem[] = [
 export default function FlaechePage() {
   return (
     <>
-      <section className="hero-under-header bg-linear-to-br from-hero to-hero-2">
-        <div className="mx-auto max-w-3xl px-4 py-10 sm:py-14">
+      <section className="hero-under-header relative overflow-hidden bg-linear-to-br from-hero to-hero-2">
+        <div aria-hidden className="absolute inset-0">
+          <Image src="/images/photovoltaik/photovoltaik10.webp" alt="" fill priority sizes="100vw" className="object-cover" style={{ objectPosition: '60% 70%' }} />
+          {/* Mobile: even navy veil. md+: solid behind the text, opening up to the right */}
+          <div className="absolute inset-0 bg-hero/85 md:bg-transparent md:bg-linear-to-r md:from-hero md:via-hero/85 md:to-hero/40" />
+        </div>
+        <div className="relative mx-auto max-w-3xl px-4 py-10 sm:py-14">
           <nav className="text-xs text-slate-400">
             <Link href="/" className="hover:text-white">Start</Link> / Fläche verpachten
           </nav>
