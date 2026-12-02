@@ -1523,9 +1523,11 @@ export type GuideLink = { slug: string; title: string; teaser: string; icon: str
 const GUIDE_IMAGES: Record<string, string> = {
   investitionsabzugsbetrag: '/images/anfrage.jpg',
   'investitionsabzugsbetrag-beispiel': '/images/categories/mietcontainer-iab-2.webp',
+  '7g-estg': '/images/photovoltaik/de-freiflaechensolar-.jpg',
   'iab-voraussetzungen': '/images/tinyhouses/tinyhouse4.jpg',
   'sonderabschreibung-7g': '/images/categories/ladeinfrastruktur-iab-2.jpg',
   'degressive-afa-investitionsbooster': '/images/photovoltaik/photovoltaik3.jpg',
+  investitionsbooster: '/images/categories/batteriespeicher-iab.webp',
   'bewegliche-wirtschaftsgueter': '/images/categories/mietcontainer-iab-2.webp',
   'iab-direktinvestment-betreibermodell': '/images/categories/batteriespeicher-iab.webp',
   'iab-rechtsform-gmbh-freiberufler': '/images/categories/werbeflaechen-iab.jpg',

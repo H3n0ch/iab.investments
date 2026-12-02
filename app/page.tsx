@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { CategoryGrid } from '@/components/CategoryGrid'
+import { CategoryIcon } from '@/components/CategoryIcon'
 import { OfferCard } from '@/components/OfferList'
 import { OfferSearch } from '@/components/OfferSearch'
 import { CATEGORIES, getCategory } from '@/lib/categories'
@@ -41,48 +42,6 @@ const svg = (children: ReactNode, className = 'h-7 w-7') => (
   </svg>
 )
 
-// Line icons per investment good (the emoji in lib/categories.ts stays for other places)
-const CATEGORY_ICONS: Record<string, ReactNode> = {
-  'photovoltaik-iab': (
-    <>
-      <path d="M3 17l2.5-9h13L21 17z" />
-      <path d="M4.3 12.5h15.4M9 8l-1 9M15 8l1 9M12 17v4M8.5 21h7" />
-    </>
-  ),
-  'batteriespeicher-iab': (
-    <>
-      <rect x="6" y="4" width="12" height="17" rx="2" />
-      <path d="M10 2.5h4M12.5 9l-2 3.5h3l-2 3.5" />
-    </>
-  ),
-  'tiny-house-iab': (
-    <>
-      <path d="M3 11l9-7 9 7" />
-      <path d="M5 9.5V18h14V9.5M10 18v-4.5h4V18M3 21h18" />
-      <circle cx="7.5" cy="20" r="1" />
-      <circle cx="16.5" cy="20" r="1" />
-    </>
-  ),
-  'ladeinfrastruktur-iab': (
-    <>
-      <rect x="4" y="3" width="10" height="18" rx="2" />
-      <path d="M2.5 21h13M14 9h2.5a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-2-2M9.5 7.5l-2 3.5h3l-2 3.5" />
-    </>
-  ),
-  'mietcontainer-iab': (
-    <>
-      <rect x="2.5" y="6" width="19" height="12" rx="1" />
-      <path d="M6.5 9v6M10 9v6M14 9v6M17.5 9v6" />
-    </>
-  ),
-  'werbeflaechen-iab': (
-    <>
-      <rect x="3" y="3.5" width="18" height="12" rx="1.5" />
-      <path d="M12 15.5V21M8 21h8M7 7.5h6M7 10.5h10" />
-    </>
-  ),
-}
-
 const TOOLS: { t: string; d: string; href: string; icon: ReactNode }[] = [
   {
     t: 'Frist-Check',
@@ -120,6 +79,17 @@ const TOOLS: { t: string; d: string; href: string; icon: ReactNode }[] = [
 ]
 
 const CHECKS = ['Alle Preise netto', 'Geprüfte Anbieter', 'Kostenlos und unverbindlich']
+
+// Line icons of the quick entry pills
+const PILL_ICONS = {
+  frist: <path d="M5.5 4.5h13a2.5 2.5 0 0 1 2.5 2.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18V7a2.5 2.5 0 0 1 2.5-2.5zM3 9.5h18M8 2.5v4M16 2.5v4M9 15l2 2 4-4" />,
+  rechner: <path d="M7 2.5h10a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h.01M12 18h3.5" />,
+  projekte: <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />,
+  aufloesen: <path d="M12 3l9.5 17h-19zM12 10v4.5M12 17.5h.01" />,
+  flaeche: <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" />,
+  steuerberater: <path d="M5 7.5h14a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9.5a2 2 0 0 1 2-2zM8.5 7.5V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 12.5h18M12 11.5v2" />,
+}
+const pillIcon = (name: keyof typeof PILL_ICONS) => svg(PILL_ICONS[name], 'h-4 w-4 shrink-0 text-emerald-700')
 
 const pill =
   'inline-flex shrink-0 items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-200'
@@ -176,29 +146,19 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Marketplace directly under the hero: photo tiles per category with goal/budget filters */}
-      <section id="projekte" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-14">
-        <div className="mb-6">
-          <h2 className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Aktuelle Projekte auf dem Marktplatz</h2>
-          <p className="mt-1 text-slate-600">Wählen Sie ein Investitionsgut und sehen Sie reale Projekte unserer Anbieter. Alle Preise netto.</p>
-        </div>
-        <CategoryGrid entries={entries} />
-      </section>
-
       {/* Entry points per intent – every visitor type gets its own door */}
-      <nav aria-label="Schnelleinstiege" className="mt-16 border-y border-slate-200 bg-white">
+      <nav aria-label="Schnelleinstiege" className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 py-4 sm:flex-wrap sm:justify-center">
           <Link href={fristHref} className={pill}>
-            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">kostenlos</span>
+            {pillIcon('frist')}
             Frist prüfen
+            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-emerald-800">kostenlos</span>
           </Link>
-          <Link href="/iab-rechner" className={pill}>IAB berechnen</Link>
-          <Link href="/angebote" className={pill}>Alle Projekte</Link>
-          <Link href="/iab-aufloesen" className={pill}>IAB auflösen</Link>
-          <Link href="/solarpark-flaeche-verpachten" className={pill}>Fläche verpachten</Link>
-          <Link href="/steuerberater" className={pill}>Für Steuerberater</Link>
-          <span aria-hidden className="mx-1 hidden w-px self-stretch bg-slate-200 sm:block" />
-          <Link href="/login" className={pill}>Meine Anfragen</Link>
+          <Link href="/iab-rechner" className={pill}>{pillIcon('rechner')}IAB berechnen</Link>
+          <Link href="/angebote" className={pill}>{pillIcon('projekte')}Alle Projekte</Link>
+          <Link href="/iab-aufloesen" className={pill}>{pillIcon('aufloesen')}IAB auflösen</Link>
+          <Link href="/solarpark-flaeche-verpachten" className={pill}>{pillIcon('flaeche')}Fläche verpachten</Link>
+          <Link href="/steuerberater" className={pill}>{pillIcon('steuerberater')}Für Steuerberater</Link>
         </div>
       </nav>
 
@@ -217,6 +177,15 @@ export default async function Home() {
         </Link>
       )}
 
+      {/* Marketplace under the entry points and the deadline strip: photo tiles per category with goal/budget filters */}
+      <section id="projekte" className="mx-auto max-w-6xl scroll-mt-20 px-4 pt-14">
+        <div className="mb-6">
+          <h2 className="text-2xl font-normal tracking-tight text-slate-900 sm:text-3xl">Aktuelle Projekte auf dem Marktplatz</h2>
+          <p className="mt-1 text-slate-600">Wählen Sie ein Investitionsgut und sehen Sie reale Projekte unserer Anbieter. Alle Preise netto.</p>
+        </div>
+        <CategoryGrid entries={entries} />
+      </section>
+
       {/* Tools */}
       <section className="mx-auto max-w-5xl px-4 pt-16">
         <div className="text-center">
@@ -225,10 +194,10 @@ export default async function Home() {
         </div>
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {tools.map((t) => (
-            <Link key={t.t} href={t.href} className="group rounded-lg border border-slate-200 bg-white p-4 transition-colors hover:border-slate-400">
-              <span className="text-slate-700">{svg(t.icon)}</span>
+            <Link key={t.t} href={t.href} className="group rounded-lg border border-slate-200 bg-slate-100 p-4 transition-colors hover:border-slate-300 hover:bg-slate-200">
+              <span className="text-emerald-700">{svg(t.icon)}</span>
               <p className="mt-3 font-semibold text-slate-900 group-hover:text-emerald-700">{t.t}</p>
-              <p className="mt-0.5 text-[13px] text-slate-500">{t.d}</p>
+              <p className="mt-0.5 text-[13px] text-slate-600">{t.d}</p>
             </Link>
           ))}
         </div>
@@ -248,11 +217,11 @@ export default async function Home() {
               <Link
                 key={c.slug}
                 href={`/${c.slug}`}
-                className="group flex flex-col items-center rounded-lg border border-slate-200 bg-white px-3 py-5 text-center transition-colors hover:border-slate-400"
+                className="group flex flex-col items-center rounded-lg border border-slate-200 bg-slate-100 px-3 py-5 text-center transition-colors hover:border-slate-300 hover:bg-slate-200"
               >
-                <span className="text-slate-700 group-hover:text-emerald-700">{svg(CATEGORY_ICONS[c.slug] ?? <circle cx="12" cy="12" r="8" />, 'h-8 w-8')}</span>
+                <span className="text-emerald-700"><CategoryIcon slug={c.slug} className="h-8 w-8" /></span>
                 <span className="mt-3 text-sm font-semibold leading-tight text-slate-900">{c.name}</span>
-                <span className="mt-1 text-xs text-slate-500">
+                <span className="mt-1 text-xs text-slate-600">
                   {soon ? 'Bald verfügbar' : `${e.live} ${e.live === 1 ? 'Projekt' : 'Projekte'}`}
                 </span>
               </Link>
@@ -262,7 +231,7 @@ export default async function Home() {
         <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-slate-600">
           {CHECKS.map((c) => (
             <li key={c} className="flex items-center gap-2">
-              {svg(<path d="M5 12.5l4.5 4.5L19 7.5" />, 'h-4 w-4 text-slate-900')}
+              {svg(<path d="M5 12.5l4.5 4.5L19 7.5" />, 'h-4 w-4 text-emerald-700')}
               {c}
             </li>
           ))}

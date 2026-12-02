@@ -41,15 +41,15 @@ export function AuthNav() {
   const redirect = pathname && !['/login', '/registrieren'].includes(pathname) ? `?redirectTo=${encodeURIComponent(pathname)}` : ''
   return (
     <>
-      {/* No account is needed to inquire – the login only serves returning visitors, so it is named after what they find */}
+      {/* No account is needed to inquire – the login only unlocks offer details for existing accounts (there is no list of inquiries) */}
       <Link
         href={`/login${redirect}`}
-        aria-label="Meine Anfragen"
-        title="Meine Anfragen"
+        aria-label="Anmelden"
+        title="Anmelden"
         className={`${pill} w-11 justify-center px-0 lg:w-12 2xl:w-auto 2xl:px-5`}
       >
         <UserIcon />
-        <span className="hidden 2xl:inline">Meine Anfragen</span>
+        <span className="hidden 2xl:inline">Anmelden</span>
       </Link>
       {/* The one main action across the site: the deadline check. Phones: in the header's menu instead. */}
       <Link href={fristCheckHref()} className={`${register} hidden sm:flex`}>

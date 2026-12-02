@@ -13,9 +13,26 @@ const BUDGETS = [
   { value: 50000, label: 'bis 50.000 €' },
 ]
 
+// Line icons of the filter chips, same look as the quick entry pills on the home page
+const CHIP_ICONS: Record<Goal | 'alle' | 'budget', string> = {
+  alle: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  rendite: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+  eigennutzung: 'M3 21h18M5 21V10l5 3v-3l5 3V4h4v17M9 17h.01M13 17h.01',
+  steuer: 'M19 5L5 19M7 9.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM17 19.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  budget: 'M18 6.5A7 7 0 0 0 7 12a7 7 0 0 0 11 5.5M4 10.5h9M4 13.5h9',
+}
+
+function ChipIcon({ name }: { name: keyof typeof CHIP_ICONS }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 shrink-0 text-emerald-700" aria-hidden>
+      <path d={CHIP_ICONS[name]} />
+    </svg>
+  )
+}
+
 const chip = (on: boolean) =>
-  `whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium transition-colors ${
-    on ? 'border-slate-800 bg-slate-800 text-white' : 'border-slate-300 bg-white text-slate-600 hover:border-slate-400'
+  `inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${
+    on ? 'border-emerald-300 bg-emerald-100 text-emerald-900' : 'border-slate-200 bg-slate-100 text-slate-700 hover:border-slate-300 hover:bg-slate-200'
   }`
 
 /** `entries`: entry ticket and live offers per category from the real projects (lib/offer-ref.ts → categoryEntries) */
@@ -31,17 +48,20 @@ export function CategoryGrid({ entries }: { entries?: Record<string, CategoryEnt
   return (
     <>
       <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-        <button type="button" onClick={() => setGoal(null)} className={chip(goal === null)}>
+        <button type="button" aria-pressed={goal === null} onClick={() => setGoal(null)} className={chip(goal === null)}>
+          <ChipIcon name="alle" />
           Alle
         </button>
         {GOALS.map((g) => (
-          <button key={g.value} type="button" onClick={() => setGoal(goal === g.value ? null : g.value)} className={chip(goal === g.value)}>
+          <button key={g.value} type="button" aria-pressed={goal === g.value} onClick={() => setGoal(goal === g.value ? null : g.value)} className={chip(goal === g.value)}>
+            <ChipIcon name={g.value} />
             {g.label}
           </button>
         ))}
         <span className="mx-1 hidden w-px bg-slate-200 sm:block" />
         {BUDGETS.slice(1).map((b) => (
-          <button key={b.value} type="button" onClick={() => setBudget(budget === b.value ? 0 : b.value)} className={chip(budget === b.value)}>
+          <button key={b.value} type="button" aria-pressed={budget === b.value} onClick={() => setBudget(budget === b.value ? 0 : b.value)} className={chip(budget === b.value)}>
+            <ChipIcon name="budget" />
             {b.label}
           </button>
         ))}

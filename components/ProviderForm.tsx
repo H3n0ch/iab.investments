@@ -119,7 +119,7 @@ export function ProviderForm() {
         </div>
       </fieldset>
 
-      <div className="rounded-xl bg-slate-50 p-3">
+      <div className="rounded-xl border border-slate-200 bg-white p-3">
         <label className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600">
           <input type="checkbox" name="consent_privacy" className="mt-0.5 h-4 w-4 shrink-0 accent-emerald-600" />
           <span>
@@ -143,7 +143,7 @@ export function ProviderForm() {
       >
         {pending ? 'Wird gesendet…' : 'Produkt einreichen'}
       </button>
-      <p className="text-center text-xs text-slate-400">Die Einreichung ist unverbindlich. Wir melden uns persönlich.</p>
+      <p className="text-center text-xs text-slate-600">Die Einreichung ist unverbindlich. Wir melden uns persönlich.</p>
     </form>
   )
 }

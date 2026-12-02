@@ -120,7 +120,7 @@ export function Footer() {
             <li><Link href="/iab-aufloesen" className={item}>IAB auflösen</Link></li>
             <li><Link href="/so-funktionierts" className={item}>So funktioniert&apos;s</Link></li>
             <li><Link href="/ueber-uns" className={item}>Über uns</Link></li>
-            <li><Link href="/login" className={item}>Meine Anfragen</Link></li>
+            <li><Link href="/login" className={item}>Anmelden</Link></li>
             <li><Link href="/solarpark-flaeche-verpachten" className={item}>Fläche verpachten</Link></li>
             <li><Link href="/anbieter" className={item}>Für Anbieter</Link></li>
             <li><Link href="/steuerberater" className={item}>Für Steuerberater</Link></li>

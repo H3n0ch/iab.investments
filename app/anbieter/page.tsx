@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
+import { CategoryIcon } from '@/components/CategoryIcon'
 import { Faq } from '@/components/Faq'
 import { ProviderForm } from '@/components/ProviderForm'
 import { CATEGORIES } from '@/lib/categories'
@@ -83,15 +84,15 @@ export default function AnbieterPage() {
 
         <section>
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">So läuft die Zusammenarbeit</h2>
-          <ol className="mt-5 space-y-5">
+          <ol className="mt-5 space-y-3">
             {[
               ['Produkt einreichen', 'Beschreiben Sie Ihr Produkt im Formular unten: Was erwirbt der Kunde, wie funktioniert das Modell, was kostet der Einstieg und wann kann geliefert werden?'],
               ['Sichtung und Gespräch', 'Wir prüfen, ob die Angaben vollständig sind und ob es sich um ein bewegliches Wirtschaftsgut handelt, das grundsätzlich für den IAB infrage kommt. Danach sprechen wir persönlich über Details und Konditionen.'],
               ['Freischaltung', 'Wir legen Ihr Angebot in der passenden Kategorie an und schalten es frei. Ab dann ist es für Interessenten sichtbar.'],
               ['Anfragen erhalten', 'Interessenten, die in die Weitergabe ihrer Daten eingewilligt haben, leiten wir an Sie weiter. Beratung, Angebot und Vertrag laufen direkt zwischen Ihnen und dem Kunden.'],
             ].map(([t, d], i) => (
-              <li key={t} className="flex gap-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-sm font-bold text-white">{i + 1}</span>
+              <li key={t} className="flex gap-4 rounded-lg border border-slate-200 bg-slate-100 p-4">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-sm font-bold text-emerald-800">{i + 1}</span>
                 <div>
                   <p className="font-semibold text-slate-900">{t}</p>
                   <p className="mt-1">{d}</p>
@@ -107,7 +108,7 @@ export default function AnbieterPage() {
             Unsere Besucher vertrauen darauf, dass die Angebote auf iab.investments zu ihrem Anliegen passen. Deshalb schalten wir nur
             Produkte frei, die einige Grundanforderungen erfüllen:
           </p>
-          <ul className="mt-3 list-disc space-y-1.5 pl-5">
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 marker:text-emerald-700">
             <li>
               Der Kunde erwirbt ein konkretes, eindeutig zugeordnetes{' '}
               <Link href="/ratgeber/bewegliche-wirtschaftsgueter" className="font-medium text-emerald-700 underline underline-offset-2">
@@ -139,7 +140,8 @@ export default function AnbieterPage() {
           <ul className="mt-4 flex flex-wrap gap-2">
             {CATEGORIES.map((c) => (
               <li key={c.slug}>
-                <Link href={`/${c.slug}`} className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:border-slate-400">
+                <Link href={`/${c.slug}`} className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-200">
+                  <CategoryIcon slug={c.slug} className="h-4 w-4 shrink-0 text-emerald-700" />
                   {c.name}
                 </Link>
               </li>
@@ -148,9 +150,9 @@ export default function AnbieterPage() {
         </section>
 
         <section id="einreichen" className="scroll-mt-20">
-          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="rounded-2xl border border-slate-200 bg-slate-100 p-5 sm:p-6">
             <h2 className="text-xl font-bold text-slate-900">Produkt einreichen</h2>
-            <p className="mb-5 mt-1 text-sm text-slate-500">
+            <p className="mb-5 mt-1 text-sm text-slate-600">
               Je vollständiger Ihre Angaben, desto schneller können wir freischalten. Pflichtfelder sind mit * markiert.
             </p>
             <ProviderForm />
@@ -159,7 +161,7 @@ export default function AnbieterPage() {
 
         <section>
           <h2 className="mb-5 text-2xl font-bold tracking-tight text-slate-900">Fragen von Anbietern</h2>
-          <Faq items={PROVIDER_FAQ} />
+          <Faq items={PROVIDER_FAQ} tinted />
         </section>
       </div>
     </>

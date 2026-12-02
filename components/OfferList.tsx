@@ -271,20 +271,20 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
         {!price && kwpPrice ? (
           <div className={compact ? 'flex flex-col' : 'flex flex-col items-end'}>
             <div className="flex items-baseline gap-1.5">
-              <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>ca.</span>
+              <span className={`text-slate-600 ${compact ? 'text-xs' : 'text-sm'}`}>ca.</span>
               <span className={`font-bold text-slate-900 ${compact ? 'text-xl' : 'text-2xl'}`}>{kwpPrice}</span>
             </div>
-            <span className="text-xs text-slate-400">je kWp netto</span>
+            <span className="text-xs text-slate-600">je kWp netto</span>
           </div>
         ) : (
           <div className={compact ? 'flex flex-col' : 'flex flex-col items-end'}>
             <div className="flex items-baseline gap-1.5">
-              <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>{price && estimate ? 'ab ca.' : 'ab'}</span>
+              <span className={`text-slate-600 ${compact ? 'text-xs' : 'text-sm'}`}>{price && estimate ? 'ab ca.' : 'ab'}</span>
               <span className={`font-bold text-slate-900 ${compact ? 'text-xl' : 'text-2xl'}`}>{price ?? 'auf Anfrage'}</span>
-              {price && <span className={`text-slate-400 ${compact ? 'text-xs' : 'text-sm'}`}>netto</span>}
+              {price && <span className={`text-slate-600 ${compact ? 'text-xs' : 'text-sm'}`}>netto</span>}
             </div>
             {price && size && (
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-600">
                 für <span className="font-semibold text-slate-700">{size}</span>
               </span>
             )}
@@ -295,7 +295,7 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
         )}
       </div>
       {share && (compact ? (
-        <p className="text-xs leading-snug text-slate-500">
+        <p className="text-xs leading-snug text-slate-600">
           Paket <span className="font-semibold text-slate-700">{share.pkg}</span> von{' '}
           <span className="font-semibold text-slate-700">{share.total}</span> Gesamtanlage
         </p>
@@ -308,8 +308,8 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
   // Desktop: the entry package as a share of the whole system. Full track = total size, green = smallest package.
   const shareBar = ({ pkg, total, share: frac }: { pkg: string; total: string; share: number }) => (
     <div className="mt-2 w-full">
-      <div className="relative h-2 w-full overflow-hidden rounded-full bg-slate-100" aria-hidden>
-        <span className="animate-bar-grow absolute inset-0 origin-left rounded-full bg-emerald-100" />
+      <div className="relative h-2 w-full overflow-hidden rounded-full bg-slate-200" aria-hidden>
+        <span className="animate-bar-grow absolute inset-0 origin-left rounded-full bg-emerald-200" />
         <span
           className="animate-bar-grow-late absolute inset-y-0 left-0 origin-left rounded-full bg-emerald-600"
           style={{ width: `${Math.max(frac * 100, 4)}%` }}
@@ -317,15 +317,15 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
       </div>
       <dl className="mt-2 space-y-1 text-xs leading-snug">
         <div className="flex items-center justify-between gap-2">
-          <dt className="flex items-center gap-1.5 text-slate-500">
+          <dt className="flex items-center gap-1.5 text-slate-600">
             <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-600" />
             Kleinstes Paket
           </dt>
           <dd className="font-semibold text-emerald-700">{pkg}</dd>
         </div>
         <div className="flex items-center justify-between gap-2">
-          <dt className="flex items-center gap-1.5 text-slate-500">
-            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-100" />
+          <dt className="flex items-center gap-1.5 text-slate-600">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-200" />
             Gesamtanlage
           </dt>
           <dd className="font-semibold text-slate-700">{total}</dd>
@@ -347,7 +347,7 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
   return (
     <Link
       href={offerPath(c.slug, o)}
-      className="group block h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow duration-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:h-auto"
+      className="group block h-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 transition duration-300 hover:border-slate-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 sm:h-auto"
     >
       <div className="flex h-full flex-col sm:h-auto sm:flex-row">
         {/* ── Image ─────────────────────────────── */}
@@ -409,7 +409,7 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
         <div className="flex min-w-0 flex-1 flex-col px-4 py-4 sm:px-5">
           <div className="space-y-2.5">
             <div className="flex items-start justify-between gap-2">
-              <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-400">
+              <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-slate-600">
                 <Flag code={o.country} /> {o.location ?? countryName(o.country)}
               </p>
               <span className="sm:hidden">{iabBadge(true)}</span>
@@ -428,7 +428,7 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
                 <span className="rounded-sm bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700 sm:text-sm">Verfügbar</span>
               )}
               {o.availability && !soldOut && (
-                <span className="rounded border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-600 sm:text-sm">{o.availability}</span>
+                <span className="rounded border border-slate-200 bg-white px-2 py-0.5 text-xs text-slate-600 sm:text-sm">{o.availability}</span>
               )}
             </div>
 
@@ -436,7 +436,7 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
               {facts.length > 0 ? (
                 facts.map((f) => (
                   <span key={f.label}>
-                    <span className="text-slate-400">{f.label}:</span> <span className="font-semibold">{f.value}</span>
+                    <span className="text-slate-600">{f.label}:</span> <span className="font-semibold">{f.value}</span>
                   </span>
                 ))
               ) : (
@@ -444,23 +444,26 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
               )}
             </div>
 
-            {excerpt && <p className="line-clamp-2 text-xs leading-relaxed text-slate-500 sm:text-sm">{excerpt}</p>}
+            {excerpt && <p className="line-clamp-2 text-xs leading-relaxed text-slate-600 sm:text-sm">{excerpt}</p>}
           </div>
 
           {/* Mobile: price + CTA */}
           {/* mt-auto: in the carousel all slides share one height, so price + CTA line up at the bottom */}
           <div className="mt-auto pt-3 sm:hidden">
-            <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2.5">{priceBlock(true)}</div>
+            <div className="rounded-lg border border-slate-200 bg-white px-3 py-2.5">{priceBlock(true)}</div>
             <span className="mt-2 block w-full rounded-lg bg-emerald-600 px-3 py-3.5 text-center text-base font-semibold text-white transition-colors group-hover:bg-emerald-500">
               {cta}
             </span>
           </div>
 
           {/* Provider row – concrete profile (track record, size, region) without the name; the name follows in the call */}
-          <div className="mt-3 flex items-center gap-3 border-t border-slate-100 pt-3 sm:mt-auto">
+          <div className="mt-3 flex items-center gap-3 border-t border-slate-200 pt-3 sm:mt-auto">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 shrink-0 text-emerald-700" aria-hidden>
+              <path d="M12 2.5l7.5 3v6c0 4.5-3.2 8.3-7.5 10-4.3-1.7-7.5-5.5-7.5-10v-6zM8.5 12l2.5 2.5 4.5-5" />
+            </svg>
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-slate-700">{providerProfile ?? 'Anbieter geprüft nach 7 Kriterien'}</p>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-slate-600">
                 {providerProfile ? 'Geprüft nach 7 Kriterien · ' : ''}Firmenname nennen wir Ihnen im persönlichen Gespräch
               </p>
             </div>
@@ -468,7 +471,7 @@ export function OfferCard({ offer: o, category: c, priority = false }: { offer: 
         </div>
 
         {/* ── Right: badges + price + CTA (desktop) ─── */}
-        <div className="hidden w-44 shrink-0 flex-col items-end justify-between border-l border-slate-100 px-4 py-4 sm:flex lg:w-52 lg:px-5">
+        <div className="hidden w-44 shrink-0 flex-col items-end justify-between border-l border-slate-200 px-4 py-4 sm:flex lg:w-52 lg:px-5">
           {iabBadge(false)}
           <div className="mt-3 w-full">{priceBlock(false)}</div>
           <span className="mt-4 block w-full rounded-md bg-emerald-600 px-3 py-2.5 text-center text-sm font-medium text-white transition-colors group-hover:bg-emerald-500">

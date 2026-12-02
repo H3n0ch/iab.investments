@@ -26,6 +26,9 @@ const NAV = [
   { href: '/iab-aufloesen', label: 'IAB auflösen' },
 ]
 
+// Listing is free, providers pay per inquiry (see FAQ on /anbieter)
+const LISTING = { href: '/anbieter', label: 'Inserieren ab 0 €' }
+
 const SOLID = 'bg-slate-800/95 shadow-lg shadow-slate-950/20 backdrop-blur'
 
 const isActive = (pathname: string, href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`))
@@ -95,6 +98,10 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-2">
           {/* Being able to call builds trust, even if few do – shown once a number is set in lib/site.ts */}
           <PhoneLink className="hidden h-12 items-center gap-2 whitespace-nowrap px-2 text-[15px] font-semibold text-white hover:text-emerald-300 xl:flex" />
+          {/* Only where it fits next to the navigation; below lg it is in the menu */}
+          <Link href={LISTING.href} className="hidden h-12 items-center whitespace-nowrap px-2 text-[15px] font-semibold text-white underline decoration-emerald-400 decoration-2 underline-offset-[7px] transition-colors hover:text-emerald-300 xl:flex">
+            {LISTING.label}
+          </Link>
           <AuthNav />
           <button
             type="button"
@@ -114,7 +121,7 @@ export function Header() {
       {menu && !landing && (
         <nav aria-label="Hauptnavigation" className="border-t border-white/10 px-4 pb-4 lg:hidden">
           <ul className="mx-auto max-w-7xl space-y-1 pt-3">
-            {NAV.map((n) => (
+            {[...NAV, LISTING].map((n) => (
               <li key={n.href}>
                 <Link
                   href={n.href}
