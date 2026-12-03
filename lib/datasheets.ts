@@ -4,8 +4,10 @@
 //   inquiry:  value only after the inquiry; before that the label shows with a blurred fake `mask`
 //   personal: never on the page – everything that identifies the provider (operator, manufacturer,
 //             exact site). Robert passes it on in the personal call, so leads can't bypass the sale.
-// Return figures are always the provider's statement and stay gated. The price per kWp is public
-// (PV, since December 2026 – iab.investments holds a § 34f GewO licence).
+// Return figures are always the provider's statement and stay gated. For PV and storage the total price and the price per
+// kWp/kWh are public, for PV also the specific yield (since December 2026 – iab.investments holds a § 34f GewO licence).
+// The level only applies when an offer is saved: older offers keep a value locked (with its `mask`) until then, so a
+// newly public figure never goes online without a deliberate save. Get the provider's approval first.
 
 import type { OfferFact } from '@/lib/supabase/types'
 
@@ -34,7 +36,7 @@ const pv: DatasheetSection[] = [
       { key: 'status', label: 'Status', level: 'public', placeholder: 'Inbetriebnahme geplant Q4 2026' },
       { key: 'netzanschluss', label: 'Netzanschluss', level: 'public', placeholder: 'voraussichtlich Q4 2026' },
       { key: 'einspeisung', label: 'Einspeiseart', level: 'public', placeholder: 'EEG gem. Solarpaket 1' },
-      { key: 'ertrag', label: 'Spez. Jahresertrag', level: 'inquiry', placeholder: '1.048 kWh/kWp', mask: '0.000 kWh/kWp' },
+      { key: 'ertrag', label: 'Spez. Jahresertrag', level: 'public', placeholder: '1.048 kWh/kWp', mask: '0.000 kWh/kWp' },
       { key: 'dc_fertig', label: 'DC-Fertigstellung (lt. Exposé)', level: 'inquiry', placeholder: '09/2026', mask: '00/0000' },
       { key: 'standort_exakt', label: 'Genauer Standort', level: 'personal', placeholder: '92275 Hirschbach', mask: '00000 Musterort' },
     ],
@@ -43,7 +45,7 @@ const pv: DatasheetSection[] = [
     title: 'Kauf',
     fields: [
       { key: 'paket', label: 'Kleinstes Paket', level: 'public', placeholder: 'ab 100 kWp bzw. Gesamtpark' },
-      { key: 'kaufpreis', label: 'Kaufpreis netto (gesamt)', level: 'inquiry', placeholder: '5.946.048 €', mask: '0.000.000 €' },
+      { key: 'kaufpreis', label: 'Kaufpreis netto (gesamt)', level: 'public', placeholder: '5.946.048 €', mask: '0.000.000 €' },
       { key: 'preis_kwp', label: 'Preis je kWp', level: 'public', placeholder: '1.200 € je kWp', card: true },
       { key: 'gesamtkaufpreis', label: 'Gesamtkaufpreis inkl. Nebenkosten', level: 'inquiry', placeholder: '7.075.797 €', mask: '0.000.000 €' },
       { key: 'rendite', label: 'Nachkostenrendite 1. Jahr (lt. Anbieter)', level: 'inquiry', placeholder: '8,5 %', mask: '0,0 %' },
@@ -86,8 +88,8 @@ const speicher: DatasheetSection[] = [
     title: 'Kauf',
     fields: [
       { key: 'paket', label: 'Kleinstes Paket', level: 'public', placeholder: 'ab 250 kWh' },
-      { key: 'kaufpreis', label: 'Kaufpreis netto (gesamt)', level: 'inquiry', placeholder: '3.200.000 €', mask: '0.000.000 €' },
-      { key: 'preis_kwh', label: 'Preis je kWh', level: 'inquiry', placeholder: '320 € je kWh', mask: '000 € je kWh' },
+      { key: 'kaufpreis', label: 'Kaufpreis netto (gesamt)', level: 'public', placeholder: '3.200.000 €', mask: '0.000.000 €' },
+      { key: 'preis_kwh', label: 'Preis je kWh', level: 'public', placeholder: '320 € je kWh', mask: '000 € je kWh' },
       { key: 'rendite', label: 'Rendite 1. Jahr (lt. Anbieter)', level: 'inquiry', placeholder: '9 %', mask: '0,0 %' },
     ],
   },
@@ -236,7 +238,7 @@ export function packageShare(publicFacts: OfferFact[]): { pkg: string; total: st
   return pkgLabel ? { pkg: pkgLabel, total: totalLabel, share: pkg.amount / total.amount } : null
 }
 
-/** Entry ticket is an estimate when the price per kWp or the package size is marked "(Schätzwert)" */
+/** Entry ticket is an estimate when the price per kWp or kWh or the package size is marked "(Schätzwert)" */
 export function isEstimate(publicFacts: OfferFact[]): boolean {
-  return publicFacts.some((f) => (f.key === 'preis_kwp' || f.key === 'paket') && /schätz/i.test(f.value))
+  return publicFacts.some((f) => (f.key === 'preis_kwp' || f.key === 'preis_kwh' || f.key === 'paket') && /schätz/i.test(f.value))
 }

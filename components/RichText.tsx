@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 
 const TOKEN = /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g
 
-/** Renders the inline marks used in lib/wissen.ts: [Linktext](/pfad) and **fett** */
+/** Renders the inline marks used in lib/wissen.ts: [Linktext](/pfad) and **fett**, also **[fetter Link](/pfad)** */
 export function RichText({ text }: { text: string }): ReactNode {
   return text.split(TOKEN).map((part, i) => {
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
@@ -15,7 +15,7 @@ export function RichText({ text }: { text: string }): ReactNode {
       )
     }
     if (part.startsWith('**') && part.endsWith('**')) {
-      return <strong key={i} className="font-semibold text-slate-900">{part.slice(2, -2)}</strong>
+      return <strong key={i} className="font-semibold text-slate-900"><RichText text={part.slice(2, -2)} /></strong>
     }
     return part
   })

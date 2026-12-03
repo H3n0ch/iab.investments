@@ -1,5 +1,6 @@
 // Cost of letting an IAB lapse (/iab-aufloesen). A calculation aid, not tax advice.
 // Reversal happens in the formation year; interest under § 233a AO runs from 15 months after that year ends
+// (longer for 2020–2024, Art. 97 § 36 Abs. 3 Nr. 7 EGAO)
 // (§ 7g Abs. 3 Satz 4 EStG excludes § 233a Abs. 2a AO, so the interest runs from the formation year).
 import { totalTax, type TaxYear } from './tax'
 
@@ -8,8 +9,20 @@ export const INTEREST_PER_MONTH = 0.0015
 /** Assumption: the amended assessment arrives about this many months after the deadline */
 export const ASSESSMENT_DELAY_MONTHS = 6
 
+/** Months after the end of the formation year until interest runs: 15, extended for 2020–2024 (Art. 97 § 36 Abs. 3 Nr. 7 EGAO) */
+const INTEREST_FREE_MONTHS: Record<number, number> = { 2020: 21, 2021: 21, 2022: 20, 2023: 18, 2024: 17 }
+
+export function interestFreeMonths(formationYear: number): number {
+  return INTEREST_FREE_MONTHS[formationYear] ?? 15
+}
+
 export function interestStart(formationYear: number): Date {
-  return new Date(formationYear + 2, 3, 1) // 1 April, two years later = 15 months after 31.12.
+  return new Date(formationYear + 1, interestFreeMonths(formationYear), 1)
+}
+
+/** e.g. „1. Juli 2025“ */
+export function formatInterestStart(formationYear: number): string {
+  return interestStart(formationYear).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
 /** Assumed end of the interest period: deadline (31.12. of year + 3) plus the assessment delay */

@@ -9,7 +9,7 @@ import { KeyFacts, QuickAnswer, Section, Sources, TextLink, Toc } from '@/compon
 import { CalcHero } from '@/components/seo/CalcHero'
 import { ProjectPreview } from '@/components/seo/ProjectPreview'
 import { ZinsTimeline } from '@/components/seo/ZinsTimeline'
-import { lapseCost } from '@/lib/aufloesen'
+import { interestStart, lapseCost } from '@/lib/aufloesen'
 import { CATEGORIES } from '@/lib/categories'
 import type { FaqItem } from '@/lib/faq'
 import { formatDeadline, fristPath, iabYears } from '@/lib/iab'
@@ -44,7 +44,7 @@ const FAQ: FaqItem[] = [
   },
   {
     q: 'Wie hoch sind die Zinsen, wenn der IAB aufgelöst wird?',
-    a: '0,15 % pro vollem Monat auf die Einkommensteuer-Nachzahlung, also 1,8 % pro Jahr. Der Zinslauf beginnt 15 Monate nach Ende des Jahres, in dem der IAB gebildet wurde. Bei einem IAB aus 2023 laufen die Zinsen also ab April 2025.',
+    a: '0,15 % pro vollem Monat auf die Einkommensteuer-Nachzahlung, also 1,8 % pro Jahr. Der Zinslauf beginnt regulär 15 Monate nach Ende des Jahres, in dem der IAB gebildet wurde. Für 2020 bis 2024 gelten längere Übergangsfristen: Bei einem IAB aus 2023 laufen die Zinsen ab Juli 2025, bei einem IAB aus 2024 ab Juni 2026.',
   },
   {
     q: 'Muss ich die Auflösung dem Finanzamt melden?',
@@ -143,7 +143,7 @@ export default async function IabAufloesenPage() {
           items={[
             <>Frist: Ende des <strong>dritten Wirtschaftsjahres</strong> nach der Bildung, für den IAB {urgent} also der {formatDeadline(urgent)}.</>,
             <>Kosten der Auflösung: Steuernachzahlung im Bildungsjahr plus <strong>0,15 % Zinsen pro Monat</strong> (1,8 % pro Jahr).</>,
-            <>Die Zinsen laufen <strong>rückwirkend</strong> ab dem 1. April des zweiten Jahres nach der Bildung.</>,
+            <>Die Zinsen laufen <strong>rückwirkend</strong>, regulär ab dem 1. April des zweiten Jahres nach der Bildung, für IAB bis 2024 etwas später.</>,
             <>Vermeiden: bis Fristende ein bewegliches Wirtschaftsgut für <strong>mindestens das Doppelte des IAB</strong> anschaffen. Es zählt die Lieferung.</>,
             <>Teilweise investiert? Dann wird nur der ungenutzte Rest aufgelöst. Freiwillig auflösen ist jederzeit möglich.</>,
           ]}
@@ -182,19 +182,19 @@ export default async function IabAufloesenPage() {
                       <Link href={fristPath(y)} className="font-medium text-emerald-700 underline underline-offset-2">Wirtschaftsjahr {y}</Link>
                     </td>
                     <td className="px-4 py-2.5 font-semibold text-slate-900">{formatDeadline(y)}</td>
-                    <td className="px-4 py-2.5">01.04.{y + 2}</td>
+                    <td className="px-4 py-2.5">{interestStart(y).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="text-sm text-slate-500">Quelle: § 7g Abs. 3 EStG, § 233a AO. Bei abweichendem Wirtschaftsjahr verschieben sich die Daten.</p>
+          <p className="text-sm text-slate-500">Quelle: § 7g Abs. 3 EStG, § 233a AO, Art. 97 § 36 EGAO. Bei abweichendem Wirtschaftsjahr verschieben sich die Daten.</p>
         </Section>
 
         <Section id="kosten" title="Was die Auflösung kostet: Nachzahlung und Zinsen">
           <p>
             Zur Steuernachzahlung kommen Zinsen nach § 233a AO von <strong>0,15 % pro vollem Monat</strong>. Das Besondere beim IAB: Der Zinslauf beginnt
-            nicht erst mit der Auflösung, sondern schon 15 Monate nach Ende des Bildungsjahres.
+            nicht erst mit der Auflösung, sondern schon 15 Monate nach Ende des Bildungsjahres (für 2023: 18 Monate, für 2024: 17 Monate).
           </p>
           <ZinsTimeline year={exampleYear} />
           <h3 className="pt-2 text-lg font-bold text-slate-900">Beispielrechnung: IAB von 50.000 € auflösen</h3>

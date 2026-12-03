@@ -50,7 +50,7 @@ export const CATEGORIES: Category[] = [
     name: 'Batteriespeicher',
     short: 'Großspeicher-Anteile oder Gewerbespeicher für den eigenen Betrieb',
     icon: '🔋',
-    minInvestment: 50000,
+    minInvestment: 100000,
     yieldProfile: 'Stromhandel / Netzdienstleistungen / Eigenverbrauch',
     cardFacts: [['Lebensdauer', '10–15 Jahre, 6.000+ Zyklen'], ['Einsatz', 'Eigener Betrieb oder Speicherpark']],
     effort: 'gering',
@@ -85,6 +85,10 @@ export const CATEGORIES: Category[] = [
         a: 'Ein Gewerbespeicher steht in Ihrem Betrieb und senkt dort Stromkosten, etwa durch Lastspitzenkappung. Beim Großspeicher-Investment erwerben Sie Speichereinheiten in einem netzgekoppelten Speicherpark, der Erlöse aus Stromhandel und Netzdienstleistungen erzielt.',
       },
       {
+        q: 'Ab welchem Betrag ist ein Batteriespeicher-Investment möglich?',
+        a: 'Beim Direktkauf einer Speichereinheit nennen viele Anbieter 100.000 € bis 200.000 € netto als Einstieg. Einzelne Angebote liegen darunter. Ein Gewerbespeicher für den eigenen Betrieb kann je nach Größe ebenfalls weniger kosten.',
+      },
+      {
         q: 'Wie lange halten Batteriespeicher?',
         a: 'Moderne Lithium-Eisenphosphat-Speicher sind meist auf 6.000 bis 10.000 Ladezyklen bzw. 10 bis 15 Jahre ausgelegt. Achten Sie auf Garantie und zugesicherte Restkapazität.',
       },
@@ -101,7 +105,7 @@ export const CATEGORIES: Category[] = [
     name: 'PV-Direktinvestment',
     short: 'Eigene Module in einem professionell betriebenen Solarpark',
     icon: '☀️',
-    minInvestment: 25000,
+    minInvestment: 100000,
     yieldProfile: 'Einspeisevergütung / Direktvermarktung',
     cardFacts: [['Nutzungsdauer', '20 Jahre lt. AfA-Tabelle'], ['Eigenes Dach', 'nicht nötig']],
     effort: 'gering',
@@ -133,7 +137,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: 'Ab welchem Betrag ist ein PV-Direktinvestment möglich?',
-        a: 'Viele Anbieter starten bei etwa 25.000 € netto für ein Modulpaket. Größere Pakete ab 50.000 € sind üblich, wenn ein höherer IAB investiert werden soll.',
+        a: 'Viele Anbieter starten bei 100.000 bis 200.000 €, einzelne schon ab rund 50.000 €. Was genau möglich ist, hängt vom Projekt und von der Paketgröße ab.',
       },
       {
         q: 'Wie werden die Erträge bei PV-Direktinvestments erzielt?',
@@ -143,13 +147,13 @@ export const CATEGORIES: Category[] = [
   },
   {
     slug: 'tiny-house-iab',
-    typical: { rendite: 'häufig 4–7 % p.a. lt. Anbietern', betrieb: 'Betreiber übernimmt Vermietung, Reinigung und Instandhaltung', kosten: 'Provision des Betreibers, Höhe laut Betreibervertrag' },
+    typical: { rendite: 'bis zu 10 % p.a. lt. Anbietern', betrieb: 'Betreiber übernimmt Vermietung, Reinigung und Instandhaltung', kosten: 'Provision des Betreibers, Höhe laut Betreibervertrag' },
     name: 'Mobile Tiny Houses',
     short: 'Tiny Houses auf Rädern zur Vermietung an Feriengäste oder Arbeitskräfte',
     icon: '🏡',
     minInvestment: 75000,
     yieldProfile: 'Mieteinnahmen über Betreiber',
-    cardFacts: [['Rendite lt. Anbietern', 'häufig 4–7 % p.a.'], ['Betrieb', 'Vermietung & Pflege durch Betreiber']],
+    cardFacts: [['Rendite lt. Anbietern', 'bis zu 10 % p.a.'], ['Betrieb', 'Vermietung & Pflege durch Betreiber']],
     effort: 'mittel',
     goals: ['rendite', 'eigennutzung'],
     gradient: 'from-lime-300 via-emerald-300 to-teal-400',
@@ -179,7 +183,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: 'Wie hoch ist die Rendite bei vermieteten Tiny Houses?',
-        a: 'Das hängt von Standort, Auslastung und Betreibervertrag ab. Anbieter nennen häufig 4 bis 7 % p.a. Lassen Sie sich Auslastungszahlen bestehender Objekte zeigen und prüfen Sie, wer Instandhaltung und Leerstand trägt.',
+        a: 'Das hängt von Standort, Auslastung und Betreibervertrag ab. Anbieter nennen bis zu 10 % p.a. Das sind Prognosen, keine Garantie. Lassen Sie sich Auslastungszahlen bestehender Objekte zeigen und prüfen Sie, wer Instandhaltung und Leerstand trägt.',
       },
       {
         q: 'Darf ich das Tiny House selbst nutzen?',
@@ -230,6 +234,8 @@ export const CATEGORIES: Category[] = [
     typical: { laufzeit: 'Nutzungsdauer oft 15 Jahre und länger', betrieb: 'Vermieter nimmt die Container in seinen Vermietpool auf', kosten: 'Verwaltungsgebühr des Vermieters' },
     name: 'Container & Modulräume',
     short: 'Büro-, Lager- und Sanitärcontainer zur Vermietung über Betreiber',
+    riskNote:
+      'Vor dem Kauf klären: Wer Container nur kauft und über einen Betreiber vermieten lässt, erzielt je nach Vertrag keine gewerblichen Einkünfte, sondern zum Beispiel sonstige Einkünfte (§ 22 Nr. 3 EStG) oder Kapitaleinkünfte. Dann ist kein IAB möglich. Lassen Sie den Vertrag vorab von Ihrem Steuerberater prüfen.',
     icon: '📦',
     minInvestment: 25000,
     yieldProfile: 'Mieteinnahmen über Vermietpool',
@@ -251,7 +257,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: 'Sind Container bewegliche Wirtschaftsgüter?',
-        a: 'Ja. Büro-, Lager- und Sanitärcontainer sind transportabel und nicht fest mit dem Grund verbunden. Sie gelten daher in der Regel als bewegliche Wirtschaftsgüter und sind für den IAB begünstigt.',
+        a: 'Ja. Büro-, Lager- und Sanitärcontainer sind transportabel und nicht fest mit dem Grund verbunden. Sie gelten daher in der Regel als bewegliche Wirtschaftsgüter. Für den IAB müssen sie außerdem zu einem Betrieb mit Gewinneinkünften gehören. Bei reiner Vermietung über einen Betreiber ist das nicht immer der Fall.',
       },
       {
         q: 'Wie funktioniert ein Container-Investment mit Vermietung?',

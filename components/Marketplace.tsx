@@ -204,7 +204,7 @@ export function Marketplace({ offers }: { offers: MarketOffer[] }) {
         {!signedIn && signedIn !== null && (
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3">
             <p className="text-sm text-emerald-900">
-              <strong>Kennzahlen, Unterlagen und Details</strong> sehen Sie nach Ihrer kostenlosen Anfrage. Kein Passwort nötig.
+              <strong>Weitere Kennzahlen, Unterlagen und Details</strong> sehen Sie nach Ihrer kostenlosen Anfrage. Kein Passwort nötig.
             </p>
             <a href="#anfrage" className="w-full rounded-lg bg-emerald-600 px-4 py-3 text-center text-base font-semibold text-white hover:bg-emerald-500 sm:w-auto sm:py-1.5 sm:text-sm">
               Unterlagen anfordern

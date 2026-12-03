@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 const MARKET_FAQ: FaqItem[] = [
   {
     q: 'Woher kommen die Projekte?',
-    a: 'Es sind reale Projekte von Anbietern, mit denen wir zusammenarbeiten und die der Darstellung zugestimmt haben. Eckdaten sehen Sie sofort. Kennzahlen, Unterlagen und den Anbieter nennen wir nach Ihrer kostenlosen Anfrage, ohne Passwort. Wir melden uns persönlich und stellen den Kontakt her.',
+    a: 'Es sind reale Projekte von Anbietern, mit denen wir zusammenarbeiten und die der Darstellung zugestimmt haben. Eckdaten sehen Sie sofort. Weitere Kennzahlen, Unterlagen und den Anbieter nennen wir nach Ihrer kostenlosen Anfrage, ohne Passwort. Wir melden uns persönlich und stellen den Kontakt her.',
   },
   {
     q: 'Sind die Preise netto oder brutto?',

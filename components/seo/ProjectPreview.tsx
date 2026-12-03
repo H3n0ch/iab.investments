@@ -88,7 +88,7 @@ export async function ProjectPreview({ slugs, title = 'Aktuelle Projekte für Ih
           )
         })}
       </div>
-      <p className="mt-2 text-[11px] text-slate-400">Kennzahlen und Unterlagen nach Ihrer kostenlosen Anfrage. Angaben der Anbieter, nicht garantiert.</p>
+      <p className="mt-2 text-[11px] text-slate-400">Weitere Kennzahlen und Unterlagen nach Ihrer kostenlosen Anfrage. Angaben der Anbieter, nicht garantiert.</p>
     </section>
   )
 }

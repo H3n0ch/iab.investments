@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ASSESSMENT_DELAY_MONTHS, INTEREST_PER_MONTH, lapseCost, lapseCostFlat, type QuickRate } from '@/lib/aufloesen'
+import { ASSESSMENT_DELAY_MONTHS, INTEREST_PER_MONTH, interestFreeMonths, lapseCost, lapseCostFlat, type QuickRate } from '@/lib/aufloesen'
 import { formatDeadline, iabDeadline, iabYears } from '@/lib/iab'
 import { eur, isTaxYear } from '@/lib/rechner'
 import type { TaxYear } from '@/lib/tax'
@@ -224,7 +224,7 @@ export function AufloesenRechner() {
             )}
             <li>
               Zinsen nach § 233a AO: {(INTEREST_PER_MONTH * 100).toLocaleString('de-DE')} % pro vollem Monat auf die Einkommensteuer-Nachzahlung, ab{' '}
-              {monthYear(r.start)} (15 Monate nach Ende des Bildungsjahres).
+              {monthYear(r.start)} ({interestFreeMonths(year)} Monate nach Ende des Bildungsjahres).
             </li>
             <li>
               Annahme: Das Finanzamt ändert den Bescheid etwa {ASSESSMENT_DELAY_MONTHS} Monate nach Fristende, bis {monthYear(r.end)}. Kommt er

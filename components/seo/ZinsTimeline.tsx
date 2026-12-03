@@ -1,4 +1,4 @@
-import { assumedAssessment, interestStart } from '@/lib/aufloesen'
+import { assumedAssessment, formatInterestStart, interestStart } from '@/lib/aufloesen'
 import { formatDeadline, iabDeadline } from '@/lib/iab'
 
 // Own graphic per page (SEO plan: unique visuals): investment window vs. interest period when the IAB lapses.
@@ -52,7 +52,7 @@ export function ZinsTimeline({ year }: { year: number }) {
         ))}
       </svg>
       <figcaption className="mt-2 text-xs text-slate-500">
-        Die Zinsen laufen rückwirkend ab dem 1. April {year + 2}, auch wenn der Bescheid erst nach Fristende kommt. Annahme: Bescheid ca. 6 Monate
+        Die Zinsen laufen rückwirkend ab dem {formatInterestStart(year)}, auch wenn der Bescheid erst nach Fristende kommt. Annahme: Bescheid ca. 6 Monate
         nach Fristende.
       </figcaption>
     </figure>

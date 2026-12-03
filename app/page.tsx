@@ -16,7 +16,7 @@ export const revalidate = 300
 
 // Canonical lives here, not in the layout: a layout canonical would be inherited by every page without its own
 export const metadata: Metadata = {
-  title: { absolute: 'IAB läuft aus? Investitionen vergleichen | iab.investments' },
+  title: { absolute: 'IAB-fähige Investments vergleichen | iab.investments' },
   description:
     'Ihr Investitionsabzugsbetrag läuft aus? In 30 Sekunden passende Wirtschaftsgüter finden: PV, Batteriespeicher, Tiny House. Kostenlos und unverbindlich.',
   alternates: { canonical: '/' },

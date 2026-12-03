@@ -110,7 +110,7 @@ export function FlaechenForm() {
         </div>
       </div>
 
-      <div className="space-y-2.5 rounded-xl bg-slate-50 p-3">
+      <div className="space-y-2.5 rounded-xl border border-slate-200 bg-white p-3">
         <label className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-600">
           <input type="checkbox" name="consent_share" className="mt-0.5 h-4 w-4 shrink-0 accent-emerald-600" />
           <span>{LAND_SHARE_TEXT} *</span>
@@ -140,7 +140,7 @@ export function FlaechenForm() {
       >
         {pending ? 'Wird gesendet…' : 'Fläche kostenlos prüfen lassen'}
       </button>
-      <p className="text-center text-xs text-slate-400">Für Sie kostenlos und unverbindlich. Wir werden von den Projektierern vergütet.</p>
+      <p className="text-center text-xs text-slate-600">Für Sie kostenlos und unverbindlich. Wir werden von den Projektierern vergütet.</p>
     </form>
   )
 }

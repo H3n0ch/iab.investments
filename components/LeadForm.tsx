@@ -8,6 +8,7 @@ import { CATEGORIES, formatEuro } from '@/lib/categories'
 import { CALL_LABEL, CONSENT_CALL_TEXT, SHARE_LABEL } from '@/lib/consent'
 import { BUDGETS, CALLBACK_TIMES, formatDeadline, iabYears, investTimings, LEGAL_FORMS } from '@/lib/iab'
 import { track } from '@/lib/track'
+import { CategoryIcon } from './CategoryIcon'
 
 // Inquiry „Unterlagen & Kalkulation anfordern“ as a quiz: one question per screen (Investitionsgut → IAB & Frist →
 // Budget → Zeitpunkt → Kontakt & Einwilligungen). Single-choice tiles move on by themselves.
@@ -45,15 +46,15 @@ const input =
 const inputOk = (ok: boolean) => (ok ? `${input} border-emerald-500 pr-10` : input)
 const label = 'mb-1.5 block text-sm font-medium text-slate-700'
 const tile = (on: boolean) =>
-  `relative flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-[15px] transition-all duration-150 active:scale-[0.97] ${
+  `relative flex min-h-14 w-full items-center gap-3 rounded-xl border-2 px-4 py-3 text-left text-[15px] transition-all duration-150 ${
     on ? 'border-emerald-600 bg-emerald-50 font-semibold text-emerald-900 shadow-sm' : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
   }`
 const pill = (on: boolean) =>
-  `min-h-12 rounded-xl border-2 px-2 py-2 text-center text-[15px] font-medium transition-all duration-150 active:scale-[0.95] ${
+  `min-h-12 rounded-xl border-2 px-2 py-2 text-center text-[15px] font-medium transition-all duration-150 ${
     on ? 'border-emerald-600 bg-emerald-50 font-semibold text-emerald-900' : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
   }`
 const primary =
-  'flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 text-base font-bold text-white shadow-sm transition-all hover:bg-emerald-500 active:scale-[0.98] disabled:opacity-50'
+  'flex min-h-13 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 text-base font-bold text-white shadow-sm transition-all hover:bg-emerald-500 disabled:opacity-50'
 const euroIn = (v: string) => Number(v.replace(/[^\d]/g, '')) || 0
 const QUICK_IAB = [10000, 25000, 50000, 100000]
 
@@ -64,12 +65,12 @@ const VALID: Record<string, (v: string) => boolean> = {
 }
 
 type Step = 'kategorie' | 'iab' | 'budget' | 'zeitpunkt' | 'kontakt'
-const STEP_HEAD: Record<Step, { emoji: string; q: string; hint: string }> = {
-  kategorie: { emoji: '🎯', q: 'Wofür interessieren Sie sich?', hint: 'Mehrfachauswahl möglich' },
-  iab: { emoji: '💶', q: 'Wie hoch ist Ihr IAB?', hint: 'Betrag und Jahr der Bildung, damit wir Ihre Frist kennen' },
-  budget: { emoji: '📊', q: 'Welches Budget planen Sie?', hint: 'Netto, inklusive Eigenkapital' },
-  zeitpunkt: { emoji: '🗓️', q: 'Wann möchten Sie investieren?', hint: 'Eine grobe Richtung reicht' },
-  kontakt: { emoji: '📬', q: 'Wohin dürfen wir die Unterlagen senden?', hint: 'Kostenlos und unverbindlich' },
+const STEP_HEAD: Record<Step, { q: string; hint: string }> = {
+  kategorie: { q: 'Wofür interessieren Sie sich?', hint: 'Mehrfachauswahl möglich' },
+  iab: { q: 'Wie hoch ist Ihr IAB?', hint: 'Betrag und Jahr der Bildung, damit wir Ihre Frist kennen' },
+  budget: { q: 'Welches Budget planen Sie?', hint: 'Netto, inklusive Eigenkapital' },
+  zeitpunkt: { q: 'Wann möchten Sie investieren?', hint: 'Eine grobe Richtung reicht' },
+  kontakt: { q: 'Wohin dürfen wir die Unterlagen senden?', hint: 'Kostenlos und unverbindlich' },
 }
 
 function Check({ className = '' }: { className?: string }) {
@@ -84,7 +85,7 @@ function Check({ className = '' }: { className?: string }) {
 const TileCheck = ({ on }: { on: boolean }) => (
   <span
     className={`ml-auto flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-      on ? 'animate-pop border-emerald-600 bg-emerald-600' : 'border-slate-300 bg-white'
+      on ? 'border-emerald-600 bg-emerald-600' : 'border-slate-300 bg-white'
     }`}
   >
     {on && <Check className="h-3.5 w-3.5 text-white" />}
@@ -95,7 +96,7 @@ const TileCheck = ({ on }: { on: boolean }) => (
 const FieldCheck = ({ show }: { show: boolean }) =>
   show ? (
     <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2">
-      <Check className="h-5 w-5 animate-pop" />
+      <Check className="h-5 w-5" />
     </span>
   ) : null
 
@@ -270,33 +271,32 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
 
   // ── Done ─────────────────────────────────────────────────
   if (done) {
-    const after: [string, string, string][] = done.shared
+    const after: [string, string][] = done.shared
       ? [
-          ['✉️', 'E-Mail bestätigen', 'Wir haben Ihnen einen Link geschickt. Erst danach geben wir etwas weiter.'],
-          ['📞', 'Kurzer Rückruf', 'Meist am nächsten Werktag, zu Budget und Frist.'],
-          ['📄', 'Unterlagen & Kalkulation', 'Passende Projekte mit allen Zahlen. Die Projektdetails sind schon jetzt freigeschaltet.'],
+          ['E-Mail bestätigen', 'Wir haben Ihnen einen Link geschickt. Erst danach geben wir etwas weiter.'],
+          ['Kurzer Rückruf', 'Meist am nächsten Werktag, zu Budget und Frist.'],
+          ['Unterlagen & Kalkulation', 'Passende Projekte mit allen Zahlen. Die Projektdetails sind schon jetzt freigeschaltet.'],
         ]
       : [
-          ['📞', 'Kurzer Rückruf', 'Meist am nächsten Werktag. Wir besprechen Budget, Frist und passende Projekte.'],
-          ['🔒', 'Keine Weitergabe', 'Ihre Angaben bleiben bei uns. Unterlagen von Anbietern gibt es erst, wenn Sie zustimmen.'],
+          ['Kurzer Rückruf', 'Meist am nächsten Werktag. Wir besprechen Budget, Frist und passende Projekte.'],
+          ['Keine Weitergabe', 'Ihre Angaben bleiben bei uns. Unterlagen von Anbietern gibt es erst, wenn Sie zustimmen.'],
         ]
     return (
       <div ref={boxRef} className="scroll-mt-24 text-center">
         <div className="relative mx-auto flex h-16 w-16 items-center justify-center">
-          <span className="animate-ping-once absolute inset-0 rounded-full bg-emerald-400/50" />
-          <span className="animate-pop relative flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 shadow-lg shadow-emerald-600/30">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600">
             <Check className="h-8 w-8 text-white" />
           </span>
         </div>
-        <p className="animate-fade-up mt-4 text-xl font-bold text-slate-900">Geschafft! Ihre Anfrage ist da.</p>
+        <p className="animate-fade-up mt-4 text-xl font-bold text-slate-900">Ihre Anfrage ist eingegangen.</p>
         <p className="animate-fade-up mt-1 text-sm text-slate-500">So geht es weiter:</p>
         <ol className="mt-4 space-y-2.5 text-left">
-          {after.map(([icon, t, d], i) => (
+          {after.map(([t, d], i) => (
             <li key={t} className="animate-fade-up flex gap-3 rounded-xl bg-slate-50 p-3" style={{ animationDelay: `${150 + i * 120}ms` }}>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-lg shadow-sm">{icon}</span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-sm font-semibold text-emerald-700 ring-1 ring-slate-200">{i + 1}</span>
               <span>
                 <span className="block text-sm font-semibold text-slate-900">
-                  {i + 1}. {t}
+                  {t}
                 </span>
                 <span className="block text-sm text-slate-500">{d}</span>
               </span>
@@ -321,7 +321,6 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
     )
   const recommended = recommendedBudget(iabEur)
   const head = STEP_HEAD[step]
-  const left = steps.length - stepNo - 1
   const catName = (slug: string) => CATEGORIES.find((c) => c.slug === slug)
 
   const toggle = (slug: string) => {
@@ -332,8 +331,8 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
     const on = selected.includes(c.slug)
     return (
       <button key={c.slug} type="button" aria-pressed={on} onClick={() => toggle(c.slug)} className={tile(on)}>
-        <span className={`text-2xl transition-transform duration-200 ${on ? 'scale-125' : ''}`} aria-hidden>
-          {c.icon}
+        <span className="shrink-0 text-emerald-700" aria-hidden>
+          <CategoryIcon slug={c.slug} className="h-7 w-7" />
         </span>
         <span className="min-w-0 leading-tight">{c.name}</span>
         <TileCheck on={on} />
@@ -346,7 +345,7 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
   if (askCategory && selected.length && stepNo > steps.indexOf('kategorie'))
     answered.push([
       'kategorie',
-      selected.length === 1 ? `${catName(selected[0])?.icon ?? ''} ${catName(selected[0])?.name ?? ''}` : `${selected.map((s) => catName(s)?.icon ?? '').join('')} ${selected.length} Investitionsgüter`,
+      selected.length === 1 ? (catName(selected[0])?.name ?? '') : `${selected.length} Investitionsgüter`,
     ])
   if (stepNo > steps.indexOf('iab')) answered.push(['iab', noIab ? 'Noch kein IAB' : `IAB ${formatEuro(iabEur)}${yearChoice ? ` · ${yearChoice}` : ''}`])
   if (stepNo > steps.indexOf('budget') && budgetValue) answered.push(['budget', BUDGETS.find((b) => b.value === budgetValue)?.label ?? ''])
@@ -363,10 +362,10 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
               ← Zurück
             </button>
           ) : (
-            <span className="font-medium text-slate-500">⚡ Dauert unter 1 Minute</span>
+            <span />
           )}
           <span className="text-xs font-semibold text-slate-500">
-            {left === 0 ? 'Letzter Schritt 🎉' : left === 1 ? 'Noch 1 Frage' : `Noch ${left} Fragen`}
+            Schritt {stepNo + 1} von {steps.length}
           </span>
         </div>
         <div className="mt-1 flex gap-1.5" aria-hidden>
@@ -384,7 +383,7 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
                 type="button"
                 onClick={() => goTo(s)}
                 title="Ändern"
-                className="animate-pop-soft flex min-h-8 items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100"
+                className="flex min-h-8 items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-800 ring-1 ring-emerald-200 hover:bg-emerald-100"
               >
                 <Check className="h-3 w-3" /> {text}
               </button>
@@ -394,10 +393,7 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
       </div>
 
       {/* Question */}
-      <div key={`q-${step}`} className="animate-slide-in mb-4 flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-2xl" aria-hidden>
-          {head.emoji}
-        </span>
+      <div key={`q-${step}`} className="mb-4">
         <div>
           <p className="text-lg font-bold leading-snug text-slate-900">{head.q}</p>
           <p className="mt-0.5 text-sm text-slate-500">
@@ -424,7 +420,6 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
             e.preventDefault()
             next()
           }}
-          className="animate-slide-in"
         >
           {step === 'kategorie' && (
             <div>
@@ -504,10 +499,7 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
               </div>
 
               {iabEur > 0 && yearChoice && !noIab && (
-                <div key={`${iabEur}-${yearChoice}`} className="animate-pop-soft flex items-center gap-3 rounded-xl bg-linear-to-r from-emerald-600 to-emerald-500 px-4 py-3 text-white shadow-sm">
-                  <span className="text-2xl" aria-hidden>
-                    ⏳
-                  </span>
+                <div key={`${iabEur}-${yearChoice}`} className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-slate-800">
                   <p className="text-sm leading-snug">
                     Ihre Frist: <strong>{formatDeadline(yearChoice)}</strong>
                     <br />
@@ -607,7 +599,6 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
             e.preventDefault()
             submit(e.currentTarget)
           }}
-          className="animate-slide-in"
         >
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
@@ -727,7 +718,7 @@ export function LeadForm({ preselected, options, source, iabAmount, year, offer,
           <button type="submit" disabled={pending} className={`${primary} mt-4`}>
             {pending ? 'Einen Moment…' : submitLabel && !/unterlagen & kalkulation anfordern/i.test(submitLabel) ? submitLabel : 'Kostenlos anfordern'}
           </button>
-          <p className="mt-2 text-center text-xs text-slate-500">🔒 Kostenlos · kein Passwort · Weitergabe nur mit Ihrer Zustimmung</p>
+          <p className="mt-2 text-center text-xs text-slate-500">Kostenlos · kein Passwort · Weitergabe nur mit Ihrer Zustimmung</p>
         </form>
       )}
     </div>

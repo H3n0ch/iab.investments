@@ -1,11 +1,13 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
+import { anchor, ArticleSections } from '@/components/ArticleSections'
 import { CategoryCard } from '@/components/CategoryCard'
 import { Faq } from '@/components/Faq'
 import { GuideCards } from '@/components/GuideCards'
 import { LeadForm } from '@/components/LeadForm'
 import { RichText } from '@/components/RichText'
+import { KeyFacts } from '@/components/seo/Blocks'
 import { CATEGORIES } from '@/lib/categories'
 import { articlePath, guidesBySlug, readingMinutes, UPDATED, type Article } from '@/lib/wissen'
 
@@ -23,16 +25,6 @@ export function articleMetadata(a: Article): Metadata {
   }
 }
 
-const anchor = (h: string) =>
-  h
-    .toLowerCase()
-    .replace(/ä/g, 'ae')
-    .replace(/ö/g, 'oe')
-    .replace(/ü/g, 'ue')
-    .replace(/ß/g, 'ss')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-
 /** tool: optional interactive block (e.g. the AfA calculator), shown right after the table of contents */
 export function ArticleView({ article: a, tool }: { article: Article; tool?: ReactNode }) {
   const categories = CATEGORIES.filter((c) => a.categories.includes(c.slug)).slice(0, 3)
@@ -40,6 +32,7 @@ export function ArticleView({ article: a, tool }: { article: Article; tool?: Rea
   const formOptions = a.categories.length ? a.categories : CATEGORIES.filter((c) => !c.comingSoon).map((c) => c.slug)
   const related = guidesBySlug(a.related)
   const url = `${APP_URL}${articlePath(a)}`
+  const updated = a.updated ?? UPDATED
   const jsonLd = [
     {
       '@context': 'https://schema.org',
@@ -68,84 +61,47 @@ export function ArticleView({ article: a, tool }: { article: Article; tool?: Rea
         <nav className="text-xs text-slate-400">
           <Link href="/" className="hover:text-slate-700">Start</Link> / <Link href="/ratgeber" className="hover:text-slate-700">Wissen</Link> / {a.title}
         </nav>
-        <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{a.title}</h1>
+        <h1 className="break-words hyphens-auto sm:hyphens-manual mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{a.title}</h1>
         <p className="mt-3 text-xs text-slate-400">
-          {readingMinutes(a)} Min. Lesezeit · Stand: {UPDATED}
+          {readingMinutes(a)} Min. Lesezeit · Stand: {updated}
         </p>
-        <p className="mt-5 text-lg leading-relaxed text-slate-600">
+        <p className="mt-5 text-lg leading-8 text-slate-600 sm:text-xl sm:leading-9">
           <RichText text={a.intro} />
         </p>
 
-        {/* Table of contents */}
-        <nav aria-label="Inhalt" className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">Inhalt</p>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm">
-            {a.sections.map((s) => (
-              <li key={s.h}>
-                <a href={`#${anchor(s.h)}`} className="text-slate-700 hover:text-emerald-700 hover:underline">{s.h}</a>
+        {a.keyFacts && (
+          <div className="mt-8">
+            <KeyFacts items={a.keyFacts.map((f, i) => <RichText key={i} text={f} />)} />
+          </div>
+        )}
+
+        {/* Table of contents: collapsed, so long articles start with text instead of a wall of links */}
+        <nav aria-label="Inhalt" className="mt-8">
+          <details className="group rounded-2xl border border-slate-200 bg-slate-50 p-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-slate-700 [&::-webkit-details-marker]:hidden">
+              Inhalt ({a.sections.length + 1} Abschnitte)
+              <span aria-hidden className="text-slate-400 transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm">
+              {a.sections.map((s) => (
+                <li key={s.h}>
+                  <a href={`#${anchor(s.h)}`} className="text-slate-700 hover:text-emerald-700 hover:underline">{s.h}</a>
+                </li>
+              ))}
+              <li>
+                <a href="#fragen" className="text-slate-700 hover:text-emerald-700 hover:underline">Häufige Fragen</a>
               </li>
-            ))}
-            <li>
-              <a href="#fragen" className="text-slate-700 hover:text-emerald-700 hover:underline">Häufige Fragen</a>
-            </li>
-          </ol>
+            </ol>
+          </details>
         </nav>
 
         {tool && <div className="mt-8">{tool}</div>}
 
-        <div className="mt-10 space-y-10 leading-relaxed text-slate-700">
-          {a.sections.map((s) => (
-            <section key={s.h} id={anchor(s.h)} className="scroll-mt-20">
-              <h2 className="text-2xl font-bold tracking-tight text-slate-900">{s.h}</h2>
-              {s.p.map((p, i) => (
-                <p key={i} className="mt-3">
-                  <RichText text={p} />
-                </p>
-              ))}
-              {s.list && (
-                <ul className="mt-3 list-disc space-y-1.5 pl-5">
-                  {s.list.map((l, i) => (
-                    <li key={i}>
-                      <RichText text={l} />
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {s.table && (
-                <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
-                  <table className="w-full min-w-[28rem] text-left text-sm">
-                    <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
-                      <tr>
-                        {s.table.head.map((h) => (
-                          <th key={h} scope="col" className="px-3 py-2 font-semibold">{h}</th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {s.table.rows.map((row, i) => (
-                        <tr key={i}>
-                          {row.map((cell, j) => (
-                            <td key={j} className={`px-3 py-2 align-top ${j === 0 ? 'font-medium text-slate-900' : 'tabular-nums'}`}>
-                              <RichText text={cell} />
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  {s.table.note && <p className="border-t border-slate-100 px-3 py-2 text-xs text-slate-500">{s.table.note}</p>}
-                </div>
-              )}
-              {s.after?.map((p, i) => (
-                <p key={i} className="mt-3">
-                  <RichText text={p} />
-                </p>
-              ))}
-            </section>
-          ))}
+        <div className="mt-12 space-y-14 text-[17px] leading-8 text-slate-700">
+          <ArticleSections sections={a.sections} />
 
           {/* Every guide converts on the page itself: inquiry wizard for the article's categories */}
-          <div id="anfrage" className="scroll-mt-20 rounded-2xl border-2 border-emerald-500 bg-white p-5 shadow-sm sm:p-6">
+          <div id="anfrage" className="scroll-mt-20 text-base leading-relaxed rounded-2xl border-2 border-emerald-500 bg-white p-5 shadow-sm sm:p-6">
             <p className="text-lg font-bold text-slate-900">Unterlagen & Kalkulation anfordern</p>
             <p className="mb-4 mt-1 text-sm text-slate-500">
               Passende Projekte für Ihren IAB, kostenlos und unverbindlich. Wir melden uns persönlich.
@@ -177,7 +133,7 @@ export function ArticleView({ article: a, tool }: { article: Article; tool?: Rea
 
           <p className="text-xs text-slate-400">
             Dieser Artikel dient der allgemeinen Information und ersetzt keine Steuerberatung. Ob ein Wirtschaftsgut für Ihren IAB
-            geeignet ist, klären Sie bitte mit Ihrem Steuerberater. Stand: {UPDATED}.
+            geeignet ist, klären Sie bitte mit Ihrem Steuerberater. Stand: {updated}.
           </p>
         </div>
       </article>

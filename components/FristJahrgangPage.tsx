@@ -4,7 +4,9 @@ import { Faq } from '@/components/Faq'
 import { FristCheck } from '@/components/FristCheck'
 import { GuideCards } from '@/components/GuideCards'
 import { TrustBlock } from '@/components/TrustBlock'
+import { KeyFacts, Sources } from '@/components/seo/Blocks'
 import type { FaqItem } from '@/lib/faq'
+import { formatInterestStart, interestStart } from '@/lib/aufloesen'
 import { formatDeadline, fristPath, FRIST_PAGE_YEARS } from '@/lib/iab'
 import { getAllOffers } from '@/lib/offers'
 import { guidesBySlug } from '@/lib/wissen'
@@ -17,7 +19,7 @@ export function fristMetadata(year: number): Metadata {
   const deadline = formatDeadline(year)
   return {
     title: `Investitionsabzugsbetrag ${year}: Frist ${deadline} & Auflösung`,
-    description: `Investitionsabzugsbetrag ${year}: Was für den IAB ${year} gilt, bis ${deadline} investieren, sonst wird er aufgelöst, mit Nachzahlung und Zinsen. Frist-Check und passende Projekte.`,
+    description: `Investitionsabzugsbetrag ${year}: So können Sie den IAB ${year} noch nutzen. Bis ${deadline} investieren, sonst drohen Nachzahlung und Zinsen. Mit Frist-Check und Projekten.`,
     alternates: { canonical: fristPath(year) },
   }
 }
@@ -31,7 +33,11 @@ function faq(year: number): FaqItem[] {
     },
     {
       q: `Was passiert, wenn ich bis ${deadline} nicht investiere?`,
-      a: `Der Steuerbescheid ${year} wird geändert, auch wenn er bestandskräftig ist. Die gesparte Steuer ist nachzuzahlen, zuzüglich Zinsen von 0,15 % pro vollem Monat ab dem 1. April ${year + 2} (§ 233a AO).`,
+      a: `Der Steuerbescheid ${year} wird geändert, auch wenn er bestandskräftig ist. Die gesparte Steuer ist nachzuzahlen, zuzüglich Zinsen von 0,15 % pro vollem Monat ab dem ${formatInterestStart(year)} (§ 233a AO).`,
+    },
+    {
+      q: `Wird die Frist für den IAB ${year} verlängert?`,
+      a: `Nach aktueller Rechtslage nicht. Die Corona-Verlängerungen in § 52 Abs. 16 EStG gelten nur für IAB aus den Wirtschaftsjahren 2017 bis 2019. Für einen IAB aus ${year} bleibt es bei drei Jahren, also beim ${deadline}.`,
     },
     {
       q: 'Reicht es, im Dezember zu bestellen?',
@@ -43,7 +49,7 @@ function faq(year: number): FaqItem[] {
     },
     {
       q: 'Muss ich das ursprünglich geplante Wirtschaftsgut kaufen?',
-      a: 'Nein. Seit 2016 muss das Wirtschaftsgut bei der Bildung nicht benannt werden. Sie können den IAB für jedes begünstigte bewegliche Wirtschaftsgut verwenden, das im Jahr der Anschaffung und im Folgejahr zu mindestens 90 % betrieblich genutzt oder vermietet wird.',
+      a: 'Nein. Seit 2016 muss das Wirtschaftsgut bei der Bildung nicht benannt werden. Sie können den IAB im selben Betrieb für jedes begünstigte bewegliche Wirtschaftsgut verwenden, das im Jahr der Anschaffung und im Folgejahr zu mindestens 90 % betrieblich genutzt oder vermietet wird.',
     },
   ]
 }
@@ -74,6 +80,15 @@ export async function FristJahrgangPage({ year }: { year: number }) {
       </section>
 
       <div className="mx-auto max-w-3xl space-y-12 px-4 py-12 leading-relaxed text-slate-700">
+        <KeyFacts
+          items={[
+            <>Ein IAB aus {year} muss bis zum <strong>{deadline}</strong> investiert sein (kalendergleiches Wirtschaftsjahr).</>,
+            <>Eine <strong>Verlängerung</strong> wie für die Jahrgänge 2017 bis 2019 gibt es nach aktueller Rechtslage nicht.</>,
+            <>Es zählt die <strong>Lieferung</strong>, nicht die Bestellung oder Anzahlung.</>,
+            <>Für die volle Nutzung brauchen Sie mindestens das <strong>Doppelte des IAB</strong>, netto. Weniger geht auch, dann wird nur der Rest aufgelöst.</>,
+          ]}
+        />
+
         <section>
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Bis wann muss der IAB {year} investiert sein?</h2>
           <p className="mt-3">
@@ -86,7 +101,7 @@ export async function FristJahrgangPage({ year }: { year: number }) {
                 {[
                   ['IAB gebildet für', `Wirtschaftsjahr ${year}`],
                   ['Investition spätestens', deadline],
-                  ['Zinslauf bei Auflösung ab', `01.04.${year + 2}`],
+                  ['Zinslauf bei Auflösung ab', interestStart(year).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })],
                   ['Nötige Investition', 'mindestens das Doppelte des IAB, netto'],
                 ].map(([k, v]) => (
                   <tr key={k} className="border-b border-slate-100 last:border-0">
@@ -112,8 +127,39 @@ export async function FristJahrgangPage({ year }: { year: number }) {
             </li>
           </ul>
           <p className="mt-3">
-            Ein IAB für {year} kann auch nachträglich geltend gemacht werden, solange die Steuerfestsetzung für {year} noch änderbar ist. Wie sich das
+            Ein IAB für {year} kann auch nachträglich geltend gemacht werden, solange die Steuerfestsetzung für {year} noch änderbar ist. Holen Sie
+            ihn erst nach, wenn der erste Bescheid schon unanfechtbar ist, gilt er nur für Wirtschaftsgüter, die Sie danach anschaffen. Wie sich der IAB
             in Zahlen auswirkt, zeigen unsere <Link href="/investitionsabzugsbetrag-beispiel" className={link}>Beispielrechnungen zum Investitionsabzugsbetrag</Link>.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">IAB {year} noch nutzen: in vier Schritten</h2>
+          <ol className="mt-3 list-decimal space-y-1.5 pl-5">
+            <li><strong>Restbetrag klären:</strong> Wie viel vom IAB {year} ist noch offen? Das Doppelte davon ist Ihre Investitionssumme, netto.</li>
+            <li><strong>Steuerberater fragen:</strong> Passt die Investition zu dem Betrieb, in dem Sie den IAB gebildet haben?</li>
+            <li><strong>Liefertermin festhalten:</strong> Lassen Sie sich die Lieferung oder Übergabe vor dem {deadline} im Vertrag zusichern.</li>
+            <li>
+              <strong>Nachweise und Steuererklärung:</strong> Bewahren Sie Rechnung und Übergabeprotokoll auf. Der IAB muss in der Steuererklärung des
+              Anschaffungsjahres hinzugerechnet werden. Wird das vergessen und der Bescheid ist nicht mehr änderbar, geht der IAB trotz Investition verloren.
+            </li>
+          </ol>
+          <p className="mt-3">
+            Alle Punkte im Detail: <Link href="/ratgeber/iab-checkliste-jahresende" className={link}>Checkliste für die IAB-Investition vor dem Jahresende</Link>.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-900">Passt ein Direktinvestment zu Ihrem IAB?</h2>
+          <p className="mt-3">
+            Ein IAB gehört zu dem <strong>Betrieb</strong>, in dem er gebildet wurde. Haben Sie mehrere Betriebe, wird jeder für sich betrachtet. Das ist
+            wichtig, wenn Sie zum Beispiel in einer Arztpraxis oder Kanzlei einen IAB gebildet haben: Ein Solarpark-Investment kann steuerlich ein eigener
+            Gewerbebetrieb sein. Dann lässt sich der IAB der Praxis dafür in der Regel nicht verwenden.
+          </p>
+          <p className="mt-3">
+            Bei Personengesellschaften gilt: Ein IAB der Gesellschaft kann nur für Investitionen der Gesellschaft verwendet werden, ein IAB aus dem
+            Sonderbetriebsvermögen nur für das Sonderbetriebsvermögen desselben Gesellschafters. Klären Sie das vor dem Kauf mit Ihrem Steuerberater.
+            Mehr dazu: <Link href="/ratgeber/iab-rechtsform-gmbh-freiberufler" className={link}>IAB für GmbH, Freiberufler und Einzelunternehmer</Link>.
           </p>
         </section>
 
@@ -121,7 +167,7 @@ export async function FristJahrgangPage({ year }: { year: number }) {
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Was bei Fristablauf passiert</h2>
           <p className="mt-3">
             Wird nicht rechtzeitig investiert, macht das Finanzamt den Abzug im Jahr {year} rückgängig und ändert den damaligen Bescheid. Die gesparte
-            Steuer ist nachzuzahlen. Dazu kommen Zinsen nach § 233a AO von 0,15 % pro vollem Monat, und zwar rückwirkend ab dem 1. April {year + 2}.
+            Steuer ist nachzuzahlen. Dazu kommen Zinsen nach § 233a AO von 0,15 % pro vollem Monat, und zwar rückwirkend ab dem {formatInterestStart(year)}.
             Weitere Details und die Möglichkeit der freiwilligen Auflösung erklärt die Seite <Link href="/iab-aufloesen" className={link}>IAB auflösen</Link>.
           </p>
         </section>
@@ -144,10 +190,16 @@ export async function FristJahrgangPage({ year }: { year: number }) {
 
         <TrustBlock />
 
-        <p className="rounded-xl bg-slate-50 p-4 text-xs leading-relaxed text-slate-500">
-          Quelle: § 7g Abs. 1–4 EStG, § 233a AO, § 238 Abs. 1a AO. Allgemeine Information, keine Steuerberatung. Ob und wie Sie Ihren IAB verwenden
-          oder auflösen, klären Sie bitte mit Ihrem Steuerberater.
-        </p>
+        <Sources
+          updated="Dezember 2026"
+          sources={[
+            { label: '§ 7g EStG', url: 'https://www.gesetze-im-internet.de/estg/__7g.html' },
+            { label: '§ 52 Abs. 16 EStG', url: 'https://www.gesetze-im-internet.de/estg/__52.html' },
+            { label: '§ 233a AO', url: 'https://www.gesetze-im-internet.de/ao_1977/__233a.html' },
+            { label: '§ 238 AO', url: 'https://www.gesetze-im-internet.de/ao_1977/__238.html' },
+            { label: 'BMF-Schreiben vom 15.06.2022 zu § 7g EStG (PDF)', url: 'https://betriebs-berater.ruw.de/news/media/2/BMF-Schreiben-15695.pdf' },
+          ]}
+        />
       </div>
 
       <section className="mx-auto max-w-6xl px-4">

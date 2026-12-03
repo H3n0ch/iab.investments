@@ -30,7 +30,7 @@ const PROVIDER_FAQ: FaqItem[] = [
   },
   {
     q: 'Welche Angaben werden öffentlich angezeigt?',
-    a: 'Öffentlich sichtbar sind Titel, Kurzbeschreibung, Standort, Mindestinvestition (netto), Verfügbarkeit, Ertragsangabe und Bilder. Ausführliche Beschreibung, Kennzahlen und Unterlagen sehen Interessenten erst nach ihrer Anfrage. Ihr Firmenname wird nicht öffentlich angezeigt.',
+    a: 'Öffentlich sichtbar sind Titel, Kurzbeschreibung, Standort, Mindestinvestition (netto), Verfügbarkeit, Ertragsangabe und Bilder. Bei Photovoltaik und Batteriespeichern kommen technische Eckdaten, der Kaufpreis netto (ohne Nebenkosten) und der Preis je kWp bzw. kWh dazu, bei Photovoltaik auch der spezifische Jahresertrag. Ausführliche Beschreibung, weitere Kennzahlen und Unterlagen sehen Interessenten erst nach ihrer Anfrage. Ihr Firmenname wird nicht öffentlich angezeigt.',
   },
   {
     q: 'Wie erhalte ich Anfragen?',
