@@ -2627,9 +2627,9 @@ export const ARTICLES: Article[] = [
     path: '/pv-direktinvestment',
     group: 'wissenswertes',
     title: 'Photovoltaik-Investment: So funktioniert es',
-    seoTitle: 'PV-Direktinvestment: Solarpark kaufen als Unternehmer',
+    seoTitle: 'Photovoltaik-Investment: In einen Solarpark investieren',
     description:
-      'Photovoltaik-Investment für Unternehmer: Direktinvestment in PV-Module, Einnahmequellen, Kosten, Abschreibung und Risiken verständlich erklärt.',
+      'Photovoltaik-Investment für Unternehmer: So investieren Sie per Direktinvestment in einen Solarpark. Einnahmen, Kosten, Abschreibung und Risiken erklärt.',
     teaser: 'Module kaufen, Strom verkaufen lassen: wie PV-Direktinvestments funktionieren und worauf es bei Erträgen und Risiken ankommt.',
     icon: '☀️',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab'],
@@ -2645,7 +2645,7 @@ export const ARTICLES: Article[] = [
     ],
     sections: [
       {
-        h: 'Zwei Wege: eigene Anlage oder Direktinvestment',
+        h: 'Zwei Wege: eigene Anlage oder in einen Solarpark investieren',
         p: [
           'Bei einer **eigenen Anlage** installieren Sie Module auf Ihrem Betriebsgebäude und nutzen den Strom selbst oder speisen ihn ein. Sie kümmern sich um Planung, Netzanschluss und Betrieb oder beauftragen einen Installateur.',
           'Bei einem **Direktinvestment** kaufen Sie ein konkret bezeichnetes Paket von [PV-Modulen](/photovoltaik-iab) in einer bestehenden oder geplanten Anlage. Ein Betreiber pachtet oder mietet die Module, verkauft den Strom und zahlt Ihnen eine feste Pacht oder eine Beteiligung an den Erlösen. Sie werden Eigentümer der Module, müssen sich aber nicht um den Betrieb kümmern. Wie solche Betreibermodelle allgemein funktionieren, erklärt der Artikel [IAB-Direktinvestments und Betreibermodelle](/ratgeber/iab-direktinvestment-betreibermodell).',
@@ -2823,15 +2823,15 @@ export const ARTICLES: Article[] = [
     path: '/batteriespeicher-investment',
     group: 'wissenswertes',
     title: 'Batteriespeicher-Investment: Chancen und Risiken',
-    seoTitle: 'Batteriespeicher Investment: Erlöse, Risiken, IAB',
+    seoTitle: 'Batteriespeicher Investment (BESS): Erlöse, Risiken, IAB',
     description:
-      'Wie verdienen Batteriespeicher Geld? Stromhandel, Regelenergie und Betreibermodelle für Unternehmer erklärt, mit den wichtigsten Risiken und Fragen an Anbieter.',
+      'Wie verdienen Batteriespeicher (BESS) Geld? Stromhandel, Regelenergie und Betreibermodelle für Unternehmer erklärt, mit den wichtigsten Risiken und Fragen an Anbieter.',
     teaser: 'Strom günstig laden, teuer verkaufen: wie Großspeicher Erlöse erzielen und welche Risiken dabei zählen.',
     icon: '🔋',
     categories: ['batteriespeicher-iab', 'photovoltaik-iab'],
     related: ['photovoltaik-investment', 'iab-direktinvestment-betreibermodell', 'bewegliche-wirtschaftsgueter', 'iab-photovoltaik'],
     intro:
-      'Je mehr Solar- und Windstrom im Netz ist, desto stärker schwanken die Strompreise im Tagesverlauf. Batteriespeicher nutzen genau diese Schwankungen: Sie laden, wenn Strom günstig ist, und geben ihn ab, wenn er teuer ist. Für Unternehmer gibt es Betreibermodelle, bei denen Sie Speichermodule erwerben und ein Betreiber sie vermarktet. Dieser Artikel erklärt, wie das funktioniert und worauf Sie achten sollten.',
+      'Je mehr Solar- und Windstrom im Netz ist, desto stärker schwanken die Strompreise im Tagesverlauf. Batteriespeicher nutzen genau diese Schwankungen: Sie laden, wenn Strom günstig ist, und geben ihn ab, wenn er teuer ist. In der Branche heißen solche Großspeicher **BESS**, kurz für Battery Energy Storage System. Für Unternehmer gibt es Betreibermodelle, bei denen Sie Speichermodule erwerben und ein Betreiber sie vermarktet. Dieser Artikel erklärt, wie das funktioniert und worauf Sie achten sollten.',
     updated: 'Dezember 2026',
     keyFacts: [
       'Batteriespeicher verdienen vor allem an **Preisunterschieden am Strommarkt** und an Netzdienstleistungen.',
@@ -3001,6 +3001,10 @@ export const ARTICLES: Article[] = [
       },
     ],
     faq: [
+      {
+        q: 'Was bedeutet BESS?',
+        a: 'BESS steht für Battery Energy Storage System, auf Deutsch Batteriespeichersystem. Gemeint sind meist große Speicher in Containern, die am Stromnetz hängen und Strom zwischenspeichern. Wenn Anbieter von einem BESS-Investment sprechen, geht es um genau die Speicher, die dieser Artikel beschreibt.',
+      },
       {
         q: 'Wie verdient ein Batteriespeicher Geld?',
         a: 'Vor allem durch Stromhandel (günstig laden, teuer verkaufen) und durch Regelenergie, für die Netzbetreiber die Bereitstellung von Leistung bezahlen. Bei Betreibermodellen erhalten Sie daraus eine feste Miete oder einen Erlösanteil.',
