@@ -11,7 +11,7 @@ import { AuthNav, fristCheckHref, HeaderCtaContent, register } from './AuthNav'
 import { PhoneLink } from './TrustBlock'
 
 /**
- * Wordmark as one badge: "iab.investments" white on the navy favicon tile, only the dot of the "i" in the favicon green.
+ * Wordmark as one badge: "iab.investments" white on the page's slate (bg-hero), only the dot of the "i" in the brand green.
  * The "i" is drawn (stem + dot) so the dot can be green and round; the rest is plain text in the site font.
  */
 export function Logo() {
@@ -20,11 +20,11 @@ export function Logo() {
       <span className="sr-only">iab.investments</span>
       <span
         aria-hidden
-        className="inline-flex items-baseline rounded-[0.32em] bg-[#0f172a] px-[0.5em] pb-[0.3em] pt-[0.24em] text-[1.1em] leading-none text-white ring-1 ring-white/20"
+        className="inline-flex items-baseline rounded-[0.32em] bg-hero px-[0.5em] pb-[0.3em] pt-[0.24em] text-[1.1em] leading-none text-white ring-1 ring-white/20"
       >
         {/* Stem as tall as the x-height, sitting on the baseline; green dot above it */}
         <span className="relative mr-[0.07em] inline-block h-[0.53em] w-[0.16em] bg-white">
-          <span className="absolute -top-[0.3em] left-1/2 h-[0.21em] w-[0.21em] -translate-x-1/2 rounded-full bg-[#22c55e]" />
+          <span className="absolute -top-[0.3em] left-1/2 h-[0.21em] w-[0.21em] -translate-x-1/2 rounded-full bg-emerald-600" />
         </span>
         ab.investments
       </span>
