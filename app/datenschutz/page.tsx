@@ -11,7 +11,7 @@ export default function DatenschutzPage() {
       <div className="mt-8 space-y-6 leading-relaxed">
         <section>
           <h2 className="font-bold text-slate-900">1. Verantwortlicher</h2>
-          <p>[Vor- und Nachname], Unterlindau 71, 60323 Frankfurt am Main, E-Mail: info@iab.investments</p>
+          <p>Michael Rautenberg, Unterlindau 71, 60323 Frankfurt am Main, E-Mail: info@iab.investments</p>
         </section>
 
         <section>
