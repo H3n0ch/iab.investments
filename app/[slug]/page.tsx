@@ -11,6 +11,7 @@ import { CATEGORIES, formatEuro, GOALS, getCategory } from '@/lib/categories'
 import { getOffersForCategory } from '@/lib/offers'
 import { formatDeadline, fristPath, iabYears } from '@/lib/iab'
 import { articlesForCategory, guidesBySlug } from '@/lib/wissen'
+import { breadcrumbLd, ldJson } from '@/lib/seo'
 
 export const revalidate = 300
 export const dynamicParams = false
@@ -51,8 +52,14 @@ export default async function CategoryPage({ params }: PageProps<'/[slug]'>) {
     .slice(0, 3)
   const related = CATEGORIES.filter((x) => x.slug !== c.slug && x.goals.some((g) => c.goals.includes(g))).slice(0, 3)
 
+  const crumbs = breadcrumbLd([
+    { name: 'Start', path: '/' },
+    { name: c.name, path: `/${c.slug}` },
+  ])
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(crumbs) }} />
       {/* Compact header – the offer list is the main content */}
       <section className="hero-under-header relative overflow-hidden bg-hero">
         {c.image && (

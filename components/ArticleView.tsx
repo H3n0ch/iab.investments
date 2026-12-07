@@ -2,14 +2,16 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Link from 'next/link'
 import { anchor, ArticleSections } from '@/components/ArticleSections'
+import { AuthorBox, AuthorByline } from '@/components/AuthorBox'
 import { CategoryCard } from '@/components/CategoryCard'
 import { Faq } from '@/components/Faq'
 import { GuideCards } from '@/components/GuideCards'
 import { LeadForm } from '@/components/LeadForm'
 import { RichText } from '@/components/RichText'
 import { KeyFacts } from '@/components/seo/Blocks'
+import { AUTHOR } from '@/lib/author'
 import { CATEGORIES } from '@/lib/categories'
-import { articlePath, guidesBySlug, readingMinutes, UPDATED, type Article } from '@/lib/wissen'
+import { articlePath, guidesBySlug, isoMonth, readingMinutes, UPDATED, type Article } from '@/lib/wissen'
 
 // Article layout for /ratgeber/[slug] and the root-level keyword pages (/iab-photovoltaik …).
 
@@ -41,6 +43,9 @@ export function ArticleView({ article: a, tool }: { article: Article; tool?: Rea
       description: a.description,
       inLanguage: 'de-DE',
       mainEntityOfPage: url,
+      // Freshness signal for Google, matches the visible "Stand"
+      ...(isoMonth(updated) ? { dateModified: isoMonth(updated) } : {}),
+      author: { '@type': 'Person', name: AUTHOR.name, jobTitle: AUTHOR.role, ...(AUTHOR.image ? { image: `${APP_URL}${AUTHOR.image}` } : {}) },
       publisher: { '@type': 'Organization', name: 'iab.investments', url: APP_URL },
     },
     {
@@ -62,9 +67,9 @@ export function ArticleView({ article: a, tool }: { article: Article; tool?: Rea
           <Link href="/" className="hover:text-slate-700">Start</Link> / <Link href="/ratgeber" className="hover:text-slate-700">Wissen</Link> / {a.title}
         </nav>
         <h1 className="break-words hyphens-auto sm:hyphens-manual mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{a.title}</h1>
-        <p className="mt-3 text-xs text-slate-400">
-          {readingMinutes(a)} Min. Lesezeit · Stand: {updated}
-        </p>
+        <AuthorByline>
+          {' '}· {readingMinutes(a)} Min. Lesezeit · Stand: {updated}
+        </AuthorByline>
         <p className="mt-5 text-lg leading-8 text-slate-600 sm:text-xl sm:leading-9">
           <RichText text={a.intro} />
         </p>
@@ -116,6 +121,8 @@ export function ArticleView({ article: a, tool }: { article: Article; tool?: Rea
               Alle Fragen zum IAB →
             </Link>
           </section>
+
+          <AuthorBox updated={updated} />
 
           {a.sources && a.sources.length > 0 && (
             <p className="text-xs leading-relaxed text-slate-500">

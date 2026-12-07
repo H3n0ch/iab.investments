@@ -972,7 +972,7 @@ export const MORE_ARTICLES: Article[] = [
     slug: 'sonderabschreibung',
     path: '/sonderabschreibung',
     title: 'Sonderabschreibung: alle Arten im Überblick',
-    seoTitle: 'Sonderabschreibung 2026: Arten, Höhe, Unterschiede',
+    seoTitle: 'Sonderabschreibung 2026: Welche passt zu Ihrer Investition?',
     description:
       'Sonderabschreibung einfach erklärt: Unterschied zur AfA, alle Sonder-AfA-Arten 2026 (§ 7g, § 7b) sowie Denkmal, E-Auto und die Regeln nach § 7a EStG.',
     teaser: 'Was eine Sonderabschreibung ist, welche es 2026 gibt und welche zu Ihrer Investition passt.',

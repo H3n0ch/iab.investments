@@ -779,7 +779,7 @@ export const ARTICLES: Article[] = [
     slug: 'iab-voraussetzungen',
     path: '/iab-voraussetzungen',
     title: 'IAB-Voraussetzungen: Gewinngrenze, Nutzung und Verbleib',
-    seoTitle: 'Investitionsabzugsbetrag Voraussetzungen 2026',
+    seoTitle: 'Investitionsabzugsbetrag Voraussetzungen 2026: Wer darf?',
     description:
       'Voraussetzungen für den Investitionsabzugsbetrag: Gewinngrenze 200.000 €, betriebliche Nutzung von mindestens 90 %, Verbleib und Vermietung im Überblick.',
     teaser: 'Gewinngrenze, 90-%-Nutzung, Verbleibensfrist und Vermietung: alle Bedingungen, an denen ein IAB scheitern kann.',
@@ -1241,7 +1241,7 @@ export const ARTICLES: Article[] = [
     slug: 'degressive-afa-investitionsbooster',
     path: '/degressive-afa',
     title: 'Degressive AfA 2025 und 2026 für bewegliche Wirtschaftsgüter',
-    seoTitle: 'Degressive Abschreibung 2025 & 2026: 30 % mit Beispiel',
+    seoTitle: 'Degressive AfA 2025 & 2026: 30 % Abschreibung mit Beispiel',
     description:
       'Degressive AfA: bis zu 30 % für bewegliche Wirtschaftsgüter, angeschafft vom 1.7.2025 bis 31.12.2027. Mit Beispielrechnung und Kombination mit IAB.',
     teaser: 'Bis Ende 2027 gilt eine degressive Abschreibung von bis zu 30 %. Was das für Ihre IAB-Planung bedeutet.',
@@ -1938,7 +1938,7 @@ export const ARTICLES: Article[] = [
   {
     slug: 'iab-direktinvestment-betreibermodell',
     title: 'IAB-Direktinvestments und Betreibermodelle',
-    seoTitle: 'IAB-Direktinvestment & Betreibermodell erklärt',
+    seoTitle: 'IAB-Direktinvestment: So funktioniert das Betreibermodell',
     description:
       'Direktinvestments und Betreibermodelle für den Investitionsabzugsbetrag: Eigentum, Miet- und Betreiberverträge, Risiken und Fragen an jeden Anbieter.',
     teaser: 'Kaufen, vermieten, Erträge erhalten: wie Betreibermodelle funktionieren und welche Fragen Sie jedem Anbieter stellen sollten.',
@@ -2626,8 +2626,8 @@ export const ARTICLES: Article[] = [
     slug: 'photovoltaik-investment',
     path: '/pv-direktinvestment',
     group: 'wissenswertes',
-    title: 'Photovoltaik-Investment: So funktioniert es',
-    seoTitle: 'Photovoltaik-Investment: In einen Solarpark investieren',
+    title: 'Photovoltaik-Investment: So funktioniert das Direktinvestment',
+    seoTitle: 'Photovoltaik-Investment: Direktinvestment in einen Solarpark',
     description:
       'Photovoltaik-Investment für Unternehmer: So investieren Sie per Direktinvestment in einen Solarpark. Einnahmen, Kosten, Abschreibung und Risiken erklärt.',
     teaser: 'Module kaufen, Strom verkaufen lassen: wie PV-Direktinvestments funktionieren und worauf es bei Erträgen und Risiken ankommt.',
@@ -2825,7 +2825,7 @@ export const ARTICLES: Article[] = [
     title: 'Batteriespeicher-Investment: Chancen und Risiken',
     seoTitle: 'Batteriespeicher Investment (BESS): Erlöse, Risiken, IAB',
     description:
-      'Wie verdienen Batteriespeicher (BESS) Geld? Stromhandel, Regelenergie und Betreibermodelle für Unternehmer erklärt, mit den wichtigsten Risiken und Fragen an Anbieter.',
+      'Wie verdienen Batteriespeicher (BESS) Geld? Stromhandel, Regelenergie und Betreibermodelle erklärt, mit den wichtigsten Risiken und Fragen an Anbieter.',
     teaser: 'Strom günstig laden, teuer verkaufen: wie Großspeicher Erlöse erzielen und welche Risiken dabei zählen.',
     icon: '🔋',
     categories: ['batteriespeicher-iab', 'photovoltaik-iab'],
@@ -3056,6 +3056,8 @@ export const ARTICLES: Article[] = [
       '**Kleine Gebäudeanlagen** sind meist steuerfrei. Ohne steuerpflichtigen Gewinn gibt es keinen IAB.',
       'Beim Eigenverbrauch von mehr als 10 % ist die Rechtslage **derzeit umstritten**.',
       'Bei der Gewinngrenze von 200.000 € zählen auch **außerbilanzielle Korrekturen** wie die Gewerbesteuer.',
+      '**Angestellte** brauchen für den IAB einen eigenen Betrieb, etwa den PV-Betrieb selbst.',
+      'Der **Anbietervergleich** zeigt Einstieg und Renditeangaben so, wie die Anbieter sie selbst veröffentlichen.',
     ],
     sections: [
       {
@@ -3139,6 +3141,21 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
+        h: 'Angestellte und Privatpersonen: IAB nur mit eigenem Betrieb',
+        p: [
+          'Den IAB gibt es nur für Gewinneinkünfte, also für Gewerbe, freie Berufe sowie Land- und Forstwirtschaft. Wer nur Lohn bezieht, kann ihn nicht bilden. Der Weg für Angestellte führt deshalb über einen eigenen Betrieb. Wer Solarmodule kauft und den Strom verkauft oder die Module verpachtet, betreibt in der Regel genau so einen Gewerbebetrieb.',
+          'Der IAB ist schon möglich, bevor die Anlage da ist, wenn der Betrieb erkennbar im Aufbau ist. Welche Belege dafür zählen, steht oben unter „Wenn es noch keinen PV-Betrieb gibt“. Der Abzug erzeugt in diesem Betrieb zunächst einen Verlust. Den verrechnet das Finanzamt in der Einkommensteuer grundsätzlich mit dem Gehalt. Deshalb werben viele Anbieter gezielt um Angestellte mit hohem Einkommen, Boni oder einer [Abfindung](/ratgeber/abfindung-anlegen).',
+        ],
+        list: [
+          '**Gewinnabsicht:** Das Finanzamt erkennt den Betrieb nur an, wenn er über die gesamte Laufzeit einen Gewinn erwarten lässt. Eine Kalkulation, die nur durch den Steuereffekt aufgeht, reicht nicht.',
+          '**Fertige Steuersparmodelle:** Bei vorkonzipierten Angeboten kann § 15b EStG die Verrechnung mit dem Gehalt beschränken. Lassen Sie das vor dem Kauf prüfen.',
+          '**Pflichten:** Gewerbeanmeldung, Gewinnermittlung, Umsatzsteuer-Voranmeldungen und gegebenenfalls Gewerbesteuer gehören dazu. Das kostet Zeit oder Steuerberaterhonorar.',
+        ],
+        after: [
+          'Kurz gesagt: Als Privatperson ohne Betrieb geht es nicht. Mit einem eigenen PV-Betrieb ist es grundsätzlich möglich, wenn das Projekt auch ohne Steuer trägt.',
+        ],
+      },
+      {
         h: 'Rechenbeispiel',
         p: [
           'Ein Unternehmer plant ein PV-Direktinvestment über **100.000 € netto**. Im Jahr 2025 bildet er einen IAB von 50.000 €. Sein Gewinn sinkt um diesen Betrag. Bei einem Grenzsteuersatz von 42 % zuzüglich Solidaritätszuschlag stundet er damit rund 22.000 € Steuern.',
@@ -3190,6 +3207,34 @@ export const ARTICLES: Article[] = [
         ],
       },
       {
+        h: 'PV-Anbieter für den IAB im Vergleich',
+        p: [
+          'Der Markt für PV-Direktinvestments ist unübersichtlich. Jeder Anbieter rechnet anders: Die einen nennen den Rohertrag vor Kosten, andere eine Rendite nach Kosten nur für das erste Jahr, wieder andere gar keine Zahl. Auch der Einstieg reicht von rund 50.000 € bis weit über 200.000 €. Die folgende Übersicht stellt deshalb nur nebeneinander, was die Anbieter selbst veröffentlichen.',
+          '**Offenlegung:** iab.investments erhält von Anbietern eine Vergütung für vermittelte Kontakte. Damit der Vergleich trotzdem prüfbar bleibt, steht hier keine eigene Bewertung, sondern nur, was öffentlich nachzulesen ist, mit Quelle und Stand. Hat sich etwas geändert, schreiben Sie uns an info@iab.investments.',
+        ],
+        table: {
+          head: ['Anbieter', 'Modell laut Anbieter', 'Einstieg', 'Renditeangabe', 'Quelle, Stand'],
+          rows: [
+            ['OHANA Invest', 'Anteil an Freiflächenanlagen, Betrieb über eine Servicegesellschaft', 'ab etwa 200.000 €', 'auf der IAB-Seite keine', 'Website, Dez. 2026'],
+            ['PVA Invest (von Feder Consult GmbH)', 'Marktplatz für Projekte verschiedener Anbieter, der Anbieter wird nach der Kontaktaufnahme genannt', 'Projekte ab 46.256 €, die meisten über 100.000 €', '„Rohertrag vor Kosten“, bei PV-Projekten 7,1 bis 11,6 % p. a.', 'Website, Dez. 2026'],
+            ['valuteo', 'PV-Direktinvestment', '50.000 €', 'nicht ausgewertet', 'Anbieterregister, Okt. 2026'],
+            ['Sachwert Gruppe', 'PV-Direktinvestment mit eigener Installationsfirma', '100.000 €', 'nicht ausgewertet', 'Anbieterregister, Okt. 2026'],
+            ['Projecta Solar', 'Schlüsselfertige PV-Anlage mit Speicher, Betrieb beim Anbieter', '100.000 €', 'nicht ausgewertet', 'Anbieterregister, Okt. 2026'],
+            ['Photoseo', 'Kauf von Anlagenteilen aus eigenen Projekten, Betrieb und Verpachtung inklusive', '205.000 €', 'nicht ausgewertet', 'Anbieterregister, Okt. 2026'],
+            ['iab.investments (diese Seite)', 'Marktplatz, Kontakt zu Anbietern', '[Projekte](/photovoltaik-iab) ab rund 100.000 €, teils Schätzwerte', 'laut Anbieter, nach der Anfrage', 'laufend'],
+          ],
+          note: 'Beträge netto, soweit angegeben. Das Anbieterregister nennt nicht immer, ob netto oder brutto. Keine Empfehlung für oder gegen einen Anbieter. Quellen am Ende des Artikels.',
+        },
+        after: [
+          'Fünf Fragen machen Angebote vergleichbar, egal bei wem Sie anfragen:',
+          '**Rendite vor oder nach Kosten?** Nach Pacht, Wartung, Versicherung und Vermarktung liegt die Rendite spürbar unter dem Rohertrag. Bei einem Speicherprojekt auf PVA Invest etwa standen 15,0 % vor Kosten 12,1 % nach Kosten im ersten Jahr gegenüber. Fragen Sie nach der Rendite nach Kosten über die gesamte Laufzeit, nicht nur für das erste Jahr.',
+          '**Netto oder brutto?** Für den IAB zählen die Nettokosten. Manche Seiten zeigen beide Werte nebeneinander, ohne es zu sagen.',
+          '**Preis je kWp:** Erst er macht unterschiedlich große Pakete vergleichbar. Bei den Freiflächenprojekten, die wir im Dezember 2026 ausgewertet haben, lag er meist zwischen etwa 650 und 1.000 €.',
+          '**Wer ist wer?** Verkäufer, Betreiber und Vermittler sind oft verschiedene Firmen. Lassen Sie sich alle drei nennen, bevor Sie unterschreiben.',
+          '**Eigentum an konkreten Modulen?** Ohne eindeutig zugeordnetes Eigentum gibt es keinen IAB. Ein Anteil an einer Gesellschaft reicht nicht.',
+        ],
+      },
+      {
         h: 'Schritt für Schritt: IAB für eine Solaranlage planen',
         p: [
           '**Erstens: Steuerpflicht klären.** Fragen Sie vor allem anderen, ob die geplante Anlage unter die Befreiung des § 3 Nr. 72 EStG fällt. Lautet die Antwort Ja, ist das Thema IAB für diese Anlage erledigt, und Sie können sich die weiteren Schritte sparen.',
@@ -3214,6 +3259,10 @@ export const ARTICLES: Article[] = [
       },
     ],
     faq: [
+      {
+        q: 'Kann ich als Angestellter einen IAB für Photovoltaik nutzen?',
+        a: 'Nicht als Privatperson. Den IAB gibt es nur für Betriebe. Wer Solarmodule kauft und den Strom verkauft oder verpachtet, betreibt in der Regel ein Gewerbe und kann dafür einen IAB bilden. Der Verlust daraus wird grundsätzlich mit dem Gehalt verrechnet. Voraussetzung ist, dass das Projekt über die Laufzeit einen Gewinn erwarten lässt.',
+      },
       {
         q: 'Kann ich für meine PV-Anlage auf dem Hausdach einen IAB bilden?',
         a: 'Bei Anlagen bis 30 kWp auf Gebäuden in der Regel nicht, weil die Einnahmen seit 2022 steuerfrei sind. Für größere Anlagen und PV-Direktinvestments in Solarparks ist der IAB grundsätzlich möglich.',
@@ -3241,6 +3290,10 @@ export const ARTICLES: Article[] = [
       { label: 'BMF-Schreiben vom 15.6.2022', url: 'https://betriebs-berater.ruw.de/news/media/2/BMF-Schreiben-15695.pdf' },
       { label: 'FG Hessen 10 K 162/24 (beck-aktuell)', url: 'https://www.beck-aktuell.de/heute-im-recht/rechtsprechung/fg-kassel-10k16224-kein-investitionsabzugsbetrag-photovoltaik-hoher-eigenverbrauch-2025-12-03' },
       { label: 'BFH III B 24/24 (PwC)', url: 'https://blogs.pwc.de/de/steuern-und-recht/article/245838/rueckgaengigmachung-eines-investitionsabzugsbetrags-fuer-eine-photovoltaikanlage/' },
+      { label: '§ 15b EStG', url: 'https://www.gesetze-im-internet.de/estg/__15b.html' },
+      { label: 'OHANA Invest: IAB Photovoltaik', url: 'https://www.ohana-invest.de/iab-photovoltaik/' },
+      { label: 'PVA Invest: Anlagen', url: 'https://pva-invest.de/anlagen' },
+      { label: 'Anbieterregister batteriespeicher-report.de', url: 'https://batteriespeicher-report.de/anbieter-vergleich' },
     ],
   },
 
@@ -3249,9 +3302,9 @@ export const ARTICLES: Article[] = [
     slug: 'abfindung-anlegen',
     group: 'wissenswertes',
     title: 'Abfindung anlegen: Was mit Sachwerten möglich ist',
-    seoTitle: 'Abfindung anlegen: Fünftelregelung, Sachwerte, IAB',
+    seoTitle: 'Abfindung: Steuern sparen mit Photovoltaik und IAB?',
     description:
-      'Abfindung erhalten? Wie die Fünftelregelung funktioniert, ob Sachwertinvestments wie Photovoltaik die Steuerlast senken können und welche Fallstricke es gibt.',
+      'Abfindung steuerlich clever investieren? Fünftelregelung, Photovoltaik und Solaranlage mit Investitionsabzugsbetrag: was die Steuer wirklich senkt und wo die Grenzen liegen.',
     teaser: 'Fünftelregelung, Sachwertinvestments, Unternehmerrolle: was bei einer Abfindung steuerlich zählt und wo die Grenzen liegen.',
     icon: '💼',
     categories: ['photovoltaik-iab', 'batteriespeicher-iab'],
@@ -3466,7 +3519,7 @@ export const ARTICLES: Article[] = [
     slug: 'steuern-sparen-gutverdiener',
     path: '/steuern-sparen-selbststaendige',
     group: 'wissenswertes',
-    title: 'Steuern sparen für Gutverdiener',
+    title: 'Steuern sparen als Selbstständiger und Gutverdiener',
     seoTitle: 'Steuern sparen als Gutverdiener und Selbstständiger',
     description:
       'Wie Gutverdiener ihre Steuerlast legal senken: Altersvorsorge, Werbungskosten, IAB und Sachwertinvestments im Überblick, mit Grenzen und Risiken.',
@@ -4203,6 +4256,15 @@ const GUIDE_IMAGES: Record<string, string> = {
   'photovoltaik-rendite': '/images/photovoltaik/photovoltaik1.jpg',
   'immobilien-abschreibung': '/images/tinyhouses/tinyhouse4.jpg',
   'steuern-sparen-immobilien': '/images/tinyhouses/tinyhouse3.jpg',
+}
+
+const MONTHS = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+
+/** 'Dezember 2026' → '2026-12-01' for schema.org dateModified; undefined if the string has another format */
+export function isoMonth(month: string): string | undefined {
+  const [name, year] = month.split(' ')
+  const m = MONTHS.indexOf(name) + 1
+  return m && /^\d{4}$/.test(year ?? '') ? `${year}-${String(m).padStart(2, '0')}-01` : undefined
 }
 
 export function articlePath(a: Article): string {

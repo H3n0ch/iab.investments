@@ -19,6 +19,7 @@ import { offerCode, offerPath } from '@/lib/offer-ref'
 import { OFFER_STATUS, statusOf } from '@/lib/offer-status'
 import type { GatedOfferData, OfferFact } from '@/lib/supabase/types'
 import { UNLOCK_COOKIE } from '@/lib/unlock'
+import { breadcrumbLd, ldJson, productLd } from '@/lib/seo'
 
 // Layout adapted from TinyMarket's app/projects/[id]/page.tsx:
 // sidebar (price, inquiry box) left, gallery + detail sections right.
@@ -122,8 +123,29 @@ export default async function OfferDetailPage({ params, searchParams }: PageProp
     <div className={`h-full bg-linear-to-br ${c.gradient}`} />
   )
 
+  const jsonLd = [
+    productLd({
+      name: offer.title,
+      description: offer.description,
+      path,
+      category: c.name,
+      images,
+      sku: offerCode(c.slug, offer.id),
+      status,
+      priceEuro: offer.min_investment_cents != null && !estimate ? offer.min_investment_cents / 100 : null,
+    }),
+    breadcrumbLd([
+      { name: 'Start', path: '/' },
+      { name: c.name, path: `/${c.slug}` },
+      { name: offer.title, path },
+    ]),
+  ]
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      {jsonLd.map((d, i) => (
+        <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(d) }} />
+      ))}
       {useDemo && (
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs text-amber-900">
           <span>Lokale Vorschau ohne Supabase: Anfragen werden noch nicht gespeichert.</span>

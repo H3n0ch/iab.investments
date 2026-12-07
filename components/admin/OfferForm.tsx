@@ -42,6 +42,10 @@ export function OfferForm({ offer }: { offer?: EditableOffer }) {
             {c.comingSoon ? ' (bald verfügbar)' : ''}
           </option>
         ))}
+        {/* Offers of removed categories keep their category on save – otherwise the select falls back to the first one */}
+        {offer?.categories && !CATEGORIES.some((c) => c.slug === offer.categories!.slug) && (
+          <option value={offer.categories.slug}>{offer.categories.name} (nicht mehr auf der Seite)</option>
+        )}
       </select>
       <input name="title" required defaultValue={offer?.title} placeholder="Titel *, z. B. Solarpark Hirschbach (Oberpfalz)" className={input} />
       <input name="location" defaultValue={offer?.location ?? ''} placeholder="Region (öffentlich), z. B. Oberpfalz, Bayern" className={input} />
