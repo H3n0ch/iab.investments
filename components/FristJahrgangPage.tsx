@@ -81,8 +81,8 @@ export async function FristJahrgangPage({ year }: { year: number }) {
           {urgent && (
             <div className="mb-6 max-w-3xl rounded-xl border border-amber-300/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
               <strong className="text-white">Noch {daysLeft} {daysLeft === 1 ? 'Tag' : 'Tage'} bis zum {deadline}.</strong> Für eine Lieferung
-              vor Jahresende kommen nur noch Projekte infrage, die sofort verfügbar sind.{' '}
-              <Link href="/angebote" className="font-semibold text-white underline underline-offset-2">Lieferbare Projekte ansehen</Link>
+              vor Jahresende kommen nur noch Projekte infrage, die sofort verfügbar sind. Lassen Sie sich den Liefertermin vor dem Kauf schriftlich bestätigen.{' '}
+              <Link href="/angebote" className="font-semibold text-white underline underline-offset-2">Projekte ansehen und Verfügbarkeit anfragen</Link>
             </div>
           )}
           <FristCheck defaultYear={year} offers={offers} />
