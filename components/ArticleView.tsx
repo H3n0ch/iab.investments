@@ -24,6 +24,7 @@ export function articleMetadata(a: Article): Metadata {
     description: a.description,
     alternates: { canonical: articlePath(a) },
     openGraph: { type: 'article', title: a.seoTitle, description: a.description },
+    ...(a.noindex && { robots: { index: false, follow: true } }),
   }
 }
 

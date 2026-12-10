@@ -1728,6 +1728,7 @@ export const MORE_ARTICLES: Article[] = [
     slug: 'immobilien-abschreibung',
     path: '/immobilien-abschreibung',
     group: 'wissenswertes',
+    noindex: true,
     title: 'Immobilien-Abschreibung: AfA, degressive AfA und Sonder-AfA Neubau',
     seoTitle: 'Sonder-AfA Neubau & Immobilien-AfA 2026 erklärt',
     description:
@@ -1988,6 +1989,7 @@ export const MORE_ARTICLES: Article[] = [
     slug: 'steuern-sparen-immobilien',
     path: '/steuern-sparen-immobilien',
     group: 'wissenswertes',
+    noindex: true,
     title: 'Steuern sparen mit Immobilien: die wichtigsten Hebel',
     seoTitle: 'Steuern sparen mit Immobilien: die Hebel 2026',
     description:

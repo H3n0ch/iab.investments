@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...CATEGORIES.map((c) => ({ url: `${APP_URL}/iab-rechner/${c.slug.replace(/-iab$/, '')}`, changeFrequency: 'monthly' as const, priority: 0.6 })),
     { url: `${APP_URL}/ratgeber`, changeFrequency: 'weekly', priority: 0.7 },
     // Root-level keyword pages (a.path) rank higher than the general guides
-    ...ARTICLES.map((a) => ({ url: `${APP_URL}${articlePath(a)}`, changeFrequency: 'monthly' as const, priority: a.path ? 0.8 : 0.7 })),
+    ...ARTICLES.filter((a) => !a.noindex).map((a) => ({ url: `${APP_URL}${articlePath(a)}`, changeFrequency: 'monthly' as const, priority: a.path ? 0.8 : 0.7 })),
     { url: `${APP_URL}/so-funktionierts`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${APP_URL}/anbieter`, changeFrequency: 'monthly', priority: 0.5 },
     { url: `${APP_URL}/steuerberater`, changeFrequency: 'monthly', priority: 0.6 },

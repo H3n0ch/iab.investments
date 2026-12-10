@@ -7,7 +7,7 @@ import { TrustBlock } from '@/components/TrustBlock'
 import { KeyFacts, Sources } from '@/components/seo/Blocks'
 import type { FaqItem } from '@/lib/faq'
 import { formatInterestStart, interestStart } from '@/lib/aufloesen'
-import { formatDeadline, fristPath, FRIST_PAGE_YEARS } from '@/lib/iab'
+import { daysUntilDeadline, formatDeadline, fristPath, FRIST_PAGE_YEARS } from '@/lib/iab'
 import { getAllOffers } from '@/lib/offers'
 import { guidesBySlug } from '@/lib/wissen'
 
@@ -18,8 +18,8 @@ import { guidesBySlug } from '@/lib/wissen'
 export function fristMetadata(year: number): Metadata {
   const deadline = formatDeadline(year)
   return {
-    title: `Investitionsabzugsbetrag ${year}: Frist ${deadline} & Auflösung`,
-    description: `Investitionsabzugsbetrag ${year}: So können Sie den IAB ${year} noch nutzen. Bis ${deadline} investieren, sonst drohen Nachzahlung und Zinsen. Mit Frist-Check und Projekten.`,
+    title: `Investitionsabzugsbetrag ${year}: Frist ${deadline} – wann auflösen?`,
+    description: `IAB ${year} auflösen oder noch nutzen? Bis ${deadline} muss die Investition geliefert sein, sonst drohen Nachzahlung und Zinsen. Mit Frist-Check und lieferbaren PV- und Speicherprojekten.`,
     alternates: { canonical: fristPath(year) },
   }
 }
@@ -60,6 +60,9 @@ export async function FristJahrgangPage({ year }: { year: number }) {
   const deadline = formatDeadline(year)
   const offers = await getAllOffers()
   const others = FRIST_PAGE_YEARS.filter((y) => y !== year)
+  // Only the vintage that expires this year gets the countdown (December 2026: IAB 2023)
+  const daysLeft = daysUntilDeadline(year)
+  const urgent = daysLeft > 0 && daysLeft <= 60
 
   return (
     <>
@@ -75,6 +78,13 @@ export async function FristJahrgangPage({ year }: { year: number }) {
             Haben Sie für {year} einen Investitionsabzugsbetrag gebildet, muss die Investition bis {deadline} geliefert sein. Sonst wird der IAB
             rückwirkend aufgelöst: Steuernachzahlung plus Zinsen. Prüfen Sie hier Ihre Frist und was das Versäumen kostet.
           </p>
+          {urgent && (
+            <div className="mb-6 max-w-3xl rounded-xl border border-amber-300/40 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+              <strong className="text-white">Noch {daysLeft} {daysLeft === 1 ? 'Tag' : 'Tage'} bis zum {deadline}.</strong> Für eine Lieferung
+              vor Jahresende kommen nur noch Projekte infrage, die sofort verfügbar sind.{' '}
+              <Link href="/angebote" className="font-semibold text-white underline underline-offset-2">Lieferbare Projekte ansehen</Link>
+            </div>
+          )}
           <FristCheck defaultYear={year} offers={offers} />
         </div>
       </section>
@@ -176,9 +186,9 @@ export async function FristJahrgangPage({ year }: { year: number }) {
           <h2 className="text-2xl font-bold tracking-tight text-slate-900">Was bis {deadline} noch lieferbar ist</h2>
           <p className="mt-3">
             Entscheidend ist die Lieferung, nicht die Bestellung. Bei Direktinvestments übernimmt ein Betreiber Aufbau und Betrieb, Sie werden Eigentümer
-            des Wirtschaftsguts: <Link href="/photovoltaik-iab" className={link}>PV-Module in einem Solarpark</Link>,{' '}
-            <Link href="/batteriespeicher-iab" className={link}>Batteriespeicher</Link> oder{' '}
-            <Link href="/tiny-house-iab" className={link}>mobile Tiny Houses</Link> zur Vermietung. Fordern Sie Unterlagen früh an, damit Kaufvertrag
+            des Wirtschaftsguts: <Link href="/photovoltaik-iab" className={link}>PV-Module in einem Solarpark oder auf Gewerbedächern</Link>{' '}
+            oder{' '}
+            <Link href="/batteriespeicher-iab" className={link}>Batteriespeicher</Link>. Fordern Sie Unterlagen früh an, damit Kaufvertrag
             und Lieferung vor dem Jahresende sicher stehen.
           </p>
         </section>

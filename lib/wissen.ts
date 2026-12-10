@@ -39,6 +39,8 @@ export type Article = {
   faq: FaqItem[]
   /** Optional source line under the article (laws, BMF letters, studies) */
   sources?: { label: string; url: string }[]
+  /** Off-topic for the IAB + PV/storage focus: page stays reachable, but is kept out of Google and the sitemap */
+  noindex?: boolean
 }
 
 export const UPDATED = 'Oktober 2026'
@@ -3301,6 +3303,7 @@ export const ARTICLES: Article[] = [
   {
     slug: 'abfindung-anlegen',
     group: 'wissenswertes',
+    noindex: true,
     title: 'Abfindung anlegen: Was mit Sachwerten möglich ist',
     seoTitle: 'Abfindung: Steuern sparen mit Photovoltaik und IAB?',
     description:
